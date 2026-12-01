@@ -73,7 +73,7 @@ test.describe('production build', () => {
     expect(home).not.toContain('noindex');
     expect(home).toContain('<title>Rsquared Academy</title>');
     expect(home).toContain('https://www.rsquaredacademy.com/');
-    expect(home).toContain('Interactive courses in R, Python and SQL for data analysis, with instant feedback. Nothing to install.');
+    expect(home).toContain('Free interactive courses in R, SQL and Python for data analysis, with instant feedback. Nothing to install, no sign-up.');
     expect(sitemap).toContain('<loc>https://www.rsquaredacademy.com/</loc>');
     for (const direction of ['a', 'b']) {
       expect(existsSync(join(OUT_DIR, `mock-${direction}`, 'index.html'))).toBe(false);
