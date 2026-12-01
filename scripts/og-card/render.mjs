@@ -1,5 +1,7 @@
 // Render the 1200×630 social share card with the repo's Playwright.
-// Usage: node scripts/og-card/render.mjs
+// Usage: node scripts/og-card/render.mjs [card.html] [public/og/out.png]
+// Defaults: card.html → public/og/rsquared-academy.png.
+// Home card: node scripts/og-card/render.mjs home-card.html public/og/og-default.png
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -7,8 +9,8 @@ import { chromium } from '@playwright/test';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
-const source = path.join(here, 'card.html');
-const output = path.join(root, 'public/og/rsquared-academy.png');
+const source = path.join(here, process.argv[2] ?? 'card.html');
+const output = path.join(root, process.argv[3] ?? 'public/og/rsquared-academy.png');
 
 const WIDTH = 1200;
 const HEIGHT = 630;

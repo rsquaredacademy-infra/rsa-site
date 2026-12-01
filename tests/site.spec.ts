@@ -433,6 +433,7 @@ test.describe('Extra tests', () => {
   // Cards in the same row must line up section by section (badges, title, description, link)
   const alignmentCases = [
     { path: '/', grid: '.course-grid', parts: ['.course-meta', 'h3', '.t-muted', '.course-action'] },
+    { path: '/', grid: '.course-grid--two', parts: ['.course-meta', 'h3', '.t-muted', '.course-action'] },
     { path: '/', grid: '.inside-grid', parts: ['.illustration-frame', 'h3', '.t-muted'] },
     { path: '/courses/', grid: 'section[aria-labelledby="found-h"] .rsa-card-grid', parts: ['.rsa-card-title', '.rsa-card-text'] },
     { path: '/courses/', grid: 'section[aria-labelledby="found-h"] .rsa-card-grid.two', parts: ['.rsa-card-badges', '.rsa-card-title', '.rsa-card-text', '.rsa-card-foot'] },
