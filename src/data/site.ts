@@ -92,6 +92,20 @@ export const courses = [
     long: 'Build clear charts layer by layer with ggplot2, from a first scatter plot to a finished figure.' },
 ];
 
+// Intro to SQL and Intro to Python on the Courses page (same card as the R
+// Foundations). `visual` 4 and 5 are drawn in CourseVisual.astro from each
+// course's own data; `lessons` is the course.yml lesson count.
+export const languageCourses = [
+  { id: 'sql', eyebrow: 'SQL', title: 'Intro to SQL', visual: 4, lessons: 13,
+    href: 'https://app.rsquaredacademy.com/intro-sql',
+    firstLessonSlug: 'why-sql',
+    long: 'Ask a database questions in SQL: select, sort, filter, summarise and join the tables of an online shop.' },
+  { id: 'python', eyebrow: 'Python', title: 'Intro to Python', visual: 5, lessons: 11,
+    href: 'https://app.rsquaredacademy.com/intro-python',
+    firstLessonSlug: 'why-python',
+    long: 'Write your first Python: calculations, strings, lists, dictionaries, decisions, loops and functions, then a first pandas chart. No experience needed.' },
+];
+
 // "Which course next?" poll. `slug` is the value sent to GA4, never the label.
 export const coursePollOptions = [
   { slug: 'excel', label: 'Excel' },

@@ -435,6 +435,7 @@ test.describe('Extra tests', () => {
     { path: '/', grid: '.course-grid', parts: ['.course-meta', 'h3', '.t-muted', '.course-action'] },
     { path: '/', grid: '.inside-grid', parts: ['.illustration-frame', 'h3', '.t-muted'] },
     { path: '/courses/', grid: 'section[aria-labelledby="found-h"] .rsa-card-grid', parts: ['.rsa-card-title', '.rsa-card-text'] },
+    { path: '/courses/', grid: 'section[aria-labelledby="found-h"] .rsa-card-grid.two', parts: ['.rsa-card-badges', '.rsa-card-title', '.rsa-card-text', '.rsa-card-foot'] },
     { path: '/educators/', grid: '.rsa-card-grid', parts: ['.rsa-card-title', '.rsa-card-text'] },
     { path: '/', grid: '.home-resource-grid', parts: ['h3', '.t-muted', '.resource-action'] },
     // Paid tracks: title, summary, curriculum list and note line up, with no empty space at the end.
