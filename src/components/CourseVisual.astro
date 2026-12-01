@@ -69,33 +69,59 @@ const BAR_SLOT = PLOT_WIDTH / countries.length;
 const BAR_WIDTH = BAR_SLOT * 0.62;
 const ticks = [0, 500, 1000, 1500];
 
-// Course 4 (Intro to SQL): lesson 1's first query and its result, products per
-// category in content/intro-sql/data/shopvibe-core.sqlite (products table).
-const sqlCategories: [string, number][] = [
-  ['Electronics', 10],
-  ['Fitness & Wearables', 10],
-  ['Home & Kitchen', 10],
-  ['Mobile Accessories', 12],
-  ['Stationery & Workspace', 10],
-  ['Travel & Lifestyle', 8],
-];
-const SQL_TOP = 46;
-const sqlRowHeight = (146 - SQL_TOP) / (sqlCategories.length + 1);
+// Orders 4 and 5: a short query or script and the first rows it returns,
+// copied from the course data (no aggregates, and no answer to any task).
+// Course 4 (Intro to SQL): a lesson-1-style query on the products table of
+// content/intro-sql/data/shopvibe-core.sqlite (lesson 1a shows these rows).
+// Course 5 (Intro to Python): lesson 10a's sales.head() of
+// content/intro-python/data/october_sales.csv (first five order lines).
+type Segment = [string, boolean];
+interface Column { name: string; x: (W: number) => number; end?: boolean; wideOnly?: boolean }
+interface Preview { code: Segment[][]; columns: Column[]; rows: string[][] }
+const previews: Record<number, Preview> = {
+  4: {
+    code: [
+      [['SELECT', true], [' product_name, unit_price', false]],
+      [['FROM', true], [' products ', false], ['LIMIT', true], [' 5;', false]],
+    ],
+    columns: [
+      { name: 'product_name', x: () => 8 },
+      { name: 'unit_price', x: (W) => W - 8, end: true },
+    ],
+    rows: [
+      ['Clear Hybrid Phone Case', '699.0'],
+      ['Tempered Glass Screen Protector', '299.0'],
+      ['Braided USB-C Fast Charging Cable', '449.0'],
+      ['25W GaN Fast Charger', '1099.0'],
+      ['Magnetic Car Phone Mount', '749.0'],
+    ],
+  },
+  5: {
+    code: [
+      [['sales', false], [' = pd.', false], ['read_csv', true], ['("october_sales.csv")', false]],
+      [['sales.', false], ['head', true], ['()', false]],
+    ],
+    columns: [
+      { name: 'order_date', x: () => 8 },
+      { name: 'category', x: (W) => (W > 300 ? 92 : 76) },
+      { name: 'quantity', x: (W) => W - 100, end: true, wideOnly: true },
+      { name: 'gross_revenue', x: (W) => W - 8, end: true },
+    ],
+    rows: [
+      ['2026-10-15', 'Stationery & Workspace', '1', '905.39'],
+      ['2026-10-02', 'Stationery & Workspace', '1', '499.00'],
+      ['2026-10-02', 'Home & Kitchen', '1', '849.00'],
+      ['2026-10-29', 'Electronics', '1', '755.41'],
+      ['2026-10-19', 'Stationery & Workspace', '2', '2570.91'],
+    ],
+  },
+};
+const preview = previews[order];
+const PREVIEW_TOP = 46;
+const previewRowHeight = (146 - PREVIEW_TOP) / 6;
+const visibleColumns = (W: number) =>
+  preview ? preview.columns.map((column, index) => ({ column, index })).filter(({ column }) => W > 300 || !column.wideOnly) : [];
 
-// Course 5 (Intro to Python): lesson 10's grouped total, units sold per category
-// (sum of quantity) in content/intro-python/data/october_sales.csv, October 2026.
-const pyUnits: [string, number][] = [
-  ['Electronics', 149],
-  ['Fitness & Wearables', 137],
-  ['Home & Kitchen', 144],
-  ['Mobile Accessories', 330],
-  ['Stationery & Workspace', 160],
-  ['Travel & Lifestyle', 77],
-];
-const PY_TOP = 24;
-const PY_LEFT = 116;
-const pySlot = (148 - PY_TOP) / pyUnits.length;
-const pyMax = Math.max(...pyUnits.map(([, units]) => units));
 // Picture widths for orders 4 and 5: 450 is the 3:1 frame of a two-up row.
 const widths = order >= 4 && wide ? [450, 300] : [300];
 const svgClass = (width: number) => (widths.length === 1 ? undefined : width === 450 ? 'cv-svg-wide' : 'cv-svg-narrow');
@@ -103,9 +129,9 @@ const svgClass = (width: number) => (widths.length === 1 ? undefined : width ===
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const label =
   order === 4
-    ? 'A SQL query that counts products per category, and its result: Mobile Accessories 12, Travel & Lifestyle 8, the other four 10 each'
+    ? 'A SQL query that selects product_name and unit_price from the products table with LIMIT 5, and the five rows it returns'
     : order === 5
-      ? 'Bar chart of units sold by category in October: Mobile Accessories highest at 330, Travel & Lifestyle lowest at 77'
+      ? 'Python code that reads the October sales file with pandas and shows its first five rows: order date, category and revenue'
       : order === 2
     ? 'The summarised table: one row per country, average daily revenue'
     : order === 3
@@ -114,51 +140,41 @@ const label =
 ---
 
 <div class={`course-visual cv-${order}`}>
-  {order >= 4 && widths.map((W) => (
+  {preview && widths.map((W) => (
     <svg viewBox={`0 0 ${W} 150`} role="img" aria-label={label} class={svgClass(W)}>
-      {order === 4 && (
-        <>
-          <rect x="0" y="6" width={W} height="34" rx="4" class="cv-head" />
-          <text x="8" y="19.5" font-size="10" class="cv-mono"><tspan class="cv-kw">SELECT</tspan> category, COUNT(*) <tspan class="cv-kw">AS</tspan> products</text>
-          <text x="8" y="33.5" font-size="10" class="cv-mono"><tspan class="cv-kw">FROM</tspan> products <tspan class="cv-kw">GROUP BY</tspan> category;</text>
-          {['category', 'products'].map((column, index) => (
-            <text
-              x={index === 0 ? 8 : W - 8}
-              y={SQL_TOP + sqlRowHeight * 0.7}
-              font-size="10"
-              font-weight="700"
-              text-anchor={index === 1 ? 'end' : 'start'}
-              class="cv-mono cv-muted"
-            >{column}</text>
-          ))}
-          {sqlCategories.map(([category, count], rowIndex) => {
-            const y = SQL_TOP + sqlRowHeight * (rowIndex + 1);
-            return (
-              <g>
-                <rect x="0" y={y + 1} width={W} height={sqlRowHeight - 2} rx="3" class="cv-cell" />
-                <text x="8" y={y + sqlRowHeight * 0.72} font-size="10" class="cv-mono">{category}</text>
-                <text x={W - 8} y={y + sqlRowHeight * 0.72} font-size="10" text-anchor="end" class="cv-mono">{count}</text>
-              </g>
-            );
-          })}
-        </>
-      )}
-      {order === 5 && (
-        <>
-          <text x="8" y="15" font-size="10" font-weight="700" class="cv-sans cv-muted">Units sold by category, October</text>
-          {pyUnits.map(([category, units], index) => {
-            const y = PY_TOP + pySlot * index;
-            const width = (units / pyMax) * (W - PY_LEFT - 34);
-            return (
-              <g>
-                <text x={PY_LEFT - 6} y={y + pySlot * 0.62} font-size="9.5" text-anchor="end" class="cv-sans">{category}</text>
-                <rect x={PY_LEFT} y={y + pySlot * 0.15} width={width} height={pySlot * 0.7} rx="2" fill="#1f77b4" />
-                <text x={PY_LEFT + width + 4} y={y + pySlot * 0.62} font-size="9.5" class="cv-sans">{units}</text>
-              </g>
-            );
-          })}
-        </>
-      )}
+      <rect x="0" y="6" width={W} height="34" rx="4" class="cv-head" />
+      {preview.code.map((line, lineIndex) => (
+        <text x="8" y={19.5 + lineIndex * 14} font-size="10" class="cv-mono">
+          {line.map(([text, keyword]) => (keyword ? <tspan class="cv-kw">{text}</tspan> : <tspan>{text}</tspan>))}
+        </text>
+      ))}
+      {visibleColumns(W).map(({ column }) => (
+        <text
+          x={column.x(W)}
+          y={PREVIEW_TOP + previewRowHeight * 0.7}
+          font-size="9.5"
+          font-weight="700"
+          text-anchor={column.end ? 'end' : 'start'}
+          class="cv-mono cv-muted"
+        >{column.name}</text>
+      ))}
+      {preview.rows.map((row, rowIndex) => {
+        const y = PREVIEW_TOP + previewRowHeight * (rowIndex + 1);
+        return (
+          <g>
+            <rect x="0" y={y + 1} width={W} height={previewRowHeight - 2} rx="3" class="cv-cell" />
+            {visibleColumns(W).map(({ column, index }) => (
+              <text
+                x={column.x(W)}
+                y={y + previewRowHeight * 0.72}
+                font-size="9.5"
+                text-anchor={column.end ? 'end' : 'start'}
+                class="cv-mono"
+              >{row[index]}</text>
+            ))}
+          </g>
+        );
+      })}
     </svg>
   ))}
   {order < 4 && (
