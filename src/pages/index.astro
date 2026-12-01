@@ -13,6 +13,14 @@ import Courses from '../components/home/Courses.astro';
 import Inside from '../components/home/Inside.astro';
 import HeroLoop from '../components/home/HeroLoop.astro';
 import '../styles/home.css';
+
+// Hero button. 'see-courses' = "See the free courses" (scrolls to the Free
+// courses block in R, SQL and Python below), as on /courses/; 'start-lesson' =
+// "Start lesson 1 now — no sign-up" (Intro to R lesson 1). Switch here.
+const HERO_CTA = 'see-courses' as 'start-lesson' | 'see-courses';
+// Hero lesson preview. 'languages' = R / SQL / Python tabs (R is the recorded
+// dplyr lesson); 'dplyr' = the dplyr recording alone. Switch here.
+const HERO_PREVIEW = 'languages' as 'languages' | 'dplyr';
 const resources = [
   { title: 'eBooks', text: 'Free online books on R, from your first lines of code to wrangling and plotting.', action: 'Read the eBooks', href: links.ebooks },
   { title: 'Open courses', text: 'Free course material for learning R, to read at your own pace. Open source on GitHub.', action: 'Read the open courses', href: links.openCourses },
@@ -25,13 +33,13 @@ const resources = [
     <section class="home-hero" aria-labelledby="hero-h">
       <div class="wrap">
         <div class="hero-copy">
-          <p class="eyebrow">Free hands-on data courses <span aria-hidden="true">·</span> R, Python and SQL</p>
+          <p class="eyebrow">Free hands-on data courses <span aria-hidden="true">·</span> R, SQL and Python</p>
           <h1 id="hero-h">Learn data analysis by doing, in your browser.</h1>
-          <p class="t-lead">Work with realistic data in short courses using R, Python and SQL. Write code, see the result and get feedback as you go. Nothing to install.</p>
-          <div class="hero-actions"><Button href={startLessonHref(courses[0], 'hero')}>{startLessonLabel}</Button><LearningExplainerTrigger /></div>
+          <p class="t-lead">Work with realistic data in short courses using R, SQL and Python. Write code, see the result and get feedback as you go. Nothing to install.</p>
+          <div class="hero-actions">{HERO_CTA === 'see-courses' ? <Button href="#courses">See the free courses</Button> : <Button href={startLessonHref(courses[0], 'hero')}>{startLessonLabel}</Button>}<LearningExplainerTrigger /></div>
           <p class="hero-note t-small t-muted">Free to start <span aria-hidden="true">·</span> no account needed <span aria-hidden="true">·</span> progress saved in this browser</p>
         </div>
-        <HeroLoop />
+        <HeroLoop languages={HERO_PREVIEW === 'languages'} />
       </div>
     </section>
 

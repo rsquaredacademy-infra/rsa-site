@@ -1,10 +1,41 @@
 ---
 // One real lesson, recorded at 2x in both responsive layouts and themes.
+// `languages` adds R / SQL / Python tabs. R keeps the recorded dplyr lesson
+// (dplyr/filter-predict); SQL and Python show the worked example from each
+// course's own reading page (intro-sql/keep-the-rows-you-need,
+// intro-python/dictionaries) on the course's ShopVibe data, with the outputs
+// the lessons print. Worked examples only: never a task's solution.
+interface Props { languages?: boolean }
+const { languages = false } = Astro.props;
 const media = '/media/hero';
+const app = 'https://app.rsquaredacademy.com';
+const sqlCode = "SELECT product_name, unit_price\nFROM products\nWHERE category = 'Electronics';";
+const sqlRows = [
+  ['Portable Bluetooth Speaker', '2499.0'],
+  ['10000mAh Slim Power Bank', '1499.0'],
+  ['Active Noise Cancelling Headphones', '3999.0'],
+  ['Smart LED Desk Lamp', '1699.0'],
+  ['Ergonomic Wireless Mouse', '1199.0'],
+  ['Compact Mechanical Keyboard', '2999.0'],
+  ['7-in-1 USB-C Multi-Port Hub', '2199.0'],
+  ['1080p HD Streaming Webcam', '2599.0'],
+];
+const pythonPrices = [['case', '749'], ['protector', '299'], ['cable', '449'], ['charger', '1099'], ['earbuds', '2299']];
+const pythonCode = 'prices = {"case": 749, "protector": 299,\n          "cable": 449,\n          "charger": 1099, "earbuds": 2299}\nprices["charger"]';
+const tabs = [
+  { id: 'r', label: 'R' },
+  { id: 'sql', label: 'SQL' },
+  { id: 'python', label: 'Python' },
+];
+const rPanel = languages ? { id: 'hero-panel-r', role: 'tabpanel' as const, 'aria-labelledby': 'hero-tab-r' } : {};
 ---
-<figure class="hero-demo" aria-labelledby="hero-demo-caption">
-  <div class="demo-heading"><span class="demo-dot" aria-hidden="true"></span><span>Inside a lesson · dplyr</span><span class="demo-domain">app.rsquaredacademy.com</span></div>
-  <div data-hero-loop>
+<figure class={languages ? 'hero-demo has-tabs' : 'hero-demo'} aria-labelledby="hero-demo-caption">
+  <div class="demo-heading"><span class="demo-dot" aria-hidden="true"></span><span>{languages ? 'Inside a lesson' : 'Inside a lesson · dplyr'}</span>{languages && (
+    <div class="demo-tabs" role="tablist" aria-label="Lesson language" data-hero-tabs>
+      {tabs.map((tab, i) => <button type="button" role="tab" id={`hero-tab-${tab.id}`} aria-controls={`hero-panel-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{tab.label}</button>)}
+    </div>
+  )}<span class="demo-domain">app.rsquaredacademy.com</span></div>
+  <div data-hero-loop {...rPanel}>
    <div class="hero-media">
     <picture class="hero-poster">
       <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset={`${media}/phone-dark.webp`} width="698" height="1146" />
@@ -18,9 +49,70 @@ const media = '/media/hero';
    </div>
    <div class="demo-controls"><button class="demo-toggle" type="button" hidden>Play lesson preview</button></div>
   </div>
-  <figcaption id="hero-demo-caption" class="t-small t-muted">Watch <code>filter()</code> keep the rows that match. <a href="https://app.rsquaredacademy.com/dplyr/filter-predict">Open this lesson</a>.</figcaption>
+  {languages && <>
+    <div class="demo-panel" id="hero-panel-sql" role="tabpanel" aria-labelledby="hero-tab-sql" hidden>
+      <div class="demo-card">
+        <p class="demo-context">Intro to SQL · ShopVibe: which products are in the Electronics category?</p>
+        <pre aria-label="SQL code"><code>{sqlCode}</code></pre>
+        <table>
+          <caption class="sr-only">First rows of the result</caption>
+          <thead><tr><th scope="col">product_name</th><th scope="col" class="num">unit_price</th></tr></thead>
+          <tbody>{sqlRows.map(([name, price]) => <tr><td>{name}</td><td class="num">{price}</td></tr>)}</tbody>
+        </table>
+        <p class="demo-note">8 of 10 rows</p>
+      </div>
+    </div>
+    <div class="demo-panel" id="hero-panel-python" role="tabpanel" aria-labelledby="hero-tab-python" hidden>
+      <div class="demo-card">
+        <p class="demo-context">Intro to Python · ShopVibe: look up one Mobile Accessories price by name, in rupees.</p>
+        <table>
+          <caption class="sr-only">The five prices saved in the dictionary</caption>
+          <thead><tr><th scope="col">key</th><th scope="col" class="num">value (₹)</th></tr></thead>
+          <tbody>{pythonPrices.map(([key, value]) => <tr class={key === 'charger' ? 'hit' : undefined}><td>"{key}"</td><td class="num">{value}</td></tr>)}</tbody>
+        </table>
+        <pre aria-label="Python code"><code>{pythonCode}</code></pre>
+        <p class="demo-note">Output</p>
+        <pre class="demo-output" aria-label="Python output"><samp>1099</samp></pre>
+      </div>
+    </div>
+  </>}
+  <figcaption id="hero-demo-caption" class="t-small t-muted"><span data-caption="r">Watch <code>filter()</code> keep the rows that match. <a href={`${app}/dplyr/filter-predict`}>Open this lesson</a>.</span>{languages && <>
+    <span data-caption="sql" hidden><code>WHERE</code> keeps the rows that match. <a href={`${app}/intro-sql/keep-the-rows-you-need`}>Open this lesson</a>.</span>
+    <span data-caption="python" hidden>A dictionary looks up a value by its key. <a href={`${app}/intro-python/dictionaries`}>Open this lesson</a>.</span>
+  </>}</figcaption>
   <noscript><p class="t-small t-muted">Open the lesson to play the step-through.</p></noscript>
 </figure>
+
+<script>
+  // Language tabs (only with `languages`). Hiding the R panel stops its video
+  // through the visibility observer below; nothing rotates on its own.
+  const tablist = document.querySelector<HTMLElement>('[data-hero-tabs]');
+  if (tablist) {
+    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        const id = tab.id.replace('hero-tab-', '');
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        document.getElementById(`hero-panel-${id}`)!.hidden = !on;
+        const caption = document.querySelector<HTMLElement>(`[data-caption="${id}"]`);
+        if (caption) caption.hidden = !on;
+      });
+      if (focus) tabs[index].focus();
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(index));
+      tab.addEventListener('keydown', (event) => {
+        const last = tabs.length - 1;
+        const keys: Record<string, number> = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last };
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+        select(keys[event.key], true);
+      });
+    });
+  }
+</script>
 
 <script>
   const element = document.querySelector<HTMLElement>('[data-hero-loop]');
@@ -128,6 +220,34 @@ const media = '/media/hero';
   .demo-controls { display: flex; justify-content: center; min-height: 44px; margin-top: 12px; }
   .demo-toggle { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
   .demo-toggle[hidden] { display: none; }
+  [data-hero-loop][hidden], .demo-panel[hidden], [data-caption][hidden] { display: none; }
+  .has-tabs .demo-heading { padding-block: 4px; }
+  .demo-tabs { display: flex; gap: 4px; }
+  .demo-tabs button { min-height: 44px; min-width: 56px; padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .demo-tabs button[aria-selected="true"] { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+  .demo-tabs button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  /* Same box as the video pane and its controls, so switching tabs never moves the caption. */
+  .demo-panel { aspect-ratio: 1312 / 1164; display: flex; align-items: center; padding: 32px; background: var(--bg); border: 1px solid var(--line-strong); border-top: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); box-shadow: var(--shadow-card); margin-bottom: 56px; overflow: hidden; }
+  .demo-card { width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .demo-context { margin: 0; font-size: 15px; color: var(--ink-muted); }
+  .demo-panel pre { margin: 0; padding: 14px 16px; background: var(--code-bg); color: var(--code-ink); border-radius: var(--radius-sm); font: 14px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .demo-panel code, .demo-panel samp { font: inherit; }
+  .demo-panel .demo-output { background: var(--surface); color: var(--ink); }
+  .demo-panel table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+  .demo-panel th, .demo-panel td { padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  .demo-panel th { font: 600 13px/1.4 var(--font-mono); color: var(--ink-muted); }
+  .demo-panel .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .demo-note { margin: 0; font-size: 13px; color: var(--ink-muted); }
+  .demo-panel tr.hit td { background: var(--surface-tint, var(--surface)); font-weight: 600; }
+  @media (min-width: 761px) {
+    .demo-card { gap: 18px; }
+    .demo-context { font-size: 18px; }
+    .demo-panel pre { font-size: 17px; padding: 18px 20px; }
+    .demo-panel table { font-size: 17px; }
+    .demo-panel th { font-size: 15px; }
+    .demo-panel th, .demo-panel td { padding: 8px 10px; }
+    .demo-note { font-size: 14px; }
+  }
   figcaption { margin-top: 14px; text-align: center; }
   figcaption a { text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 760px) {
@@ -135,5 +255,11 @@ const media = '/media/hero';
     .hero-media { aspect-ratio: 698 / 1146; }
     .demo-heading { padding-inline: 10px; }
     .demo-domain { display: none; }
+    .demo-tabs { margin-left: auto; }
+    .demo-panel { aspect-ratio: 698 / 1146; padding: 12px; }
+    .demo-card { gap: 10px; }
+    .demo-context { font-size: 14px; }
+    .demo-panel pre { font-size: 12px; padding: 10px; white-space: pre; overflow-x: auto; overflow-wrap: normal; }
+    .demo-panel th, .demo-panel td { padding: 5px 6px; }
   }
 </style>

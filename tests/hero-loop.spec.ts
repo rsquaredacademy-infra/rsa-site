@@ -71,3 +71,22 @@ test('home keeps the calm section rhythm and illustrations fill their cards', as
     expect(image!.height).toBeCloseTo(image!.width, 0);
   }
 });
+
+test('hero preview tabs show R, SQL and Python; hiding R pauses its video', async ({ page }) => {
+  await page.goto('/');
+  const tabs = page.getByRole('tablist', { name: 'Lesson language' }).getByRole('tab');
+  await expect(tabs).toHaveText(['R', 'SQL', 'Python']);
+  await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#hero-panel-r')).toBeVisible();
+  await tabs.nth(1).click();
+  await expect(page.locator('#hero-panel-sql')).toBeVisible();
+  await expect(page.locator('#hero-panel-sql pre')).toContainText("WHERE category = 'Electronics';");
+  await expect(page.locator('#hero-panel-r')).toBeHidden();
+  expect(await page.locator('#hero-panel-r video').evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  await expect(page.locator('[data-caption="sql"]')).toBeVisible();
+  await expect(page.locator('[data-caption="r"]')).toBeHidden();
+  await tabs.nth(1).press('ArrowRight');
+  await expect(tabs.nth(2)).toBeFocused();
+  await expect(page.locator('#hero-panel-python pre').first()).toContainText('prices["charger"]');
+  await expect(page.locator('#hero-panel-python samp')).toHaveText('1099');
+});
