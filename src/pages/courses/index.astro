@@ -11,6 +11,11 @@ import LearningExplainerTrigger from '../../components/LearningExplainerTrigger.
 import { courses, foundationsBadges, languageCourses, lessonTiles, paidTracks, startLessonHref, startLessonLabel } from '../../data/site';
 import { freeCoursePages } from '../../data/course-faqs';
 import { passes } from '../../data/payment';
+
+// Hero button. 'start-lesson' = "Start lesson 1 now — no sign-up" (Intro to R
+// lesson 1); 'see-courses' = "See the free courses" (scrolls to the Free courses
+// section below). Switch here; nothing else needs to change.
+const HERO_CTA = 'start-lesson' as 'start-lesson' | 'see-courses';
 ---
 
 <Base
@@ -27,12 +32,12 @@ import { passes } from '../../data/payment';
       <span class="eyebrow">Courses</span>
       <h1 class="t-h1 max-w-[760px]">Interactive courses in R, Python and SQL for data analysis</h1>
       <p class="t-lead max-w-[680px]">We're rebuilding our courses and learning platform from scratch, so you can learn R, Python and SQL in your browser with instant feedback. Start free in R, SQL or Python — no sign-up.</p>
-      <div class="hero-actions"><Button href={startLessonHref(courses[0], 'hero')}>{startLessonLabel}</Button><LearningExplainerTrigger /></div>
+      <div class="hero-actions">{HERO_CTA === 'see-courses' ? <Button href="#free-courses">See the free courses</Button> : <Button href={startLessonHref(courses[0], 'hero')}>{startLessonLabel}</Button>}<LearningExplainerTrigger /></div>
     </div>
   </section>
 
   <!-- Free courses: R Foundations, Intro to SQL, Intro to Python -->
-  <section class="sec flush" aria-labelledby="found-h">
+  <section id="free-courses" class="sec flush" aria-labelledby="found-h">
     <div class="wrap flex flex-col gap-8">
       <div class="flex flex-col gap-2 max-w-[640px]">
         <div class="flex gap-2 flex-wrap">
@@ -67,7 +72,7 @@ import { passes } from '../../data/payment';
     <div class="wrap flex flex-col gap-8">
       <div class="ladder-heading flex flex-col gap-3 text-center w-full max-w-[880px] mx-auto">
         <h2 id="ladder-h" class="t-h2">How you'll learn</h2>
-        <p class="t-muted">Lessons in the Foundations courses follow the same four steps.</p>
+        <p class="t-muted">Lessons in every free course follow the same four steps.</p>
       </div>
       <LearningExplainer />
       <LearningLadder aligned />
