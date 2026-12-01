@@ -183,9 +183,9 @@ https://status.rsquaredacademy.com/*      https://stats.uptimerobot.com/gPYRybpi
 /go/announce-yt   https://www.rsquaredacademy.com/courses/?utm_source=youtube&utm_medium=social&utm_campaign=free-launch   302
 /go/announce-ig   https://www.rsquaredacademy.com/courses/?utm_source=instagram&utm_medium=social&utm_campaign=free-launch   302
 /go/announce-wa   https://www.rsquaredacademy.com/courses/?utm_source=whatsapp&utm_medium=social&utm_campaign=free-launch   302
-/go/announce-li-me   https://www.rsquaredacademy.com/courses/?utm_source=linkedin&utm_medium=personal&utm_campaign=free-launch   302
-/go/announce-x-me   https://www.rsquaredacademy.com/courses/?utm_source=x&utm_medium=personal&utm_campaign=free-launch   302
-/go/announce-bs-me   https://www.rsquaredacademy.com/courses/?utm_source=bluesky&utm_medium=personal&utm_campaign=free-launch   302
+/go/announce-li-me   https://www.rsquaredacademy.com/courses/?utm_source=linkedin-me&utm_medium=social&utm_campaign=free-launch   302
+/go/announce-x-me   https://www.rsquaredacademy.com/courses/?utm_source=x-me&utm_medium=social&utm_campaign=free-launch   302
+/go/announce-bs-me   https://www.rsquaredacademy.com/courses/?utm_source=bluesky-me&utm_medium=social&utm_campaign=free-launch   302
 /go/e4-yt   https://app.rsquaredacademy.com/intro-sql/keep-rows-with-no-match?utm_source=youtube&utm_medium=social&utm_campaign=e4-joins   302
 /go/e4-li   https://app.rsquaredacademy.com/intro-sql/keep-rows-with-no-match?utm_source=linkedin&utm_medium=social&utm_campaign=e4-joins   302
 /go/e4-x   https://app.rsquaredacademy.com/intro-sql/keep-rows-with-no-match?utm_source=x&utm_medium=social&utm_campaign=e4-joins   302
