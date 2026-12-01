@@ -8,8 +8,14 @@
 // store_days.csv, 2026-03-01 to 2026-03-20, and the country means of them.
 // Nothing here is invented; it is a static copy of the app's drawings so the
 // cards need no client-side code.
-interface Props { order: number }
-const { order } = Astro.props;
+// Orders 4 (Intro to SQL) and 5 (Intro to Python) are drawn from those
+// courses' own data files; see the comments on their arrays below.
+interface Props {
+  order: number;
+  /** Orders 4 and 5 only: also draw a 3:1 version for two-up rows (shown above 860px). */
+  wide?: boolean;
+}
+const { order, wide = false } = Astro.props;
 
 const stores: [string, string, string][] = [
   ['Nairobi', 'Kenya', '1627.95'],
@@ -63,9 +69,44 @@ const BAR_SLOT = PLOT_WIDTH / countries.length;
 const BAR_WIDTH = BAR_SLOT * 0.62;
 const ticks = [0, 500, 1000, 1500];
 
+// Course 4 (Intro to SQL): lesson 1's first query and its result, products per
+// category in content/intro-sql/data/shopvibe-core.sqlite (products table).
+const sqlCategories: [string, number][] = [
+  ['Electronics', 10],
+  ['Fitness & Wearables', 10],
+  ['Home & Kitchen', 10],
+  ['Mobile Accessories', 12],
+  ['Stationery & Workspace', 10],
+  ['Travel & Lifestyle', 8],
+];
+const SQL_TOP = 46;
+const sqlRowHeight = (146 - SQL_TOP) / (sqlCategories.length + 1);
+
+// Course 5 (Intro to Python): lesson 10's grouped total, units sold per category
+// (sum of quantity) in content/intro-python/data/october_sales.csv, October 2026.
+const pyUnits: [string, number][] = [
+  ['Electronics', 149],
+  ['Fitness & Wearables', 137],
+  ['Home & Kitchen', 144],
+  ['Mobile Accessories', 330],
+  ['Stationery & Workspace', 160],
+  ['Travel & Lifestyle', 77],
+];
+const PY_TOP = 24;
+const PY_LEFT = 116;
+const pySlot = (148 - PY_TOP) / pyUnits.length;
+const pyMax = Math.max(...pyUnits.map(([, units]) => units));
+// Picture widths for orders 4 and 5: 450 is the 3:1 frame of a two-up row.
+const widths = order >= 4 && wide ? [450, 300] : [300];
+const svgClass = (width: number) => (widths.length === 1 ? undefined : width === 450 ? 'cv-svg-wide' : 'cv-svg-narrow');
+
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const label =
-  order === 2
+  order === 4
+    ? 'A SQL query that counts products per category, and its result: Mobile Accessories 12, Travel & Lifestyle 8, the other four 10 each'
+    : order === 5
+      ? 'Bar chart of units sold by category in October: Mobile Accessories highest at 330, Travel & Lifestyle lowest at 77'
+      : order === 2
     ? 'The summarised table: one row per country, average daily revenue'
     : order === 3
       ? 'Bar chart of average daily revenue by country: Kenya highest, Portugal lowest'
@@ -73,6 +114,54 @@ const label =
 ---
 
 <div class={`course-visual cv-${order}`}>
+  {order >= 4 && widths.map((W) => (
+    <svg viewBox={`0 0 ${W} 150`} role="img" aria-label={label} class={svgClass(W)}>
+      {order === 4 && (
+        <>
+          <rect x="0" y="6" width={W} height="34" rx="4" class="cv-head" />
+          <text x="8" y="19.5" font-size="10" class="cv-mono"><tspan class="cv-kw">SELECT</tspan> category, COUNT(*) <tspan class="cv-kw">AS</tspan> products</text>
+          <text x="8" y="33.5" font-size="10" class="cv-mono"><tspan class="cv-kw">FROM</tspan> products <tspan class="cv-kw">GROUP BY</tspan> category;</text>
+          {['category', 'products'].map((column, index) => (
+            <text
+              x={index === 0 ? 8 : W - 8}
+              y={SQL_TOP + sqlRowHeight * 0.7}
+              font-size="10"
+              font-weight="700"
+              text-anchor={index === 1 ? 'end' : 'start'}
+              class="cv-mono cv-muted"
+            >{column}</text>
+          ))}
+          {sqlCategories.map(([category, count], rowIndex) => {
+            const y = SQL_TOP + sqlRowHeight * (rowIndex + 1);
+            return (
+              <g>
+                <rect x="0" y={y + 1} width={W} height={sqlRowHeight - 2} rx="3" class="cv-cell" />
+                <text x="8" y={y + sqlRowHeight * 0.72} font-size="10" class="cv-mono">{category}</text>
+                <text x={W - 8} y={y + sqlRowHeight * 0.72} font-size="10" text-anchor="end" class="cv-mono">{count}</text>
+              </g>
+            );
+          })}
+        </>
+      )}
+      {order === 5 && (
+        <>
+          <text x="8" y="15" font-size="10" font-weight="700" class="cv-sans cv-muted">Units sold by category, October</text>
+          {pyUnits.map(([category, units], index) => {
+            const y = PY_TOP + pySlot * index;
+            const width = (units / pyMax) * (W - PY_LEFT - 34);
+            return (
+              <g>
+                <text x={PY_LEFT - 6} y={y + pySlot * 0.62} font-size="9.5" text-anchor="end" class="cv-sans">{category}</text>
+                <rect x={PY_LEFT} y={y + pySlot * 0.15} width={width} height={pySlot * 0.7} rx="2" fill="#1f77b4" />
+                <text x={PY_LEFT + width + 4} y={y + pySlot * 0.62} font-size="9.5" class="cv-sans">{units}</text>
+              </g>
+            );
+          })}
+        </>
+      )}
+    </svg>
+  ))}
+  {order < 4 && (
   <svg viewBox="0 0 300 150" role="img" aria-label={label}>
     <g transform="translate(0 10)">
       {order === 1 && (
@@ -178,6 +267,7 @@ const label =
       )}
     </g>
   </svg>
+  )}
 </div>
 
 <style>
@@ -186,6 +276,14 @@ const label =
   .cv-1 { background: #dbeafe; }
   .cv-2 { background: #ccfbf1; }
   .cv-3 { background: #fef3c7; }
+  .cv-4 { background: #e0e7ff; }
+  .cv-5 { background: #fce7f3; }
+  .cv-svg-narrow { display: none !important; }
+  @media (max-width: 860px) {
+    .cv-svg-wide { display: none !important; }
+    .cv-svg-narrow { display: block !important; }
+  }
+  .cv-kw { fill: var(--brand); font-weight: 700; }
   .cv-mono { font-family: var(--font-mono); fill: var(--ink); }
   .cv-muted { fill: var(--ink-muted); }
   .cv-sans { font-family: var(--font-body); fill: var(--ink); }
@@ -196,8 +294,12 @@ const label =
     .cv-1 { background: #172a4a; }
     .cv-2 { background: #0b3330; }
     .cv-3 { background: #3a2a0c; }
+    .cv-4 { background: #1f2150; }
+    .cv-5 { background: #3d1630; }
   }
   :global([data-theme="dark"]) .cv-1 { background: #172a4a; }
   :global([data-theme="dark"]) .cv-2 { background: #0b3330; }
   :global([data-theme="dark"]) .cv-3 { background: #3a2a0c; }
+  :global([data-theme="dark"]) .cv-4 { background: #1f2150; }
+  :global([data-theme="dark"]) .cv-5 { background: #3d1630; }
 </style>

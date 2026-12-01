@@ -30,7 +30,7 @@ export const freeCoursePages = courses.map((course) => {
     },
     {
       question: 'Do I get a certificate?',
-      answer: 'This free course does not include a certificate. Certificates come with our paid courses.',
+      answer: 'This free course does not include a certificate.',
     },
     {
       question: 'Is it for complete beginners?',
