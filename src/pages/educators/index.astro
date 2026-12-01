@@ -3,18 +3,18 @@ import Base from '../../layouts/Base.astro';
 import Button from '../../components/Button.astro';
 import Badge from '../../components/Badge.astro';
 import CourseCard from '../../components/CourseCard.astro';
-import { courses, foundationsBadges, links } from '../../data/site';
+import { courses, foundationsBadges, languageCourses, links } from '../../data/site';
 ---
 
 <Base
   title="For educators"
-  description="Our Foundations courses are free to use with a class."
+  description="Our free courses in R, SQL and Python are free to use with a class."
 >
   <section class="sec hero-sec">
     <div class="wrap" style="display: flex; flex-direction: column; gap: 20px;">
       <span class="eyebrow">For educators</span>
       <h1 class="page-title t-h1" style="max-width: 760px;">Teach data analysis with free courses that run in the browser</h1>
-      <p class="t-lead" style="max-width: 680px;">Use our free data analysis courses with a class. Students write and run R, Python or SQL in the lesson, with feedback as they practise. Everything runs in the browser.</p>
+      <p class="t-lead" style="max-width: 680px;">Use our free data analysis courses with a class. Students write and run R, SQL or Python in the lesson, with feedback as they practise. Everything runs in the browser.</p>
       <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
         <Button href="#interest">Tell us about your class</Button>
       </div>
@@ -28,7 +28,7 @@ import { courses, foundationsBadges, links } from '../../data/site';
         <li style="display: flex; flex-direction: column; gap: 8px;">
           <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand);"><path d="M20 12v9H4v-9"></path><rect x="2" y="7" width="20" height="5" rx="1"></rect><path d="M12 21V7"></path><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
           <h3 class="t-h3">Free for your students</h3>
-          <p class="t-muted">Our free courses in R, Python and SQL are available to everyone, including whole classes.</p>
+          <p class="t-muted">Our free courses in R, SQL and Python are available to everyone, including whole classes.</p>
         </li>
         <li style="display: flex; flex-direction: column; gap: 8px;">
           <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand);"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
@@ -47,8 +47,8 @@ import { courses, foundationsBadges, links } from '../../data/site';
   <section class="sec" aria-labelledby="which-h">
     <div class="wrap" style="display: flex; flex-direction: column; gap: 32px;">
       <div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px;">
-        <h2 id="which-h" class="t-h2">R courses you can use</h2>
-        <p class="t-muted">Each course has a free eBook alongside it, which students can read before or after class.</p>
+        <h2 id="which-h" class="t-h2">Free courses you can use</h2>
+        <p class="t-muted">Start in R, SQL or Python. Each R course has a free eBook alongside it, which students can read before or after class.</p>
       </div>
       <div class="three rsa-card-grid">
         {courses.map((course) => (
@@ -59,8 +59,16 @@ import { courses, foundationsBadges, links } from '../../data/site';
             badges={foundationsBadges}
           />
         ))}
+        {languageCourses.map((course) => (
+          <CourseCard
+            eyebrow={course.eyebrow}
+            title={course.title}
+            description={course.long}
+            badges={foundationsBadges}
+          />
+        ))}
       </div>
-      <p class="t-muted">Intro to Python and Intro to SQL are also free to use with a class. <a href="/courses/">See all courses</a>.</p>
+      <p class="t-muted"><a href="/courses/">See all courses</a>.</p>
     </div>
   </section>
 
@@ -115,8 +123,8 @@ import { courses, foundationsBadges, links } from '../../data/site';
                 <option value="intro">Introduction to R</option>
                 <option value="dplyr">Data Wrangling with dplyr</option>
                 <option value="ggplot2">Data Viz with ggplot2</option>
-                <option value="intro-python">Intro to Python</option>
                 <option value="intro-sql">Intro to SQL</option>
+                <option value="intro-python">Intro to Python</option>
                 <option value="all">All courses</option>
                 <option value="unsure">Not sure yet</option>
               </select>
@@ -151,15 +159,15 @@ import { courses, foundationsBadges, links } from '../../data/site';
       <div style="display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line);">
         <div style="display: flex; flex-direction: column; gap: 6px; padding-block: 20px; border-bottom: 1px solid var(--line);">
           <h3 class="t-h3">Is it really free for a class?</h3>
-          <p class="t-muted">Yes. The Foundations courses are free for everyone, and that includes using them with a class.</p>
+          <p class="t-muted">Yes. Our free courses in R, SQL and Python are free for everyone, and that includes using them with a class.</p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 6px; padding-block: 20px; border-bottom: 1px solid var(--line);">
           <h3 class="t-h3">What do students need?</h3>
           <p class="t-muted">A laptop or desktop with a modern browser and an internet connection. Nothing to install.</p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 6px; padding-block: 20px; border-bottom: 1px solid var(--line);">
-          <h3 class="t-h3">Can I look at the material before the courses open?</h3>
-          <p class="t-muted">Yes. The courses are built from our free eBooks, which are online now. <a href={links.ebooks}>Read the eBooks</a>.</p>
+          <h3 class="t-h3">Can I look at the material before class?</h3>
+          <p class="t-muted">Yes. Every free course opens without an account, so you can work through the lessons first. The R courses also have free eBooks alongside them. <a href={links.ebooks}>Read the eBooks</a>.</p>
         </div>
       </div>
     </div>

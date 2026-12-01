@@ -24,14 +24,14 @@ const HERO_CTA = 'see-courses' as 'start-lesson' | 'see-courses';
   imageAlt="Free interactive courses in R, SQL and Python"
   imageWidth={1200}
   imageHeight={627}
-  description="We're rebuilding our courses and learning platform from scratch, so you can learn R, Python and SQL in your browser with instant feedback."
+  description="We're rebuilding our courses and learning platform from scratch, so you can learn R, SQL and Python in your browser with instant feedback."
 >
   <!-- Page header -->
   <section class="sec page-sec">
     <div class="wrap flex flex-col gap-5">
       <span class="eyebrow">Courses</span>
-      <h1 class="t-h1 max-w-[760px]">Interactive courses in R, Python and SQL for data analysis</h1>
-      <p class="t-lead max-w-[680px]">We're rebuilding our courses and learning platform from scratch, so you can learn R, Python and SQL in your browser with instant feedback. Start free in R, SQL or Python — no sign-up.</p>
+      <h1 class="t-h1 max-w-[760px]">Interactive courses in R, SQL and Python for data analysis</h1>
+      <p class="t-lead max-w-[680px]">We're rebuilding our courses and learning platform from scratch, so you can learn R, SQL and Python in your browser with instant feedback. Start free in R, SQL or Python — no sign-up.</p>
       <div class="hero-actions">{HERO_CTA === 'see-courses' ? <Button href="#free-courses">See the free courses</Button> : <Button href={startLessonHref(courses[0], 'hero')}>{startLessonLabel}</Button>}<LearningExplainerTrigger /></div>
     </div>
   </section>

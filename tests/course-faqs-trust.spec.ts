@@ -88,11 +88,11 @@ test('catalogue exposes FAQ pages and preserves A1 direct lesson CTAs', async ({
       utm_source: 'www', utm_medium: 'cta', utm_campaign: 'start-lesson-1', utm_content: `course-${course.id}`,
     });
   }
+  // Home hero (2026-12-01): the primary button opens the free courses in R, SQL and Python.
   await page.goto('/');
-  const hero = page.getByRole('link', { name: 'Start lesson 1 now — no sign-up', exact: true });
-  const url = new URL((await hero.getAttribute('href'))!);
-  expect(url.pathname).toBe('/intro-r/why-r');
-  expect(url.searchParams.get('utm_content')).toBe('hero');
+  const hero = page.locator('.home-hero .hero-actions').getByRole('link', { name: 'See the free courses', exact: true });
+  await expect(hero).toHaveAttribute('href', '#courses');
+  await expect(page.locator('#courses')).toHaveCount(1);
 });
 
 test('trust figures have consistent totals, package coverage and public source links', async ({ page }) => {

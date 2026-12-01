@@ -139,8 +139,8 @@ export function startLessonHref(
 export const lessonTiles = [
   {
     image: 'lesson-run',
-    title: 'Run R in place',
-    line: 'Type into the editor and press Run. R runs in the page, with nothing to install.',
+    title: 'Run code in place',
+    line: 'Type into the editor and press Run. Your code runs in the page, with nothing to install.',
     alt: "Illustration: three lines of R code, a Run button and a bar chart appearing below",
   },
   {
@@ -164,7 +164,7 @@ export const lessonTiles = [
   {
     image: 'lesson-diagram',
     title: 'Step-through diagrams',
-    line: 'Watch each dplyr step change the table, one row group at a time.',
+    line: 'Watch each step change the table, one row group at a time.',
     alt: 'Illustration: a small table grouped by store with group_by(), then summarised into one row per store',
   },
   {
@@ -194,7 +194,7 @@ export const paidTracks = [
   {
     id: 'data-analyst-with-python',
     title: 'Data Analyst with Python',
-    summary: 'The same analyst projects as the R track, written in Python.',
+    summary: 'Work through analyst tasks in Python, on the same realistic online shop dataset.',
     curriculum: [
       'RFM and customer segmentation',
       'SQL in Python',

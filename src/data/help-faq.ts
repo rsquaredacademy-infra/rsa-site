@@ -35,7 +35,7 @@ export const helpSections: HelpSection[] = [
     questions: [
       q(
         'Do I need an account to learn?',
-        'No. The free courses (Introduction to R, Data Wrangling with dplyr, Data Visualization with ggplot2) and the first three lessons (0–2) of every paid course work without an account. You need an account only to buy a pass.',
+        'No. The free courses (Introduction to R, Data Wrangling with dplyr, Data Viz with ggplot2, Intro to SQL and Intro to Python) and the first three lessons (0–2) of every paid course work without an account. You need an account only to buy a pass.',
       ),
       q(
         'Do I need to install anything?',
@@ -106,7 +106,7 @@ export const helpSections: HelpSection[] = [
         'Use "Report a problem" at the bottom of the lesson page. It takes a minute and tells us exactly which page you were on.',
       ),
       q(
-        "The app won't load or R won't start.",
+        "The app won't load or my code won't run.",
         'Check Service status (status.rsquaredacademy.com). If everything is up, try a recent version of Chrome, Edge, Firefox or Safari, then write to support@ with your browser and device.',
       ),
       q(
