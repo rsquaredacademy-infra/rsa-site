@@ -81,16 +81,17 @@ test.describe('production build', () => {
     }
   });
 
-  test('W17-13: the store-table visual names as many stores as it draws', async ({}, testInfo) => {
+  test('course cards: the six previews are drawn with their question headlines', async ({}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'Desktop project only');
-    const html = readFileSync(join(OUT_DIR, 'courses', 'index.html'), 'utf8');
-    const svg = html.match(/<div class="course-visual cv-1"[^>]*>[\s\S]*?<\/svg>/);
-    expect(svg, 'cv-1 visual on the courses page').not.toBeNull();
-    const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-    const label = svg![0].match(/aria-label="A table of (\w+) example stores/);
-    expect(label, 'store-table aria-label').not.toBeNull();
-    const rows = (svg![0].match(/data-store-row/g) ?? []).length;
-    expect(rows).toBeGreaterThan(0);
-    expect(words.indexOf(label![1])).toBe(rows);
+    for (const page of ['index.html', join('courses', 'index.html')]) {
+      const html = readFileSync(join(OUT_DIR, page), 'utf8');
+      for (const id of ['intro-r', 'dplyr', 'ggplot2', 'intro-sql', 'intro-python', 'rfm']) {
+        const svg = html.match(new RegExp(String.raw`<svg[^>]*data-preview="${id}"[^>]*>[\s\S]*?</svg>`));
+        expect(svg, `${id} preview on ${page}`).not.toBeNull();
+        expect(svg![0]).toMatch(/aria-label="[^"]+\?[^"]+"/);
+        // Colours sit in style attributes: SVG fill attributes can't read var().
+        expect(svg![0]).not.toMatch(/ fill="/);
+      }
+    }
   });
 });
