@@ -6,9 +6,9 @@ import { ebooks } from '../src/data/ebooks';
 import { packageGroups } from '../src/data/packages';
 
 const courses = [
-  { slug: 'intro-r', id: 'intro', firstLesson: 'why-r', name: 'Intro to R' },
-  { slug: 'dplyr', id: 'dplyr', firstLesson: 'why-wrangle', name: 'dplyr' },
-  { slug: 'ggplot2', id: 'ggplot2', firstLesson: 'why-visualise', name: 'ggplot2' },
+  { slug: 'intro-r', id: 'intro', firstLesson: 'why-r', name: 'Intro to R', hours: 'about 2 hours' },
+  { slug: 'dplyr', id: 'dplyr', firstLesson: 'why-wrangle', name: 'dplyr', hours: 'about 3 hours' },
+  { slug: 'ggplot2', id: 'ggplot2', firstLesson: 'why-visualise', name: 'ggplot2', hours: 'about 4 hours' },
 ];
 
 for (const course of courses) {
@@ -49,9 +49,9 @@ for (const course of courses) {
     expect(answers).toContain('free forever');
     expect(answers).toContain('This free course does not include a certificate.');
     expect(answers).not.toContain('Not yet');
-    expect(answers).toContain('Intro to SQL (all 13 lessons) and Intro to Python (all 11 lessons) are open now');
+    expect(answers).toContain('Intro to SQL (all 13 lessons) and Introduction to Python (all 11 lessons) are open now');
     expect(answers).toContain('26 January 2027');
-    expect(answers).toContain('about 3 hours, at your own pace');
+    expect(answers).toContain(`${course.hours}, at your own pace`);
     const faqWidth = await page.locator('.faq-content').evaluate((el) => el.getBoundingClientRect().width);
     expect(faqWidth).toBeLessThanOrEqual(760);
     for (const answer of await details.locator('p').all()) {
@@ -79,9 +79,9 @@ for (const course of courses) {
 test('catalogue exposes FAQ pages and preserves A1 direct lesson CTAs', async ({ page }) => {
   await page.goto('/courses/');
   for (const course of courses) {
-    const card = page.locator('section[aria-labelledby="found-h"] .rsa-card').nth(courses.indexOf(course));
-    await expect(card.locator('.rsa-card-title a')).toHaveAttribute('href', `/courses/${course.slug}/`);
-    const href = await card.getByRole('link', { name: /Start lesson 1 now/ }).getAttribute('href');
+    const card = page.locator(`section[aria-labelledby="found-h"] .course-tile[data-course="${course.slug}"]`);
+    await expect(card.locator('.tile-title a')).toHaveAttribute('href', `/courses/${course.slug}/`);
+    const href = await card.getByRole('link', { name: /^Start lesson 1/ }).getAttribute('href');
     const url = new URL(href!);
     expect(url.pathname).toBe(`/${course.slug}/${course.firstLesson}`);
     expect(Object.fromEntries(url.searchParams)).toEqual({
