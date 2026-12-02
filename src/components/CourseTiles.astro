@@ -25,7 +25,7 @@ const shown = ids ? appCourses.filter((course) => ids.includes(course.id)) : app
 const Heading = `h${headingLevel}` as 'h3' | 'h4';
 
 const appLink = (course: AppCourse) =>
-  `${course.href}?utm_source=www&utm_medium=courses&utm_campaign=${course.id}-open&utm_content=${placement}`;
+  `${course.href}?utm_source=www&utm_medium=courses&utm_campaign=${course.utmId}-open&utm_content=${placement}`;
 const titleHref = (course: AppCourse) => course.detailsHref ?? appLink(course);
 ---
 <ol class:list={["course-tiles", { single }]} data-course-tiles>
@@ -44,7 +44,7 @@ const titleHref = (course: AppCourse) => course.detailsHref ?? appLink(course);
       </p>
       <div class="tile-foot">
         {course.status === 'free' && course.firstLessonSlug
-          ? <Button variant="secondary" href={startLessonHref({ href: course.href, firstLessonSlug: course.firstLessonSlug }, `course-${course.id}`)}>Start lesson 1<span class="sr-only"> — {course.title}, no sign-up</span></Button>
+          ? <Button variant="secondary" href={startLessonHref({ href: course.href, firstLessonSlug: course.firstLessonSlug }, `course-${course.utmId}`)}>Start lesson 1<span class="sr-only"> — {course.title}, no sign-up</span></Button>
           : <Button variant="secondary" href={appLink(course)}>Opening soon<span class="sr-only"> — {course.title}</span></Button>}
         <span class="tile-note">{course.note}</span>
       </div>
