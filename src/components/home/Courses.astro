@@ -1,44 +1,14 @@
 ---
-import Badge from '../Badge.astro';
-import Button from '../Button.astro';
-import CourseVisual from '../CourseVisual.astro';
-import { freeCoursePages } from '../../data/course-faqs';
-import { languageCourses, startLessonHref } from '../../data/site';
-
-const courseHomeHref = (course: { id: string; href: string }) =>
-  `${course.href}?utm_source=www&utm_medium=courses&utm_campaign=${course.id}-open&utm_content=home`;
+import CourseTiles from '../CourseTiles.astro';
 import Illustration from './Illustration.astro';
 ---
 <section class="courses-section" id="courses" aria-labelledby="courses-h">
   <div class="wrap">
     <div class="section-heading">
-      <div class="course-intro"><p class="eyebrow">Free courses</p><h2 id="courses-h" class="t-h2">Start free in R, SQL or Python</h2><p class="t-lead">Three R courses take you from your first line of code to clean tables and clear charts. Intro to SQL and Intro to Python work with an online shop's data. Start any of them without signing up.</p></div>
+      <div class="course-intro"><p class="eyebrow">Free courses</p><h2 id="courses-h" class="t-h2">Start free in R, SQL or Python</h2><p class="t-lead">Three R courses take you from your first line of code to clean tables and clear charts. Intro to SQL and Introduction to Python work with an online shop's data. Start any of them without signing up. RFM customer segmentation opens soon.</p></div>
       <div class="foundations-art"><Illustration name="foundations" /></div>
     </div>
-    <p class="course-group t-small">R Foundations</p>
-    <ol class="course-grid">
-      {freeCoursePages.map((course, index) => (
-        <li class="course-card" style={`--accent: var(--course-${index + 1}); --accent-bg: var(--course-${index + 1}-bg); --accent-ink: var(--course-${index + 1}-ink)`}>
-          <div class="course-picture"><CourseVisual order={course.visual} /></div>
-          <div class="course-meta"><span class="course-order">{course.eyebrow}</span><Badge tone="free">Free</Badge></div>
-          <h3 class="t-h3"><a href={course.detailsHref}>{course.title}</a></h3>
-          <p class="t-muted">{course.short}</p>
-          <div class="course-action"><Button variant="secondary" href={startLessonHref(course, `course-${course.id}`)}>Start lesson 1<span class="sr-only"> — {course.title}, no sign-up</span></Button><a class="details" href={course.detailsHref}>Course details <span aria-hidden="true">↗</span></a></div>
-        </li>
-      ))}
-    </ol>
-    <p class="course-group t-small">SQL and Python</p>
-    <ol class="course-grid course-grid--two">
-      {languageCourses.map((course, index) => (
-        <li class="course-card" style={`--accent: var(--course-${index + 4}); --accent-bg: var(--course-${index + 4}-bg); --accent-ink: var(--course-${index + 4}-ink)`}>
-          <div class="course-picture"><CourseVisual order={course.visual} wide /></div>
-          <div class="course-meta"><span class="course-order">{course.eyebrow} <span aria-hidden="true">·</span> {course.lessons} lessons</span><Badge tone="free">Free</Badge></div>
-          <h3 class="t-h3"><a href={courseHomeHref(course)}>{course.title}</a></h3>
-          <p class="t-muted">{course.long}</p>
-          <div class="course-action"><Button variant="secondary" href={startLessonHref(course, `course-${course.id}`)}>Start lesson 1<span class="sr-only"> — {course.title}, no sign-up</span></Button><a class="details" href={courseHomeHref(course)}>Course overview <span aria-hidden="true">↗</span></a></div>
-        </li>
-      ))}
-    </ol>
+    <CourseTiles placement="home" />
     <p class="course-note t-small t-muted"><a href="/courses/">See all courses</a></p>  </div>
 </section>
 <style>
@@ -47,21 +17,6 @@ import Illustration from './Illustration.astro';
   .eyebrow { margin: 0 0 12px; }
   .t-lead { margin-top: var(--space-6); }
   .foundations-art { width: 220px; flex: none; }
-  .course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; list-style: none; margin: 0; padding: 0; }
-  .course-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 16px; padding: 0 22px 22px; border: 1px solid var(--line); border-radius: var(--radius-lg); min-width: 0; background: var(--bg); }
-  .course-picture { background: var(--accent-bg); margin-inline: -22px; padding: 12px; border-radius: 15px 15px 0 0; border-top: 3px solid var(--accent); }
-  .course-picture :global(.course-visual) { background: transparent; }
-  .course-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .course-order { width: 100%; font-size: 13px; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; color: var(--accent-ink); margin-bottom: 2px; }
-  h3 a { color: var(--ink); text-decoration: none; display: flex; align-items: center; min-height: 44px; }
-  h3 a:hover { text-decoration: underline; }
-  .course-action { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-  .details { font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
   .course-note { margin-top: 24px; }
-  .course-group { margin: 0 0 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
-  .course-grid + .course-group { margin-top: 32px; }
-  .course-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .course-grid--two :global(.course-visual) { aspect-ratio: 3 / 1; }
-  @media (max-width: 1000px) { .course-action { flex-direction: column; align-items: stretch; gap: 4px; } .course-action .details { justify-content: center; } }
-  @media (max-width: 860px) { .course-grid, .course-grid--two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .course-grid--two :global(.course-visual) { aspect-ratio: 2 / 1; } .course-card { grid-template-rows: auto; grid-row: auto; } .course-action { flex-direction: row; } .foundations-art { display: none; } }
+  @media (max-width: 860px) { .foundations-art { display: none; } }
 </style>

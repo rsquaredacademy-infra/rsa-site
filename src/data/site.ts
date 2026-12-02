@@ -73,37 +73,79 @@ export const foundationsBadges: { text: string; tone: BadgeTone }[] = [
 ];
 
 // `short` is used on Home and For educators; `long` on Courses.
-// `visual` is the course picture from the app home (Courses page cards).
 export const courses = [
-  { id: 'intro', eyebrow: 'Course 1', title: 'Introduction to R', visual: 1,
+  { id: 'intro', eyebrow: 'Course 1', title: 'Introduction to R',
     href: 'https://app.rsquaredacademy.com/intro-r',
     firstLessonSlug: 'why-r',
     short: 'Write your first R code: values, vectors, data frames and functions.',
     long: 'Write your first R code: values, vectors, data frames and functions. No experience needed.' },
-  { id: 'dplyr', eyebrow: 'Course 2', title: 'Data Wrangling with dplyr', visual: 2,
+  { id: 'dplyr', eyebrow: 'Course 2', title: 'Data Wrangling with dplyr',
     href: 'https://app.rsquaredacademy.com/dplyr',
     firstLessonSlug: 'why-wrangle',
-    short: 'Filter, sort, summarise and join data with the dplyr verbs and the pipe.',
-    long: 'Filter, sort, summarise and join data with the dplyr verbs and the pipe.' },
-  { id: 'ggplot2', eyebrow: 'Course 3', title: 'Data Viz with ggplot2', visual: 3,
+    short: 'Filter, sort, summarize and join data with the dplyr verbs and the pipe.',
+    long: 'Filter, sort, summarize and join data with the dplyr verbs and the pipe.' },
+  { id: 'ggplot2', eyebrow: 'Course 3', title: 'Data Viz with ggplot2',
     href: 'https://app.rsquaredacademy.com/ggplot2',
     firstLessonSlug: 'why-visualise',
     short: 'Build clear charts layer by layer with ggplot2.',
     long: 'Build clear charts layer by layer with ggplot2, from a first scatter plot to a finished figure.' },
 ];
 
-// Intro to SQL and Intro to Python on the Courses page (same card as the R
-// Foundations). `visual` 4 and 5 are drawn in CourseVisual.astro from each
-// course's own data; `lessons` is the course.yml lesson count.
-export const languageCourses = [
-  { id: 'sql', eyebrow: 'SQL', title: 'Intro to SQL', visual: 4, lessons: 13,
-    href: 'https://app.rsquaredacademy.com/intro-sql',
-    firstLessonSlug: 'why-sql',
-    long: 'Ask a database questions in SQL: select, sort, filter, summarise and join the tables of an online shop.' },
-  { id: 'python', eyebrow: 'Python', title: 'Intro to Python', visual: 5, lessons: 11,
-    href: 'https://app.rsquaredacademy.com/intro-python',
-    firstLessonSlug: 'why-python',
-    long: 'Write your first Python: calculations, strings, lists, dictionaries, decisions, loops and functions, then a first pandas chart. No experience needed.' },
+// The six course cards on Home, Courses and Roadmap, in the app's order and
+// with the app's titles, counts and badges (app.rsquaredacademy.com home).
+// `promise` is the one-line outcome; lines in a row stay within ±15% of each
+// other (checklists: course card). Counts are the app's lessons · chapters ·
+// hours. The previews are drawn by CoursePreview.astro from course-previews.json.
+export interface AppCourse {
+  id: 'intro-r' | 'dplyr' | 'ggplot2' | 'intro-sql' | 'intro-python' | 'rfm';
+  order: number;
+  title: string;
+  promise: string;
+  lessons: number;
+  chapters: number;
+  hours: string;
+  status: 'free' | 'soon';
+  /** The app course home. */
+  href: string;
+  /** Free courses: the first lesson, for the "Start lesson 1" button. */
+  firstLessonSlug?: string;
+  /** A www page about the course, when there is one (the R courses). */
+  detailsHref?: string;
+  /** The fine line beside the button, as on the app card. */
+  note: string;
+}
+
+export const appCourses: AppCourse[] = [
+  { id: 'intro-r', order: 1, title: 'Introduction to R', status: 'free',
+    promise: 'Load store figures, ask simple questions and draw your first labeled chart.',
+    lessons: 12, chapters: 3, hours: 'about 2 hours',
+    href: 'https://app.rsquaredacademy.com/intro-r', firstLessonSlug: 'why-r', detailsHref: '/courses/intro-r/',
+    note: 'No experience needed' },
+  { id: 'dplyr', order: 2, title: 'Data Wrangling with dplyr', status: 'free',
+    promise: 'Keep, sort, add and group columns, then join two tables and reshape the result.',
+    lessons: 15, chapters: 3, hours: 'about 3 hours',
+    href: 'https://app.rsquaredacademy.com/dplyr', firstLessonSlug: 'why-wrangle', detailsHref: '/courses/dplyr/',
+    note: 'After Course 1, or jump in' },
+  { id: 'ggplot2', order: 3, title: 'Data Viz with ggplot2', status: 'free',
+    promise: 'Turn store data into clear, labeled scatterplots, bars, histograms and lines.',
+    lessons: 13, chapters: 3, hours: 'about 4 hours',
+    href: 'https://app.rsquaredacademy.com/ggplot2', firstLessonSlug: 'why-visualise', detailsHref: '/courses/ggplot2/',
+    note: 'After Course 2, or jump in' },
+  { id: 'intro-sql', order: 4, title: 'Intro to SQL', status: 'free',
+    promise: 'Query, calculate and summarize tables from a fictional Indian online shop.',
+    lessons: 13, chapters: 3, hours: 'about 2.5 hours',
+    href: 'https://app.rsquaredacademy.com/intro-sql', firstLessonSlug: 'why-sql',
+    note: 'After Course 3, or jump in' },
+  { id: 'intro-python', order: 5, title: 'Introduction to Python', status: 'free',
+    promise: 'Calculate shop amounts, organize order data and write reusable checkout code.',
+    lessons: 11, chapters: 3, hours: 'about 2 hours',
+    href: 'https://app.rsquaredacademy.com/intro-python', firstLessonSlug: 'why-python',
+    note: 'After Course 4, or jump in' },
+  { id: 'rfm', order: 6, title: 'RFM customer segmentation', status: 'soon',
+    promise: 'Score customers by recency, frequency and spend to find high-value ones at risk.',
+    lessons: 10, chapters: 3, hours: 'about 2.5 hours',
+    href: 'https://app.rsquaredacademy.com/rfm',
+    note: '10 lessons planned' },
 ];
 
 // "Which course next?" poll. `slug` is the value sent to GA4, never the label.

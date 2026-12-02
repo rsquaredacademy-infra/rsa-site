@@ -4,8 +4,9 @@ import Button from '../../components/Button.astro';
 import CoursePoll from '../../components/CoursePoll.astro';
 import Icon from '../../components/roadmap/Icon.astro';
 import Crop from '../../components/roadmap/Crop.astro';
+import CourseTiles from '../../components/CourseTiles.astro';
 import { links } from '../../data/site';
-import { roadmapCourses, plannedTopics, roadmapFeatures } from '../../data/roadmap';
+import { plannedTopics, roadmapFeatures } from '../../data/roadmap';
 const stages = [
   { id: 'now', title: 'Now', status: 'Live', line: 'R, dplyr, ggplot2, SQL and Python. Open a course and start learning.' },
   { id: 'next', title: 'Next', status: 'Being built', line: 'The first paid courses, from 26 January 2027.' },
@@ -39,21 +40,13 @@ const stages = [
       <div class="section-heading"><p class="eyebrow">The courses</p><h2 id="curriculum-h" class="t-h2">Curriculum</h2></div>
       <div data-sheet="3">
         <div class="stage-heading" id="curriculum-now"><h3 class="t-h3">Now</h3><span class="status now">Live</span><p class="t-muted">Start with a question. Finish with an answer.</p></div>
-        <ul class="course-grid">
-          {roadmapCourses.map(course => (
-            <li class="course-card">
-              <Crop name={`course-${course.id}`} alt={course.alt} class="course-picture" />
-              <h4><a href={`https://app.rsquaredacademy.com/${course.id}`}>{course.title}<span aria-hidden="true">↗</span></a></h4>
-              <p class="t-muted">{course.answer}</p>
-              <p class="course-count"><Icon name="layers" />{course.lessons} lessons live</p>
-            </li>
-          ))}
-        </ul>
+        <CourseTiles placement="roadmap" headingLevel={4} ids={['intro-r', 'dplyr', 'ggplot2', 'intro-sql', 'intro-python']} />
       </div>
       <div class="future-curriculum">
         <div id="curriculum-next" data-sheet="4">
           <div class="stage-heading"><h3 class="t-h3">Next</h3><span class="status next">Being built</span></div>
           <p class="t-muted">The first paid courses open on 26 January 2027.</p>
+          <div class="next-course"><CourseTiles placement="roadmap" headingLevel={4} ids={['rfm']} single /></div>
         </div>
         <div id="curriculum-later" data-sheet="5">
           <div class="stage-heading"><h3 class="t-h3">Later</h3><span class="status later">Planned</span></div>
@@ -134,14 +127,9 @@ const stages = [
   h4 a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; color: var(--ink); text-decoration: none; }
   h4 a:hover { color: var(--link); text-decoration: underline; }
   h4 a span { color: var(--link); font-family: var(--font-body); font-size: 20px; }
-  .course-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; }
-  .course-card { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 12px; min-width: 0; overflow: hidden; padding: 12px 16px 16px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); }
-  .course-card :global(.course-picture) { align-self: center; }
-  .course-card p { font-size: 16px; line-height: 24px; }
-  .course-count { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: 12px; }
-  .course-count :global(svg) { width: 18px; height: 18px; flex: none; }
   .future-curriculum { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 32px; margin-top: 48px; }
   .future-curriculum > div { scroll-margin-top: 100px; }
+  .next-course { margin-top: 20px; }
   .python-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); }
   .python-card :global(picture) { max-width: 258px; margin: 12px auto 0; }
   .python-copy { display: grid; gap: 12px; padding: 12px 20px 20px; }
@@ -169,8 +157,7 @@ const stages = [
   .future-tile p { font-size: 16px; line-height: 24px; }
   @media (max-width: 1100px) {
     .top-band { align-items: start; flex-direction: column; gap: 24px; }
-    .course-grid, .feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .course-card :global(.course-picture) { max-width: 258px; width: 100%; margin-inline: auto; }
+    .feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
     .future-curriculum { grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); gap: 24px; }
     .topic-group ul { grid-template-columns: minmax(0,1fr); }
     .platform-future { grid-template-columns: minmax(0,1fr); }
@@ -185,10 +172,8 @@ const stages = [
     .track-stop:last-child .track-line::after, .track-arrow { display: none; }
     .track-stop p { max-width: 100%; }
     .stage-heading p { margin-left: 0; width: 100%; }
-    .course-grid, .feature-grid, .future-curriculum, .later-features { grid-template-columns: minmax(0,1fr); }
-    .course-card, .feature-card { grid-template-rows: auto; grid-row: auto; }
-    .course-card { gap: 8px; }
-    .course-card :global(.course-picture) { max-width: 258px; }
+    .feature-grid, .future-curriculum, .later-features { grid-template-columns: minmax(0,1fr); }
+    .feature-card { grid-template-rows: auto; grid-row: auto; }
     .feature-card :global(.feature-picture) { margin-bottom: 4px; }
     .future-curriculum { gap: 36px; }
     .future-tile { padding: 18px; }

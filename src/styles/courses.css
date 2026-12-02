@@ -1,0 +1,31 @@
+/* Course accents and the preview steel, the same values as the app home's
+   course cards (Courses 1-3 blue, teal, amber; 4-6 violet, green, rose). */
+:root, [data-theme="light"] {
+  --course-1: #2563eb; --course-1-bg: #dbeafe; --course-1-ink: #1e40af;
+  --course-2: #0d9488; --course-2-bg: #ccfbf1; --course-2-ink: #115e59;
+  --course-3: #d97706; --course-3-bg: #fef3c7; --course-3-ink: #92400e;
+  --course-4: #7c3aed; --course-4-bg: #ede9fe; --course-4-ink: #5b21b6;
+  --course-5: #16a34a; --course-5-bg: #dcfce7; --course-5-ink: #166534;
+  --course-6: #e11d48; --course-6-bg: #ffe4e6; --course-6-ink: #9f1239;
+  --steel: #4682b4;
+}
+[data-theme="dark"] {
+  --course-1: #60a5fa; --course-1-bg: #172a4a; --course-1-ink: #bfdbfe;
+  --course-2: #2dd4bf; --course-2-bg: #0b3330; --course-2-ink: #99f6e4;
+  --course-3: #f59e0b; --course-3-bg: #3a2a0c; --course-3-ink: #fcd34d;
+  --course-4: #a78bfa; --course-4-bg: #2a1f4a; --course-4-ink: #ddd6fe;
+  --course-5: #4ade80; --course-5-bg: #0f3320; --course-5-ink: #bbf7d0;
+  --course-6: #fb7185; --course-6-bg: #4a1622; --course-6-ink: #fecdd3;
+  --steel: #7fb0dc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --course-1: #60a5fa; --course-1-bg: #172a4a; --course-1-ink: #bfdbfe;
+    --course-2: #2dd4bf; --course-2-bg: #0b3330; --course-2-ink: #99f6e4;
+    --course-3: #f59e0b; --course-3-bg: #3a2a0c; --course-3-ink: #fcd34d;
+    --course-4: #a78bfa; --course-4-bg: #2a1f4a; --course-4-ink: #ddd6fe;
+    --course-5: #4ade80; --course-5-bg: #0f3320; --course-5-ink: #bbf7d0;
+    --course-6: #fb7185; --course-6-bg: #4a1622; --course-6-ink: #fecdd3;
+    --steel: #7fb0dc;
+  }
+}

@@ -1,7 +1,6 @@
 ---
 import Badge from './Badge.astro';
 import Button from './Button.astro';
-import CourseVisual from './CourseVisual.astro';
 import { startLessonLabel } from '../data/site';
 import type { BadgeTone } from '../data/site';
 interface Props {
@@ -13,17 +12,12 @@ interface Props {
   href?: string;
   detailsHref?: string;
   startLessonHref?: string;
-  /** 1–3: the R course pictures from the app home; 4 SQL, 5 Python (Courses page). */
-  visual?: number;
-  /** Draw the picture for a two-up row (SQL and Python cards). */
-  visualWide?: boolean;
 }
-const { title, description, eyebrow, badges = [], footer, href, detailsHref, visual, visualWide, startLessonHref } = Astro.props;
+const { title, description, eyebrow, badges = [], footer, href, detailsHref, startLessonHref } = Astro.props;
 const Tag = href && !startLessonHref ? 'a' : 'article';
-const cardClass = visual ? 'rsa-card rsa-card--visual' : 'rsa-card';
+const cardClass = 'rsa-card';
 ---
 <Tag class={cardClass} href={Tag === 'a' ? href : undefined}>
-  {visual && <div class="rsa-card-visual"><CourseVisual order={visual} wide={visualWide} /></div>}
   <div class="rsa-card-badges">{badges.map((b) => <Badge tone={b.tone}>{b.text}</Badge>)}</div>
   <div>
     {eyebrow && <div class="rsa-card-eyebrow">{eyebrow}</div>}
