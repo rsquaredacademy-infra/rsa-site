@@ -1,22 +1,17 @@
 ---
 import CourseTiles from '../CourseTiles.astro';
-import Illustration from './Illustration.astro';
 ---
 <section class="courses-section" id="courses" aria-labelledby="courses-h">
   <div class="wrap">
     <div class="section-heading">
       <div class="course-intro"><p class="eyebrow">Free courses</p><h2 id="courses-h" class="t-h2">Start free in R, SQL or Python</h2><p class="t-lead">Three R courses take you from your first line of code to clean tables and clear charts. Intro to SQL and Introduction to Python work with an online shop's data. Start any of them without signing up. RFM customer segmentation opens soon.</p></div>
-      <div class="foundations-art"><Illustration name="foundations" /></div>
     </div>
     <CourseTiles placement="home" />
     <p class="course-note t-small t-muted"><a href="/courses/">See all courses</a></p>  </div>
 </section>
 <style>
-  .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 48px; margin-bottom: var(--home-content-gap); }
-  .course-intro { max-width: 680px; }
+  .section-heading { margin-bottom: var(--home-content-gap); }
   .eyebrow { margin: 0 0 12px; }
   .t-lead { margin-top: var(--space-6); }
-  .foundations-art { width: 220px; flex: none; }
   .course-note { margin-top: 24px; }
-  @media (max-width: 860px) { .foundations-art { display: none; } }
 </style>
