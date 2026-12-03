@@ -119,7 +119,7 @@ export interface AppCourse {
 
 export const appCourses: AppCourse[] = [
   { id: 'intro-r', order: 1, utmId: 'intro', title: 'Introduction to R', status: 'free',
-    promise: 'Use R to answer simple business questions and show the answer in a clear chart.',
+    promise: 'Use R to answer simple business questions and show the result in a clear chart.',
     lessons: 12, chapters: 3, hours: 'about 2 hours',
     href: 'https://app.rsquaredacademy.com/intro-r', firstLessonSlug: 'why-r', detailsHref: '/courses/intro-r/',
     note: 'No experience needed' },
@@ -129,7 +129,7 @@ export const appCourses: AppCourse[] = [
     href: 'https://app.rsquaredacademy.com/dplyr', firstLessonSlug: 'why-wrangle', detailsHref: '/courses/dplyr/',
     note: 'After Course 1, or jump in' },
   { id: 'ggplot2', order: 3, utmId: 'ggplot2', title: 'Data Viz with ggplot2', status: 'free',
-    promise: 'Pick the right chart for a business question and make it clear enough to present.',
+    promise: 'Pick the right chart for a business question and make it ready to present.',
     lessons: 13, chapters: 3, hours: 'about 4 hours',
     href: 'https://app.rsquaredacademy.com/ggplot2', firstLessonSlug: 'why-visualise', detailsHref: '/courses/ggplot2/',
     note: 'After Course 2, or jump in' },
@@ -139,7 +139,7 @@ export const appCourses: AppCourse[] = [
     href: 'https://app.rsquaredacademy.com/intro-sql', firstLessonSlug: 'why-sql',
     note: 'After Course 3, or jump in' },
   { id: 'intro-python', order: 5, utmId: 'python', title: 'Introduction to Python', status: 'free',
-    promise: 'Automate everyday shop calculations with reusable Python code you can trust.',
+    promise: 'Automate everyday business calculations with reusable Python code you can trust.',
     lessons: 11, chapters: 3, hours: 'about 2 hours',
     href: 'https://app.rsquaredacademy.com/intro-python', firstLessonSlug: 'why-python',
     note: 'After Course 4, or jump in' },
