@@ -18,9 +18,10 @@ for (const width of [390, 820, 1280]) {
       });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       await expect(page.getByRole('link', { name: 'Suggest a topic or feature' })).toHaveAttribute('href', 'https://app.rsquaredacademy.com/intro-r#feedback-title');
-      const python = page.locator('.course-card').filter({ has: page.getByRole('link', { name: /Intro to Python/ }) });
-      await expect(python.getByRole('link', { name: /Intro to Python/ })).toHaveAttribute('href', 'https://app.rsquaredacademy.com/intro-python');
-      await expect(python.locator('.course-count')).toHaveText('11 lessons live');
+      const python = page.locator('.course-tile[data-course="intro-python"]');
+      await expect(python.getByRole('link', { name: 'Introduction to Python', exact: true })).toHaveAttribute('href', /^https:\/\/app\.rsquaredacademy\.com\/intro-python\?/);
+      await expect(python.locator('.tile-meta')).toContainText('11 lessons');
+      await expect(page.locator('#curriculum-next .course-tile[data-course="rfm"]')).toContainText('Coming soon');
       await expect(page.getByRole('progressbar')).toHaveCount(0);
 
       const stops = await page.locator('.track-stop').evaluateAll(elements => elements.map(element => {
@@ -40,7 +41,7 @@ for (const width of [390, 820, 1280]) {
         const capture = captures.captures.find(capture => capture.file === image.file)!;
         expect(capture.smallestTextCssPx * capture.deviceScaleFactor * image.width / capture.width, image.file).toBeGreaterThanOrEqual(12);
       }
-      const rows = await page.locator('.course-grid, .feature-grid').evaluateAll(grids => grids.flatMap(grid => {
+      const rows = await page.locator('.course-tiles, .feature-grid').evaluateAll(grids => grids.flatMap(grid => {
         const grouped = new Map<number, number[]>();
         for (const card of grid.children) {
           const top = Math.round(card.getBoundingClientRect().top);

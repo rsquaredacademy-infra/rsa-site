@@ -1,0 +1,181 @@
+---
+// The course card previews: the same six pictures as the app home's course
+// cards, in the same shared style (question headline, "Example output" line,
+// a finished result with the answer bold and solid steel blue). The numbers
+// come from course-previews.json, generated from the app's course files by
+// export_previews.py; don't type numbers here. Colours are tokens, so dark
+// mode follows the theme. SVG fill attributes can't read var(), so every
+// colour is in a style attribute.
+import data from '../data/course-previews.json';
+import type { AppCourse } from '../data/site';
+import { previewCopy } from '../data/course-previews';
+
+interface Props { id: AppCourse['id'] }
+const { id } = Astro.props;
+
+interface Bar { label: string; value: number; text: string; color?: string }
+
+const W = 300;
+const H = 130;
+const TOP = 30;
+const STEEL = 'var(--steel)';
+const SOFT = 'color-mix(in srgb, var(--steel) 45%, var(--bg))';
+const sans = 'font-family: var(--font-body); fill: var(--ink)';
+const muted = 'font-family: var(--font-body); fill: var(--ink-muted)';
+const mono = 'font-family: var(--font-mono); fill: var(--ink)';
+const chip = 'fill: var(--bg); opacity: 0.8';
+const axis = 'stroke: var(--line-strong); stroke-width: 1';
+
+const copy = previewCopy[id];
+const describe = (bars: Bar[]) => bars.map((b) => `${b.label} ${b.text}`).join(', ');
+const maxOf = (bars: Bar[]) => Math.max(...bars.map((b) => b.value));
+
+/** Vertical bars: value above, label below; the largest is the answer. */
+function columns(bars: Bar[], top = TOP + 12, gap = 0.3) {
+  const left = 4;
+  const plotW = W - left - 2;
+  const plotH = H - top - 14;
+  const max = maxOf(bars);
+  const slot = plotW / bars.length;
+  const barW = slot * (1 - gap);
+  return {
+    baseline: { x1: left, x2: W - 2, y: top + plotH },
+    bars: bars.map((bar, i) => {
+      const h = (bar.value / max) * plotH;
+      const x = left + slot * i + (slot - barW) / 2;
+      return { ...bar, x, y: top + plotH - h, w: barW, h, answer: bar.value === max, mid: x + barW / 2 };
+    }),
+  };
+}
+
+/** Horizontal bars: label left, value at the bar end. */
+function rowsOf(bars: Bar[], x = 4, labelW = 70, top = TOP + 2, width = W - 4, valueW = 40) {
+  const rowH = (H - top) / bars.length;
+  const barMax = width - labelW - valueW;
+  const max = maxOf(bars);
+  return bars.map((bar, i) => {
+    const y = top + rowH * i;
+    const w = (bar.value / max) * barMax;
+    const answer = bar.value === max;
+    return { ...bar, labelX: x + labelW - 5, barX: x + labelW, valueX: x + labelW + w + 4, y: y + 2.5, h: rowH - 5, textY: y + rowH * 0.66, w, answer, fill: bar.color ?? (answer ? STEEL : SOFT) };
+  });
+}
+
+let description = '';
+// Intro to R
+const r = data['intro-r'];
+const rLeft = 14, rTop = TOP + 28, rPlotW = W - rLeft - 14, rPlotH = H - rTop - 14;
+const rBinW = rPlotW / r.bins.length;
+const rMax = Math.max(...r.bins.map((b) => b.days));
+const rBins = r.bins.map((bin, i) => {
+  const h = (bin.days / rMax) * rPlotH;
+  return { ...bin, x: rLeft + rBinW * i, y: rTop + rPlotH - h, h, core: i >= r.core.first && i <= r.core.last };
+});
+// dplyr
+const d = data.dplyr;
+const rawW = 104;
+const dChartX = rawW + 18;
+const dRows = rowsOf(d.bars, dChartX, 52, TOP + 2, W - dChartX - 2, 34);
+// ggplot2, Python
+const gCols = columns(data.ggplot2.bars, TOP + 12, 0.38);
+const pCols = columns(data['intro-python'].bars, TOP + 32, 0.42);
+// SQL, RFM
+const sRows = rowsOf(data['intro-sql'].bars, 4, 62, TOP + 20);
+const fRows = rowsOf(data.rfm.bars, 4, 82);
+
+if (id === 'intro-r') description = `${r.bins.map((b) => `${b.days} days with ${b.from}–${b.to} customers`).join(', ')}. ${r.note}.`;
+if (id === 'dplyr') description = `Raw sale rows become revenue by country, biggest first: ${describe(d.bars)}.`;
+if (id === 'ggplot2') description = `${describe(data.ggplot2.bars)}.`;
+if (id === 'intro-sql') description = `SELECT city, SUM(total_amount) GROUP BY city: ${describe(data['intro-sql'].bars)}.`;
+if (id === 'intro-python') description = `share = count / total * 100: ${describe(data['intro-python'].bars)}.`;
+if (id === 'rfm') description = `${describe(data.rfm.bars)}.`;
+---
+<svg class="course-preview" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${copy.headline} ${description}`} data-preview={id}>
+  <text x="2" y="11" font-size="11.5" font-weight="700" style={sans} data-preview-headline>{copy.headline}</text>
+  <text x="2" y="23" font-size="8.5" style={muted}>{copy.caption}</text>
+
+  {id === 'intro-r' && (
+    <g>
+      <text x={rLeft + rPlotW / 2} y={TOP + 10} font-size="9.5" font-weight="700" text-anchor="middle" style={`${sans}; fill: ${STEEL}`}>{r.note}</text>
+      <line x1={rLeft} x2={rLeft + rPlotW} y1={rTop + rPlotH} y2={rTop + rPlotH} style={axis} />
+      {rBins.map((bin) => (
+        <g>
+          <rect x={bin.x + 0.5} y={bin.y} width={rBinW - 1} height={bin.h} style={`fill: ${bin.core ? STEEL : SOFT}`} />
+          <text x={bin.x + rBinW / 2} y={bin.y - 3} font-size="9" font-weight={bin.core ? 700 : 400} text-anchor="middle" style={sans}>{bin.days} days</text>
+          <text x={bin.x} y={H - 3} font-size="9" text-anchor="middle" style={muted}>{bin.from}</text>
+        </g>
+      ))}
+      <text x={rLeft + rPlotW} y={H - 3} font-size="9" text-anchor="middle" style={muted}>{r.bins[r.bins.length - 1].to}</text>
+    </g>
+  )}
+
+  {id === 'dplyr' && (
+    <g>
+      {d.raw.first.map((row, i) => (
+        <g>
+          <rect x="2" y={TOP + 6 + i * 20} width={rawW} height="17" rx="3" style={chip} />
+          <text x="6" y={TOP + 18 + i * 20} font-size="8.5" style={mono}>{row.product}</text>
+          <text x="68" y={TOP + 18 + i * 20} font-size="8.5" text-anchor="end" style={`${mono}; fill: var(--ink-muted)`}>{row.units}</text>
+          <text x={rawW - 2} y={TOP + 18 + i * 20} font-size="8.5" text-anchor="end" style={mono}>{row.revenue}</text>
+        </g>
+      ))}
+      <text x={rawW / 2 + 2} y={TOP + 80} font-size="8.5" text-anchor="middle" style={muted}>… {d.raw.count - d.raw.first.length} more rows</text>
+      <text x={rawW + 10} y={TOP + 54} font-size="16" text-anchor="middle" style={`${sans}; fill: ${STEEL}`}>→</text>
+      {dRows.map((bar) => (
+        <g>
+          <text x={bar.labelX} y={bar.textY} font-size="9.5" font-weight={bar.answer ? 700 : 400} text-anchor="end" style={sans}>{bar.label}</text>
+          <rect x={bar.barX} y={bar.y} width={bar.w} height={bar.h} rx="3" style={`fill: ${bar.fill}`} />
+          <text x={bar.valueX} y={bar.textY} font-size="9.5" font-weight={bar.answer ? 700 : 400} style={sans}>{bar.text}</text>
+        </g>
+      ))}
+    </g>
+  )}
+
+  {(id === 'ggplot2' || id === 'intro-python') && (
+    <g>
+      {id === 'intro-python' && (
+        <g>
+          <rect x="2" y={TOP} width="150" height="16" rx="3" style={chip} />
+          <text x="7" y={TOP + 11.5} font-size="8.5" style={mono}>share = count / total <tspan style={`fill: ${STEEL}; font-weight: 700`}>*</tspan> 100</text>
+        </g>
+      )}
+      {(() => {
+        const cols = id === 'ggplot2' ? gCols : pCols;
+        return (
+          <g>
+            <line x1={cols.baseline.x1} x2={cols.baseline.x2} y1={cols.baseline.y} y2={cols.baseline.y} style={axis} />
+            {cols.bars.map((bar) => (
+              <g>
+                <rect x={bar.x} y={bar.y} width={bar.w} height={bar.h} rx="2" style={`fill: ${bar.answer ? STEEL : SOFT}`} />
+                <text x={bar.mid} y={bar.y - 3} font-size="9" font-weight={bar.answer ? 700 : 400} text-anchor="middle" style={sans}>{bar.text}</text>
+                <text x={bar.mid} y={H - 3} font-size="9" text-anchor="middle" style={bar.answer ? sans : muted}>{bar.label}</text>
+              </g>
+            ))}
+          </g>
+        );
+      })()}
+    </g>
+  )}
+
+  {(id === 'intro-sql' || id === 'rfm') && (
+    <g>
+      {id === 'intro-sql' && (
+        <g>
+          <rect x="2" y={TOP} width={W - 4} height="16" rx="3" style={chip} />
+          <text x="7" y={TOP + 11.5} font-size="8.5" style={mono}><tspan style={`fill: ${STEEL}; font-weight: 700`}>SELECT</tspan> city, SUM(total_amount) … <tspan style={`fill: ${STEEL}; font-weight: 700`}>GROUP BY</tspan> city</text>
+        </g>
+      )}
+      {(id === 'intro-sql' ? sRows : fRows).map((bar) => (
+        <g>
+          <text x={bar.labelX} y={bar.textY} font-size="9.5" font-weight={bar.answer ? 700 : 400} text-anchor="end" style={sans}>{bar.label}</text>
+          <rect x={bar.barX} y={bar.y} width={bar.w} height={bar.h} rx="3" style={`fill: ${bar.fill}`} />
+          <text x={bar.valueX} y={bar.textY} font-size="9.5" font-weight={bar.answer ? 700 : 400} style={sans}>{bar.text}</text>
+        </g>
+      ))}
+    </g>
+  )}
+</svg>
+
+<style>
+  .course-preview { display: block; width: 100%; height: 130px; }
+</style>

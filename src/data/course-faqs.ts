@@ -5,6 +5,9 @@ export interface CourseFaq {
   answer: string;
 }
 
+// The app's course times (lessons · chapters · hours on its course cards).
+const courseHours = { intro: 'about 2 hours', dplyr: 'about 3 hours', ggplot2: 'about 4 hours' };
+
 const nextCourses = {
   intro: 'Continue with Data Wrangling with dplyr, then Data Viz with ggplot2.',
   dplyr: 'Continue with Data Viz with ggplot2 to turn your data into charts.',
@@ -26,7 +29,7 @@ export const freeCoursePages = courses.map((course) => {
     },
     {
       question: 'How long does it take?',
-      answer: 'The course takes about 3 hours, at your own pace. Work through the lessons and exercises, and take breaks between lessons as you need.',
+      answer: `The course takes ${courseHours[course.id as keyof typeof courseHours]}, at your own pace. Work through the lessons and exercises, and take breaks between lessons as you need.`,
     },
     {
       question: 'Do I get a certificate?',
@@ -40,7 +43,7 @@ export const freeCoursePages = courses.map((course) => {
     },
     {
       question: 'What comes after this course?',
-      answer: `${nextCourses[course.id as keyof typeof nextCourses]} Our introductions to R, SQL and Python are free forever. Intro to SQL (all 13 lessons) and Intro to Python (all 11 lessons) are open now. Paid courses start on 26 January 2027.`,
+      answer: `${nextCourses[course.id as keyof typeof nextCourses]} Our introductions to R, SQL and Python are free forever. Intro to SQL (all 13 lessons) and Introduction to Python (all 11 lessons) are open now. Paid courses start on 26 January 2027.`,
     },
     {
       question: 'Can I use it on my phone?',

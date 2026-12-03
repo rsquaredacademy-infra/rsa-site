@@ -1,0 +1,81 @@
+---
+// The six course cards, the same on Home, Courses and Roadmap and in the
+// app's order: preview → course number + badge → title → one-line outcome →
+// lessons · chapters · hours → button + note. Sections line up across a row
+// (CSS subgrid), the gap between rows equals the gap between columns, and
+// every preview is 130 px tall (checklists: course card).
+import Badge from './Badge.astro';
+import Button from './Button.astro';
+import CoursePreview from './CoursePreview.astro';
+import { appCourses, startLessonHref } from '../data/site';
+import type { AppCourse } from '../data/site';
+
+interface Props {
+  /** Where the cards sit, for the links' utm_content. */
+  placement: 'home' | 'courses-page' | 'roadmap';
+  /** The heading level of the card titles. */
+  headingLevel?: 3 | 4;
+  /** Only these courses (the roadmap splits live and coming soon). */
+  ids?: AppCourse['id'][];
+  /** One card per row (a narrow column, such as the roadmap's Next). */
+  single?: boolean;
+}
+const { placement, headingLevel = 3, ids, single = false } = Astro.props;
+const shown = ids ? appCourses.filter((course) => ids.includes(course.id)) : appCourses;
+const Heading = `h${headingLevel}` as 'h3' | 'h4';
+
+const appLink = (course: AppCourse) =>
+  `${course.href}?utm_source=www&utm_medium=courses&utm_campaign=${course.utmId}-open&utm_content=${placement}`;
+const titleHref = (course: AppCourse) => course.detailsHref ?? appLink(course);
+---
+<ol class:list={["course-tiles", { single }]} data-course-tiles>
+  {shown.map((course) => (
+    <li class="course-tile" data-course={course.id} style={`--accent: var(--course-${course.order}); --accent-bg: var(--course-${course.order}-bg); --accent-ink: var(--course-${course.order}-ink)`}>
+      <div class="tile-picture"><CoursePreview id={course.id} /></div>
+      <div class="tile-head">
+        <span class="tile-number" aria-hidden="true">{course.order}</span>
+        <span class="tile-order">Course {course.order}</span>
+        <Badge tone={course.status === 'free' ? 'free' : 'soon'}>{course.status === 'free' ? 'Free' : 'Coming soon'}</Badge>
+      </div>
+      <Heading class="tile-title"><a href={titleHref(course)}>{course.title}</a></Heading>
+      <p class="tile-promise">{course.promise}</p>
+      <p class="tile-meta">
+        <span>{course.lessons} lessons</span><span class="dot" aria-hidden="true"></span><span>{course.chapters} chapters</span><span class="dot" aria-hidden="true"></span><span>{course.hours}</span>
+      </p>
+      <div class="tile-foot">
+        {course.status === 'free' && course.firstLessonSlug
+          ? <Button variant="secondary" href={startLessonHref({ href: course.href, firstLessonSlug: course.firstLessonSlug }, `course-${course.utmId}`)}>Start lesson 1<span class="sr-only"> — {course.title}, no sign-up</span></Button>
+          : <Button variant="secondary" href={appLink(course)}>Opening soon<span class="sr-only"> — {course.title}</span></Button>}
+        <span class="tile-note">{course.note}</span>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .course-tiles { --tile-gap: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: var(--tile-gap); row-gap: 0; list-style: none; margin: 0; padding: 0; }
+  /* Cards are subgrids, so the grid's own row gap stays 0 (a gap there would
+     open inside every card). Cards after the first row get a top margin equal
+     to the column gap instead. */
+  .course-tile { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); overflow: hidden; }
+  .course-tile:nth-child(n + 4) { margin-top: var(--tile-gap); }
+  .course-tiles.single { grid-template-columns: minmax(0, 1fr); }
+  .tile-picture { background: var(--accent-bg); padding: 14px 18px 12px; display: flex; align-items: center; }
+  .tile-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px 0; }
+  .tile-number { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--accent); color: var(--bg); font: 700 13px var(--font-mono); }
+  .tile-order { flex: 1; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+  .tile-title { margin: 0; padding: 8px 20px 0; font-family: var(--font-display); font-size: 21px; line-height: 1.35; font-weight: 700; }
+  .tile-title a { color: var(--ink); text-decoration: none; display: flex; align-items: center; min-height: 44px; }
+  .tile-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .tile-title a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .tile-promise { margin: 0; padding: 4px 20px 0; font-size: 16px; line-height: 1.55; color: var(--ink-muted); }
+  .tile-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; padding: 12px 20px 0; font-size: 14px; color: var(--ink-muted); }
+  .dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .6; }
+  .tile-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 16px 20px 20px; }
+  .tile-note { font-size: 14px; color: var(--ink-muted); }
+  @media (max-width: 860px) {
+    .course-tiles { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--tile-gap); }
+    .course-tile { grid-template-rows: none; grid-row: auto; }
+    .course-tile:nth-child(n + 4) { margin-top: 0; }
+  }
+</style>

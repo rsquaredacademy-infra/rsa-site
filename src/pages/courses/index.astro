@@ -3,13 +3,12 @@
 import Base from '../../layouts/Base.astro';
 import Badge from '../../components/Badge.astro';
 import Button from '../../components/Button.astro';
-import CourseCard from '../../components/CourseCard.astro';
+import CourseTiles from '../../components/CourseTiles.astro';
 import CoursePoll from '../../components/CoursePoll.astro';
 import LearningLadder from '../../components/LearningLadder.astro';
 import LearningExplainer from '../../components/LearningExplainer.astro';
 import LearningExplainerTrigger from '../../components/LearningExplainerTrigger.astro';
-import { courses, foundationsBadges, languageCourses, lessonTiles, paidTracks, startLessonHref, startLessonLabel } from '../../data/site';
-import { freeCoursePages } from '../../data/course-faqs';
+import { courses, lessonTiles, paidTracks, startLessonHref, startLessonLabel } from '../../data/site';
 import { passes } from '../../data/payment';
 
 // Hero button. 'start-lesson' = "Start lesson 1 now — no sign-up" (Intro to R
@@ -36,34 +35,14 @@ const HERO_CTA = 'see-courses' as 'start-lesson' | 'see-courses';
     </div>
   </section>
 
-  <!-- Free courses: R Foundations, Intro to SQL, Intro to Python -->
+  <!-- The six course cards (CourseTiles): the R courses, Intro to SQL, Introduction to Python, RFM -->
   <section id="free-courses" class="sec flush" aria-labelledby="found-h">
     <div class="wrap flex flex-col gap-8">
       <div class="flex flex-col gap-2 max-w-[640px]">
-        <div class="flex gap-2 flex-wrap">
-          <Badge tone="free">Free</Badge>
-        </div>
-        <h2 id="found-h" class="t-h2">Free courses</h2>
-        <p class="t-muted">Start in R, SQL or Python. Every lesson runs in your browser, with instant feedback and nothing to install.</p>
+        <h2 id="found-h" class="t-h2">Courses</h2>
+        <p class="t-muted">Start in R, SQL or Python. Every lesson runs in your browser, with instant feedback and nothing to install. RFM customer segmentation opens soon.</p>
       </div>
-      <div class="flex flex-col gap-2 max-w-[640px]">
-        <h3 class="t-h3">R Foundations</h3>
-        <p class="t-muted">Three short courses that take you from your first line of R to clean data and clear charts. Take them in order, or start where you need to.</p>
-      </div>
-      <div class="three rsa-card-grid">
-        {freeCoursePages.map((course) => (
-          <CourseCard eyebrow={course.eyebrow} title={course.title} description={course.long} badges={foundationsBadges} href={course.href} detailsHref={course.detailsHref} visual={course.visual} startLessonHref={startLessonHref(course, `course-${course.id}`)} />
-        ))}
-      </div>
-      <div class="flex flex-col gap-2 max-w-[640px]">
-        <h3 class="t-h3">SQL and Python</h3>
-        <p class="t-muted">Two complete introductions on the data of ShopVibe, an online shop: query its database with SQL, and work with its orders in Python.</p>
-      </div>
-      <div class="two rsa-card-grid">
-        {languageCourses.map((course) => (
-          <CourseCard eyebrow={course.eyebrow} title={course.title} description={course.long} badges={[...foundationsBadges, { text: `${course.lessons} lessons`, tone: 'neutral' }]} href={`${course.href}?utm_source=www&utm_medium=courses&utm_campaign=${course.id}-open&utm_content=courses-page`} visual={course.visual} visualWide startLessonHref={startLessonHref(course, `course-${course.id}`)} />
-        ))}
-      </div>
+      <CourseTiles placement="courses-page" />
     </div>
   </section>
 
@@ -159,9 +138,6 @@ const HERO_CTA = 'see-courses' as 'start-lesson' | 'see-courses';
 <style>
   .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
-  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
-  /* Wider cards: a flatter frame keeps the picture the same height as in the three-up row. */
-  .two :global(.course-visual) { aspect-ratio: 3 / 1; }
   .track-list { margin: 0; padding-left: 20px; list-style: disc; display: flex; flex-direction: column; gap: 4px; }
   .lesson-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
   .lesson-grid > .lesson-tile { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: var(--space-3); align-content: start; min-width: 0; }
@@ -172,8 +148,7 @@ const HERO_CTA = 'see-courses' as 'start-lesson' | 'see-courses';
     .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
-    .three, .two { grid-template-columns: minmax(0, 1fr); }
-    .two :global(.course-visual) { aspect-ratio: 2 / 1; }
+    .three { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 600px) {
     .hero-actions { flex-direction: column; align-items: stretch; }
