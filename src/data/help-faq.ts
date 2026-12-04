@@ -61,11 +61,11 @@ export const helpSections: HelpSection[] = [
       ),
       q(
         'Does my pass renew automatically?',
-        'No. Passes are prepaid and never renew on their own. We email you before your pass ends: 5 and 1 days before for a 1-month pass; 14 and 3 days before for a 3-month pass; 30 and 7 days before for a 12-month pass.',
+        'No. Passes are prepaid and never renew on their own. We email you before your pass ends: 5 and 1 days before for a 1-month pass (30 days); 14 and 3 days before for a 3-month pass (90 days); 30 and 7 days before for a 12-month pass (365 days).',
       ),
       q(
         'Can I buy again before my pass ends?',
-        'Yes. The new period starts after your current end date, so no days are lost, up to 24 months of future access.',
+        'Yes. The new period starts after your current end date, so no days are lost, up to 24 months (730 days) of future access.',
       ),
       q(
         'Who can buy a pass?',
@@ -93,7 +93,7 @@ export const helpSections: HelpSection[] = [
     questions: [
       q(
         'Can I get a refund?',
-        "3-month and 12-month passes: a full refund within 14 days of purchase if you have completed less than 20% of the paid lessons. 1-month passes are not refundable, except for a duplicate charge or a fault we can't fix. Write to support@rsquaredacademy.com to ask.",
+        "3-month (90 days) and 12-month (365 days) passes: a full refund within 14 days of purchase if you have completed less than 20% of the paid lessons. 1-month passes (30 days) are not refundable, except for a duplicate charge or a fault we can't fix. Write to support@rsquaredacademy.com to ask.",
       ),
     ],
   },
