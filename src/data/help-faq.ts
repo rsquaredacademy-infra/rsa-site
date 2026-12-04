@@ -93,7 +93,7 @@ export const helpSections: HelpSection[] = [
     questions: [
       q(
         'Can I get a refund?',
-        "3-month (90 days) and 12-month (365 days) passes: a full refund within 14 days of purchase if you have completed less than 20% of the paid lessons. 1-month passes are not refundable, except for a duplicate charge or a fault we can't fix. Write to support@rsquaredacademy.com to ask.",
+        "3-month (90 days) and 12-month (365 days) passes: a full refund within 14 days of purchase if you have completed less than 20% of the paid lessons. 1-month passes (30 days) are not refundable, except for a duplicate charge or a fault we can't fix. Write to support@rsquaredacademy.com to ask.",
       ),
     ],
   },
