@@ -40,7 +40,7 @@ function pk(name: string, out: string, desc: string, inside: string[] = []): RPa
 
 export const packageGroups: PackageGroup[] = [
   {
-    title: 'Regression and modelling',
+    title: 'Regression and modeling',
     pkgs: [
       pk('olsrr', 'Tools for building linear regression models.', 'Diagnostics, variable selection and influence measures for a fitted lm model.',
         ['Comprehensive Regression Output', 'Variable Selection Procedures', 'Heteroskedasticity Tests', 'Collinearity Diagnostics', 'Model Fit Assessment', 'Measures of Influence', 'Residual Diagnostics']),
@@ -53,7 +53,7 @@ export const packageGroups: PackageGroup[] = [
     pkgs: [
       pk('descriptr', 'Tools for generating descriptive and summary statistics.', 'A quick way to screen a data frame before you model it.',
         ['Data Screening', 'Summary Statistics', 'Frequency Tables', 'Cross Tables', 'Data Visualization']),
-      pk('inferr', 'Tools for inferential statistics.', 'Hypothesis tests with plain R syntax, with no formulas to memorise.',
+      pk('inferr', 'Tools for inferential statistics.', 'Hypothesis tests with plain R syntax, with no formulas to memorize.',
         ['Binomial Test', 'Test of Proportion', 't Test', 'Chi Square Test', 'Levene’s Test', 'Test of Variance', 'McNemar Test', 'Cochran Q Test', 'Runs Test']),
       pk('vistributions', 'Tools for visualizing probability distributions.', 'Plot the binomial, chi square, normal, F and t distributions.',
         ['Binomial Distribution', 'Chi Square Distribution', 'Normal Distribution', 'F Distribution', 't Distribution', 'Includes a Shiny app']),

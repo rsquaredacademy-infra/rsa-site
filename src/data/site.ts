@@ -46,7 +46,7 @@ export const footerColumns = [
     { label: 'GitHub', href: links.github },
   ] },
   { title: 'Help', links: [
-    { label: 'Help centre', href: '/help/' },
+    { label: 'Help center', href: '/help/' },
     { label: 'Support', href: '/support/' },
     { label: 'Contact', href: '/contact/' },
     { label: 'Service status', href: links.status },
@@ -209,7 +209,7 @@ export const lessonTiles = [
     image: 'lesson-diagram',
     title: 'Step-through diagrams',
     line: 'Watch each dplyr step change the table, one row group at a time.',
-    alt: 'Illustration: a small table grouped by store with group_by(), then summarised into one row per store',
+    alt: 'Illustration: a small table grouped by store with group_by(), then summarized into one row per store',
   },
   {
     image: 'lesson-datasets',

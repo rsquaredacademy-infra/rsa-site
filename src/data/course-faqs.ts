@@ -11,7 +11,7 @@ const courseHours = { intro: 'about 2 hours', dplyr: 'about 3 hours', ggplot2: '
 const nextCourses = {
   intro: 'Continue with Data Wrangling with dplyr, then Data Viz with ggplot2.',
   dplyr: 'Continue with Data Viz with ggplot2 to turn your data into charts.',
-  ggplot2: 'Practise with your own data, or read our free eBooks to explore more R topics.',
+  ggplot2: 'Practice with your own data, or read our free eBooks to explore more R topics.',
 };
 
 // Keep the visible answers and FAQPage JSON-LD on the same source of truth.

@@ -54,7 +54,7 @@ const resources = [
 
     <section class="home-section resources-section" aria-labelledby="free-h">
       <div class="wrap">
-        <div class="resources-heading"><div><p class="eyebrow">Keep learning</p><h2 id="free-h" class="t-h2">Free resources</h2><p class="t-lead">Read, watch and practise at your own pace.</p></div><div class="resource-art"><Illustration name="free-resources" /></div></div>
+        <div class="resources-heading"><div><p class="eyebrow">Keep learning</p><h2 id="free-h" class="t-h2">Free resources</h2><p class="t-lead">Read, watch and practice at your own pace.</p></div><div class="resource-art"><Illustration name="free-resources" /></div></div>
         <div class="home-resource-grid">
           {resources.map((resource) => <a class="home-resource-card" href={resource.href}><h3 class="t-h3">{resource.title}</h3><p class="t-muted">{resource.text}</p><span class="resource-action">{resource.action} <span aria-hidden="true">↗</span></span></a>)}
         </div>
