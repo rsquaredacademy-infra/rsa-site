@@ -44,6 +44,9 @@ import { operator, support } from '../../data/payment';
           <p>We store only the allowed form fields: the form type, your message or problem details, rating or problem category, course and lesson IDs, exercise step for a problem report, page path without its query or fragment, app version and submission time. Your email is optional. A problem report includes editor code only if you tick "Include my code".</p>
           <p>Submissions are kept in our forms inbox (currently Netlify Blobs; planned move to Cloudflare) and deleted after 90 days by a daily job that removes entries older than that. We do not store your IP address, user agent or spam-check token with the submission.</p>
 
+          <h3 class="font-semibold">Course waitlist</h3>
+          <p>On a course that hasn't opened yet, you can leave your email to hear when it opens. We store only your email, the course ID and the submission time, in the same forms inbox with the same spam checks. We use the address once, to tell you the course is open; it is not added to our newsletter. We keep it until the course opens and delete it 30 days after we send that email.</p>
+
           <h3 class="font-semibold">Spam protection (Cloudflare Turnstile)</h3>
           <p>Turnstile loads only when you open a feedback, problem-report or email sign-up form. Cloudflare processes your IP address and browser, device and interaction signals to decide whether you are human. It may use a cookie or browser storage for this check. Our server sends your IP address and the one-time challenge token to Cloudflare to verify the result.</p>
           <p>We do not store the token or challenge signals. We keep daily pass/fail counts and short reason codes without personal details. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a> and its <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile privacy terms</a>.</p>
@@ -75,6 +78,7 @@ import { operator, support } from '../../data/payment';
           <li>Payment and refund records: as long as tax and accounting law requires; the exact period is to be announced after accounting review. After account deletion, the email in these records will be replaced with a hash.</li>
           <li>Planned account records: login tokens, 24 hours; sessions, 30 days after expiry; payment webhook events, 90 days; progress sync operations, 30 days; audit logs, 3 years.</li>
           <li>App feedback and problem reports: 90 days.</li>
+          <li>Course waitlist emails: until the course opens, then deleted 30 days after we send the one opening email.</li>
           <li>AI helper logs, if the planned helper launches: 30 days.</li>
           <li>Sign-up emails: until you unsubscribe or ask us to delete them.</li>
           <li>Educator form messages: as long as we need them to reply and follow up.</li>
