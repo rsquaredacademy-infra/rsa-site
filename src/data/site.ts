@@ -108,7 +108,7 @@ export interface AppCourse {
   status: 'free' | 'soon';
   /** The app course home. */
   href: string;
-  /** Free courses: the first lesson, for the "Start lesson 1" button. */
+  /** Free courses: the first lesson, for the "Start the course" button. */
   firstLessonSlug?: string;
   /** A www page about the course, when there is one (the R courses). */
   detailsHref?: string;
@@ -140,7 +140,7 @@ export const appCourses: AppCourse[] = [
     note: 'After Course 3, or jump in' },
   { id: 'intro-python', order: 5, utmId: 'python', title: 'Introduction to Python', status: 'free',
     promise: 'Automate everyday business calculations with reusable Python code you can trust.',
-    lessons: 11, chapters: 3, hours: 'about 2 hours',
+    lessons: 11, chapters: 3, hours: 'about 3.5 hours',
     href: 'https://app.rsquaredacademy.com/intro-python', firstLessonSlug: 'why-python',
     note: 'After Course 4, or jump in' },
   { id: 'rfm', order: 6, utmId: 'rfm', title: 'RFM customer segmentation', status: 'soon',
@@ -162,7 +162,7 @@ export const coursePollOptions = [
   { slug: 'other', label: 'Other' },
 ] as const;
 
-export const startLessonLabel = 'Start lesson 1 now — no sign-up';
+export const startLessonLabel = 'Start the course now — no sign-up';
 
 export function startLessonHref(
   course: { href: string; firstLessonSlug: string },

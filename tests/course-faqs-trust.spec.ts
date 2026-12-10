@@ -60,7 +60,7 @@ for (const course of courses) {
     expect(answers).not.toMatch(/₹|\$|\b(?:INR|USD)\b/);
     if (course.id !== 'intro') expect(answers).toContain('take our free Introduction to R course first');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.rsquaredacademy.com${path}`);
-    const start = page.getByRole('link', { name: 'Start lesson 1 now — no sign-up', exact: true });
+    const start = page.getByRole('link', { name: 'Start the course now — no sign-up', exact: true });
     const url = new URL((await start.getAttribute('href'))!);
     expect(url.origin).toBe('https://app.rsquaredacademy.com');
     expect(url.pathname).toBe(`/${course.slug}/${course.firstLesson}`);
@@ -81,7 +81,7 @@ test('catalogue exposes FAQ pages and preserves A1 direct lesson CTAs', async ({
   for (const course of courses) {
     const card = page.locator(`section[aria-labelledby="found-h"] .course-tile[data-course="${course.slug}"]`);
     await expect(card.locator('.tile-title a')).toHaveAttribute('href', `/courses/${course.slug}/`);
-    const href = await card.getByRole('link', { name: /^Start lesson 1/ }).getAttribute('href');
+    const href = await card.getByRole('link', { name: /^Start the course/ }).getAttribute('href');
     const url = new URL(href!);
     expect(url.pathname).toBe(`/${course.slug}/${course.firstLesson}`);
     expect(Object.fromEntries(url.searchParams)).toEqual({
@@ -89,7 +89,7 @@ test('catalogue exposes FAQ pages and preserves A1 direct lesson CTAs', async ({
     });
   }
   await page.goto('/');
-  const hero = page.getByRole('link', { name: 'Start lesson 1 now — no sign-up', exact: true });
+  const hero = page.getByRole('link', { name: 'Start the course now — no sign-up', exact: true });
   const url = new URL((await hero.getAttribute('href'))!);
   expect(url.pathname).toBe('/intro-r/why-r');
   expect(url.searchParams.get('utm_content')).toBe('hero');
