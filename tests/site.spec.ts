@@ -311,7 +311,7 @@ test.describe('Extra tests', () => {
 
     const response = await page.goto('/help/');
     expect(response?.status(), 'Expected status 200 for /help/').toBe(200);
-    await expect(page.locator('h1')).toHaveText('Help centre');
+    await expect(page.locator('h1')).toHaveText('Help center');
 
     // Every section index link points at an element that exists.
     const indexHrefs = await page
