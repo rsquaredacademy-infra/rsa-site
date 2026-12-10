@@ -1,9 +1,25 @@
+# Policy A (2026-12-09): AI search and answer crawlers are welcome, like any
+# search engine; crawlers that only collect training data are not.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+Disallow: /
+
 # /s/ holds hidden media (Instagram post images): keep crawlers out, except Meta's
 # fetchers, which must be able to read /s/ig/ when publishing to Instagram.
 # noindex (X-Robots-Tag) and the sitemap exclusion are what keep it out of search.
+# meta-externalagent is a training crawler: only its /s/ig/ fetch is allowed.
+User-agent: meta-externalagent
+Allow: /s/ig/
+Disallow: /
+
+User-agent: facebookexternalhit
+Allow: /s/ig/
+
 User-agent: *
 Disallow: /s/
 
-User-agent: facebookexternalhit
-User-agent: meta-externalagent
-Allow: /s/ig/
+Sitemap: https://www.rsquaredacademy.com/sitemap-index.xml

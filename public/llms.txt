@@ -1,0 +1,34 @@
+# Rsquared Academy
+
+> Free interactive courses in R, SQL and Python for data analysis, with instant feedback. Nothing to install, no sign-up. Courses run in the browser at https://app.rsquaredacademy.com; paid passes start on 26 January 2027.
+
+Each lesson follows the same steps: see the code worked, fill in the blanks, fix the bug, then write it yourself, with instant feedback on every exercise. Rsquared Academy also makes free eBooks and open-source R packages on CRAN.
+
+## Courses
+
+- [Courses](https://www.rsquaredacademy.com/courses/): the course catalog and what is live now
+- [Introduction to R](https://www.rsquaredacademy.com/courses/intro-r/): values, vectors, data frames and functions; no experience needed
+- [Data Wrangling with dplyr](https://www.rsquaredacademy.com/courses/dplyr/): filter, sort, summarize and join data with the dplyr verbs and the pipe
+- [Data Viz with ggplot2](https://www.rsquaredacademy.com/courses/ggplot2/): build charts layer by layer, from a first scatter plot to a finished figure
+- [How we teach](https://www.rsquaredacademy.com/how-we-teach/): the four steps every lesson follows
+- [Roadmap](https://www.rsquaredacademy.com/roadmap/): what is live, being built and planned
+
+## Pricing and help
+
+- [Pricing](https://www.rsquaredacademy.com/pricing/): launch pricing from 26 January 2027; prepaid passes with no automatic renewal
+- [Help center](https://www.rsquaredacademy.com/help/): short answers about starting a course, passes, payments, refunds and privacy
+- [Refunds](https://www.rsquaredacademy.com/refund/): when and how paid access is refunded
+- [For educators](https://www.rsquaredacademy.com/educators/): the Foundations courses are free to use with a class
+
+## Free resources
+
+- [Open source](https://www.rsquaredacademy.com/open-source/): our R packages, free on CRAN with the code on GitHub
+- [Resources](https://www.rsquaredacademy.com/resources/): free eBooks, open course material, tutorials and videos
+- [Blog](https://blog.rsquaredacademy.com/): tutorials and release notes
+
+## Optional
+
+- [About](https://www.rsquaredacademy.com/about/)
+- [Privacy](https://www.rsquaredacademy.com/privacy/)
+- [Terms](https://www.rsquaredacademy.com/terms/)
+- [Contact](https://www.rsquaredacademy.com/contact/)
