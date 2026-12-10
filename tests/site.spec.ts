@@ -311,7 +311,7 @@ test.describe('Extra tests', () => {
 
     const response = await page.goto('/help/');
     expect(response?.status(), 'Expected status 200 for /help/').toBe(200);
-    await expect(page.locator('h1')).toHaveText('Help centre');
+    await expect(page.locator('h1')).toHaveText('Help center');
 
     // Every section index link points at an element that exists.
     const indexHrefs = await page
@@ -343,9 +343,9 @@ test.describe('Extra tests', () => {
 
     // Linked from Support, Contact, the footer (Help column) and Pricing.
     const linkChecks = [
-      ['/support/', '.page-head a[href="/help/"]', 'Help centre'],
-      ['/contact/', '.page-head a[href="/help/"]', 'Help centre'],
-      ['/', 'footer a[href="/help/"]', 'Help centre'],
+      ['/support/', '.page-head a[href="/help/"]', 'Help center'],
+      ['/contact/', '.page-head a[href="/help/"]', 'Help center'],
+      ['/', 'footer a[href="/help/"]', 'Help center'],
       ['/pricing/', 'a[href="/help/#can-i-get-a-refund"]', 'See the refund questions'],
     ];
     for (const [path, selector, label] of linkChecks) {
