@@ -53,7 +53,7 @@ export const helpSections: HelpSection[] = [
     questions: [
       q(
         'What can I buy?',
-        'A prepaid pass that unlocks all paid courses: 1 month (30 days), 3 months (90 days) or 12 months (365 days). Paid tracks open on 26 January 2027.',
+        'A prepaid pass that unlocks all paid courses: 1 month (30 days), 3 months (90 days) or 12 months (365 days). Get an email when paid tracks open.',
       ),
       q(
         'How much does it cost?',

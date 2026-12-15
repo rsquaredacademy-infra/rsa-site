@@ -1,5 +1,6 @@
 ---
 import type { CourseFaq } from '../data/course-faqs';
+import { openEmail } from '../data/launch';
 
 interface Props {
   faqs: CourseFaq[];
@@ -24,7 +25,7 @@ const schema = {
         {faqs.map(({ question, answer }, index) => (
           <details class="faq-item" open={index === 0}>
             <summary>{question}</summary>
-            <p class="t-muted">{answer}</p>
+            <p class="t-muted">{answer.split(openEmail.label).map((part, i) => <Fragment>{i > 0 && <a href={openEmail.href}>{openEmail.label}</a>}{part}</Fragment>)}</p>
           </details>
         ))}
       </div>

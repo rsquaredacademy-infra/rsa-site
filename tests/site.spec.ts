@@ -312,6 +312,15 @@ test.describe('Extra tests', () => {
     expect(await sitemap.text()).toContain('/pricing/');
   });
 
+  test('no page states a date for the paid tracks', async ({ request }) => {
+    for (const path of ['/', '/pricing/', '/courses/', '/courses/intro-r/', '/courses/dplyr/', '/courses/ggplot2/', '/roadmap/', '/terms/', '/help/', '/llms.txt']) {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      expect(await response.text(), path).not.toMatch(/January 2027|2027-01/);
+    }
+    expect(await (await request.get('/help/')).text()).toContain('<a href="/#signup">Get an email when paid tracks open</a>');
+  });
+
   test('help centre: 200, anchors, inbound links and sitemap', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'Desktop project only');
 
