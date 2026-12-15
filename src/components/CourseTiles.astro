@@ -1,5 +1,5 @@
 ---
-// The six course cards, the same on Home, Courses and Roadmap and in the
+// The five open course cards, the same on Home, Courses and Roadmap and in the
 // same order (SQL first): preview → language + badge → title → one-line outcome →
 // lessons · chapters · hours → button + note. Sections line up across a row
 // (CSS subgrid), the gap between rows equals the gap between columns, and
@@ -17,10 +17,8 @@ interface Props {
   headingLevel?: 3 | 4;
   /** Only these courses (the roadmap splits live and coming soon). */
   ids?: AppCourse['id'][];
-  /** One card per row (a narrow column, such as the roadmap's Next). */
-  single?: boolean;
 }
-const { placement, headingLevel = 3, ids, single = false } = Astro.props;
+const { placement, headingLevel = 3, ids } = Astro.props;
 const shown = ids ? appCourses.filter((course) => ids.includes(course.id)) : appCourses;
 const Heading = `h${headingLevel}` as 'h3' | 'h4';
 
@@ -28,7 +26,7 @@ const appLink = (course: AppCourse) =>
   `${course.href}?utm_source=www&utm_medium=courses&utm_campaign=${course.utmId}-open&utm_content=${placement}`;
 const titleHref = (course: AppCourse) => course.detailsHref ?? appLink(course);
 ---
-<ol class:list={["course-tiles", { single }]} data-course-tiles>
+<ol class="course-tiles" data-course-tiles>
   {shown.map((course) => (
     <li class="course-tile" data-course={course.id} style={`--accent: var(--course-${course.accent}); --accent-bg: var(--course-${course.accent}-bg); --accent-ink: var(--course-${course.accent}-ink)`}>
       <div class="tile-picture"><CoursePreview id={course.id} /></div>
@@ -52,13 +50,14 @@ const titleHref = (course: AppCourse) => course.detailsHref ?? appLink(course);
 </ol>
 
 <style>
-  .course-tiles { --tile-gap: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: var(--tile-gap); row-gap: 0; list-style: none; margin: 0; padding: 0; }
+  /* Five cards, no empty slot: SQL and Python share the first row, the three R courses the second. */
+  .course-tiles { --tile-gap: 24px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: var(--tile-gap); row-gap: 0; list-style: none; margin: 0; padding: 0; }
   /* Cards are subgrids, so the grid's own row gap stays 0 (a gap there would
      open inside every card). Cards after the first row get a top margin equal
      to the column gap instead. */
-  .course-tile { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); overflow: hidden; }
-  .course-tile:nth-child(n + 4) { margin-top: var(--tile-gap); }
-  .course-tiles.single { grid-template-columns: minmax(0, 1fr); }
+  .course-tile { display: grid; grid-template-rows: subgrid; grid-row: span 6; grid-column: span 2; row-gap: 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); overflow: hidden; }
+  .course-tile:nth-child(-n + 2) { grid-column: span 3; }
+  .course-tile:nth-child(n + 3) { margin-top: var(--tile-gap); }
   .tile-picture { background: var(--accent-bg); padding: 14px 18px 12px; display: flex; align-items: center; }
   .tile-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px 0; }
   .tile-order { flex: 1; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--accent-ink); }
@@ -73,7 +72,7 @@ const titleHref = (course: AppCourse) => course.detailsHref ?? appLink(course);
   .tile-note { font-size: 14px; color: var(--ink-muted); }
   @media (max-width: 860px) {
     .course-tiles { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--tile-gap); }
-    .course-tile { grid-template-rows: none; grid-row: auto; }
-    .course-tile:nth-child(n + 4) { margin-top: 0; }
+    .course-tile, .course-tile:nth-child(-n + 2) { grid-template-rows: none; grid-row: auto; grid-column: auto; }
+    .course-tile:nth-child(n + 3) { margin-top: 0; }
   }
 </style>

@@ -21,7 +21,8 @@ for (const width of [390, 820, 1280]) {
       const python = page.locator('.course-tile[data-course="intro-python"]');
       await expect(python.getByRole('link', { name: 'Introduction to Python', exact: true })).toHaveAttribute('href', /^https:\/\/app\.rsquaredacademy\.com\/intro-python\?/);
       await expect(python.locator('.tile-meta')).toContainText('11 lessons');
-      await expect(page.locator('#curriculum-next .course-tile[data-course="rfm"]')).toContainText('Coming soon');
+      await expect(page.locator('#curriculum-next .course-tile')).toHaveCount(0);
+      await expect(page.locator('#curriculum-next')).toContainText('The first paid courses. Get an email when paid courses open.');
       await expect(page.getByRole('progressbar')).toHaveCount(0);
 
       const stops = await page.locator('.track-stop').evaluateAll(elements => elements.map(element => {

@@ -91,7 +91,7 @@ export const courses = [
     long: 'Build clear charts layer by layer with ggplot2, from a first scatter plot to a finished figure.' },
 ];
 
-// The six course cards on Home, Courses and Roadmap, SQL first (then Python, R),
+// The five open course cards on Home, Courses and Roadmap, SQL first (then Python, R),
 // with the app's titles, counts and badges (app.rsquaredacademy.com home).
 // `promise` is the app card's outcome line, word for word (approved app copy,
 // including its spelling). Counts are the app's lessons · chapters · hours.
@@ -145,11 +145,6 @@ export const appCourses: AppCourse[] = [
     lessons: 13, chapters: 3, hours: 'about 4 hours',
     href: 'https://app.rsquaredacademy.com/ggplot2', firstLessonSlug: 'why-visualise', detailsHref: '/courses/ggplot2/',
     note: 'After dplyr, or jump in' },
-  { id: 'rfm', accent: 6, language: 'R', utmId: 'rfm', title: 'RFM customer segmentation', status: 'soon',
-    promise: "Find your most valuable customers, and the ones you're about to lose.",
-    lessons: 10, chapters: 3, hours: 'about 2.5 hours',
-    href: 'https://app.rsquaredacademy.com/rfm',
-    note: '10 lessons planned' },
 ];
 
 // "Which course next?" poll. `slug` is the value sent to GA4, never the label.
