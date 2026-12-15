@@ -313,7 +313,7 @@ test.describe('Extra tests', () => {
   });
 
   test('no page states a date for the paid courses, or more than one track', async ({ request }) => {
-    for (const path of ['/', '/pricing/', '/courses/', '/courses/intro-r/', '/courses/dplyr/', '/courses/ggplot2/', '/roadmap/', '/terms/', '/help/', '/llms.txt']) {
+    for (const path of ['/', '/pricing/', '/courses/', '/courses/intro-r/', '/courses/dplyr/', '/courses/ggplot2/', '/roadmap/', '/terms/', '/help/', '/delivery/', '/support/', '/how-we-teach/', '/llms.txt']) {
       const response = await request.get(path);
       expect(response.status(), path).toBe(200);
       const body = await response.text();
