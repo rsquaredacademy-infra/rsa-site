@@ -8,11 +8,11 @@ import CoursePoll from '../../components/CoursePoll.astro';
 import LearningLadder from '../../components/LearningLadder.astro';
 import LearningExplainer from '../../components/LearningExplainer.astro';
 import LearningExplainerTrigger from '../../components/LearningExplainerTrigger.astro';
-import { courses, lessonTiles, paidTracks, startLessonHref, startLessonLabel } from '../../data/site';
+import { appCourses, lessonTiles, paidTracks, startLessonHref, heroLabel } from '../../data/site';
 import { passes } from '../../data/payment';
 
-// Hero button. 'start-lesson' = "Start the course now — no sign-up" (Intro to R
-// lesson 1); 'see-courses' = "See the free courses" (scrolls to the Free courses
+// Hero button. 'start-lesson' = "Start Intro to SQL: no sign-up" (Intro to
+// SQL lesson 1); 'see-courses' = "See the free courses" (scrolls to the Free courses
 // section below). Switch here; nothing else needs to change.
 const HERO_CTA = 'see-courses' as 'start-lesson' | 'see-courses';
 ---
@@ -20,27 +20,27 @@ const HERO_CTA = 'see-courses' as 'start-lesson' | 'see-courses';
 <Base
   title="Courses"
   image="/og/courses.png"
-  imageAlt="Free interactive courses in R, SQL and Python"
+  imageAlt="Free interactive courses in SQL, Python and R"
   imageWidth={1200}
   imageHeight={627}
-  description="We're rebuilding our courses and learning platform from scratch, so you can learn R, Python and SQL in your browser with instant feedback."
+  description="We're rebuilding our courses and learning platform from scratch, so you can learn SQL, Python and R in your browser with instant feedback."
 >
   <!-- Page header -->
   <section class="sec page-sec">
     <div class="wrap flex flex-col gap-5">
       <span class="eyebrow">Courses</span>
-      <h1 class="t-h1 max-w-[760px]">Interactive courses in R, Python and SQL for data analysis</h1>
-      <p class="t-lead max-w-[680px]">We're rebuilding our courses and learning platform from scratch, so you can learn R, Python and SQL in your browser with instant feedback. Start free in R, SQL or Python — no sign-up.</p>
-      <div class="hero-actions">{HERO_CTA === 'see-courses' ? <Button href="#free-courses">See the free courses</Button> : <Button href={startLessonHref(courses[0], 'hero')}>{startLessonLabel}</Button>}<LearningExplainerTrigger /></div>
+      <h1 class="t-h1 max-w-[760px]">Interactive courses in SQL, Python and R for data analysis</h1>
+      <p class="t-lead max-w-[680px]">We're rebuilding our courses and learning platform from scratch, so you can learn SQL, Python and R in your browser with instant feedback. Start free in SQL, Python or R — no sign-up.</p>
+      <div class="hero-actions">{HERO_CTA === 'see-courses' ? <Button href="#free-courses">See the free courses</Button> : <Button href={startLessonHref({ href: appCourses[0].href, firstLessonSlug: appCourses[0].firstLessonSlug! }, 'hero')}>{heroLabel}</Button>}<LearningExplainerTrigger /></div>
     </div>
   </section>
 
-  <!-- The six course cards (CourseTiles): the R courses, Intro to SQL, Introduction to Python, RFM -->
+  <!-- The six course cards (CourseTiles): Intro to SQL, Introduction to Python, the R courses, RFM -->
   <section id="free-courses" class="sec flush" aria-labelledby="found-h">
     <div class="wrap flex flex-col gap-8">
       <div class="flex flex-col gap-2 max-w-[640px]">
         <h2 id="found-h" class="t-h2">Courses</h2>
-        <p class="t-muted">Start in R, SQL or Python. Every lesson runs in your browser, with instant feedback and nothing to install. RFM customer segmentation opens soon.</p>
+        <p class="t-muted">Start in SQL, Python or R. Every lesson runs in your browser, with instant feedback and nothing to install. RFM customer segmentation opens soon.</p>
       </div>
       <CourseTiles placement="courses-page" />
     </div>

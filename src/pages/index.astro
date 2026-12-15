@@ -7,12 +7,14 @@ import LearningExplainer from '../components/LearningExplainer.astro';
 import LearningExplainerTrigger from '../components/LearningExplainerTrigger.astro';
 import TrustSignals from '../components/TrustSignals.astro';
 import SignupBand from '../components/SignupBand.astro';
-import { courses, links, startLessonHref, startLessonLabel } from '../data/site';
+import { appCourses, links, startLessonHref, heroLabel } from '../data/site';
 import Illustration from '../components/home/Illustration.astro';
 import Courses from '../components/home/Courses.astro';
 import Inside from '../components/home/Inside.astro';
 import HeroLoop from '../components/home/HeroLoop.astro';
 import '../styles/home.css';
+// The hero button opens Intro to SQL, the first course in the list.
+const sqlCourse = { href: appCourses[0].href, firstLessonSlug: appCourses[0].firstLessonSlug! };
 const resources = [
   { title: 'eBooks', text: 'Free online books on R, from your first lines of code to wrangling and plotting.', action: 'Read the eBooks', href: links.ebooks },
   { title: 'Open courses', text: 'Free course material for learning R, to read at your own pace. Open source on GitHub.', action: 'Read the open courses', href: links.openCourses },
@@ -20,15 +22,15 @@ const resources = [
   { title: 'YouTube', text: 'Short videos that walk through R code step by step.', action: 'Watch on YouTube', href: links.youtube },
 ];
 ---
-<Base title="Rsquared Academy" description="Free interactive courses in R, SQL and Python for data analysis, with instant feedback. Nothing to install, no sign-up.">
+<Base title="Rsquared Academy" description="Free interactive courses in SQL, Python and R for data analysis, with instant feedback. Nothing to install, no sign-up.">
   <div class="home">
     <section class="home-hero" aria-labelledby="hero-h">
       <div class="wrap">
         <div class="hero-copy">
-          <p class="eyebrow">Free hands-on data courses <span aria-hidden="true">·</span> R, Python and SQL</p>
+          <p class="eyebrow">Free hands-on data courses <span aria-hidden="true">·</span> SQL, Python and R</p>
           <h1 id="hero-h">Learn data analysis by doing, in your browser.</h1>
-          <p class="t-lead">Work with realistic data in short courses using R, Python and SQL. Write code, see the result and get feedback as you go. Nothing to install.</p>
-          <div class="hero-actions"><Button href={startLessonHref(courses[0], 'hero')}>{startLessonLabel}</Button><LearningExplainerTrigger /></div>
+          <p class="t-lead">Work with realistic data in short courses using SQL, Python and R. Write code, see the result and get feedback as you go. Nothing to install.</p>
+          <div class="hero-actions"><Button href={startLessonHref(sqlCourse, 'hero')}>{heroLabel}</Button><LearningExplainerTrigger /></div>
           <p class="hero-note t-small t-muted">Free to start <span aria-hidden="true">·</span> no account needed <span aria-hidden="true">·</span> progress saved in this browser</p>
         </div>
         <HeroLoop />

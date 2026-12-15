@@ -91,7 +91,7 @@ export const courses = [
     long: 'Build clear charts layer by layer with ggplot2, from a first scatter plot to a finished figure.' },
 ];
 
-// The six course cards on Home, Courses and Roadmap, in the app's order and
+// The six course cards on Home, Courses and Roadmap, SQL first (then Python, R),
 // with the app's titles, counts and badges (app.rsquaredacademy.com home).
 // `promise` is the app card's outcome line, word for word (approved app copy,
 // including its spelling). Counts are the app's lessons · chapters · hours.
@@ -99,7 +99,9 @@ export const courses = [
 // The previews are drawn by CoursePreview.astro from course-previews.json.
 export interface AppCourse {
   id: 'intro-r' | 'dplyr' | 'ggplot2' | 'intro-sql' | 'intro-python' | 'rfm';
-  order: number;
+  /** Color set (--course-N), the same per course as in the app. */
+  accent: number;
+  language: 'SQL' | 'Python' | 'R';
   title: string;
   promise: string;
   lessons: number;
@@ -118,32 +120,32 @@ export interface AppCourse {
 }
 
 export const appCourses: AppCourse[] = [
-  { id: 'intro-r', order: 1, utmId: 'intro', title: 'Introduction to R', status: 'free',
+  { id: 'intro-sql', accent: 4, language: 'SQL', utmId: 'sql', title: 'Intro to SQL', status: 'free',
+    promise: 'Pull the numbers a business needs straight from its database with SQL.',
+    lessons: 13, chapters: 3, hours: 'about 2.5 hours',
+    href: 'https://app.rsquaredacademy.com/intro-sql', firstLessonSlug: 'why-sql',
+    note: 'No experience needed' },
+  { id: 'intro-python', accent: 5, language: 'Python', utmId: 'python', title: 'Introduction to Python', status: 'free',
+    promise: 'Automate everyday business calculations with reusable Python code you can trust.',
+    lessons: 11, chapters: 3, hours: 'about 3.5 hours',
+    href: 'https://app.rsquaredacademy.com/intro-python', firstLessonSlug: 'why-python',
+    note: 'After Intro to SQL, or jump in' },
+  { id: 'intro-r', accent: 1, language: 'R', utmId: 'intro', title: 'Introduction to R', status: 'free',
     promise: 'Use R to answer simple business questions and show the result in a clear chart.',
     lessons: 12, chapters: 3, hours: 'about 2 hours',
     href: 'https://app.rsquaredacademy.com/intro-r', firstLessonSlug: 'why-r', detailsHref: '/courses/intro-r/',
     note: 'No experience needed' },
-  { id: 'dplyr', order: 2, utmId: 'dplyr', title: 'Data Wrangling with dplyr', status: 'free',
+  { id: 'dplyr', accent: 2, language: 'R', utmId: 'dplyr', title: 'Data Wrangling with dplyr', status: 'free',
     promise: 'Turn messy, scattered tables into the clean summary a manager asks for.',
     lessons: 15, chapters: 3, hours: 'about 3 hours',
     href: 'https://app.rsquaredacademy.com/dplyr', firstLessonSlug: 'why-wrangle', detailsHref: '/courses/dplyr/',
-    note: 'After Course 1, or jump in' },
-  { id: 'ggplot2', order: 3, utmId: 'ggplot2', title: 'Data Viz with ggplot2', status: 'free',
+    note: 'After Introduction to R, or jump in' },
+  { id: 'ggplot2', accent: 3, language: 'R', utmId: 'ggplot2', title: 'Data Viz with ggplot2', status: 'free',
     promise: 'Pick the right chart for a business question and make it ready to present.',
     lessons: 13, chapters: 3, hours: 'about 4 hours',
     href: 'https://app.rsquaredacademy.com/ggplot2', firstLessonSlug: 'why-visualise', detailsHref: '/courses/ggplot2/',
-    note: 'After Course 2, or jump in' },
-  { id: 'intro-sql', order: 4, utmId: 'sql', title: 'Intro to SQL', status: 'free',
-    promise: 'Pull the numbers a business needs straight from its database with SQL.',
-    lessons: 13, chapters: 3, hours: 'about 2.5 hours',
-    href: 'https://app.rsquaredacademy.com/intro-sql', firstLessonSlug: 'why-sql',
-    note: 'After Course 3, or jump in' },
-  { id: 'intro-python', order: 5, utmId: 'python', title: 'Introduction to Python', status: 'free',
-    promise: 'Automate everyday business calculations with reusable Python code you can trust.',
-    lessons: 11, chapters: 3, hours: 'about 3.5 hours',
-    href: 'https://app.rsquaredacademy.com/intro-python', firstLessonSlug: 'why-python',
-    note: 'After Course 4, or jump in' },
-  { id: 'rfm', order: 6, utmId: 'rfm', title: 'RFM customer segmentation', status: 'soon',
+    note: 'After dplyr, or jump in' },
+  { id: 'rfm', accent: 6, language: 'R', utmId: 'rfm', title: 'RFM customer segmentation', status: 'soon',
     promise: "Find your most valuable customers, and the ones you're about to lose.",
     lessons: 10, chapters: 3, hours: 'about 2.5 hours',
     href: 'https://app.rsquaredacademy.com/rfm',
@@ -163,6 +165,8 @@ export const coursePollOptions = [
 ] as const;
 
 export const startLessonLabel = 'Start the course now — no sign-up';
+/** The main button on Home (and Courses): it names the course it opens. */
+export const heroLabel = 'Start Intro to SQL: no sign-up';
 
 export function startLessonHref(
   course: { href: string; firstLessonSlug: string },

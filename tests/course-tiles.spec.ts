@@ -1,14 +1,14 @@
 import { test, expect } from '@playwright/test';
 
 // The six course cards (CourseTiles) follow the course-card checklist on every
-// page: the app's titles and order, one 130 px preview per card with a question
+// page: the app's titles, SQL first, one 130 px preview per card with a question
 // headline, equal preview panels, and a row gap equal to the column gap.
 const pages = [
   { path: '/', grid: '#courses .course-tiles', count: 6 },
   { path: '/courses/', grid: '#free-courses .course-tiles', count: 6 },
   { path: '/roadmap/', grid: '[data-sheet="3"] .course-tiles', count: 5 },
 ];
-const titles = ['Introduction to R', 'Data Wrangling with dplyr', 'Data Viz with ggplot2', 'Intro to SQL', 'Introduction to Python', 'RFM customer segmentation'];
+const titles = ['Intro to SQL', 'Introduction to Python', 'Introduction to R', 'Data Wrangling with dplyr', 'Data Viz with ggplot2', 'RFM customer segmentation'];
 
 for (const { path, grid, count } of pages) {
   for (const width of [390, 1366]) {

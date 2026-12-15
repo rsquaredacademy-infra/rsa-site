@@ -1,6 +1,6 @@
 ---
 // The six course cards, the same on Home, Courses and Roadmap and in the
-// app's order: preview → course number + badge → title → one-line outcome →
+// same order (SQL first): preview → language + badge → title → one-line outcome →
 // lessons · chapters · hours → button + note. Sections line up across a row
 // (CSS subgrid), the gap between rows equals the gap between columns, and
 // every preview is 130 px tall (checklists: course card).
@@ -30,11 +30,10 @@ const titleHref = (course: AppCourse) => course.detailsHref ?? appLink(course);
 ---
 <ol class:list={["course-tiles", { single }]} data-course-tiles>
   {shown.map((course) => (
-    <li class="course-tile" data-course={course.id} style={`--accent: var(--course-${course.order}); --accent-bg: var(--course-${course.order}-bg); --accent-ink: var(--course-${course.order}-ink)`}>
+    <li class="course-tile" data-course={course.id} style={`--accent: var(--course-${course.accent}); --accent-bg: var(--course-${course.accent}-bg); --accent-ink: var(--course-${course.accent}-ink)`}>
       <div class="tile-picture"><CoursePreview id={course.id} /></div>
       <div class="tile-head">
-        <span class="tile-number" aria-hidden="true">{course.order}</span>
-        <span class="tile-order">Course {course.order}</span>
+        <span class="tile-order">{course.language}</span>
         <Badge tone={course.status === 'free' ? 'free' : 'soon'}>{course.status === 'free' ? 'Free' : 'Coming soon'}</Badge>
       </div>
       <Heading class="tile-title"><a href={titleHref(course)}>{course.title}</a></Heading>
@@ -62,8 +61,7 @@ const titleHref = (course: AppCourse) => course.detailsHref ?? appLink(course);
   .course-tiles.single { grid-template-columns: minmax(0, 1fr); }
   .tile-picture { background: var(--accent-bg); padding: 14px 18px 12px; display: flex; align-items: center; }
   .tile-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px 0; }
-  .tile-number { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--accent); color: var(--bg); font: 700 13px var(--font-mono); }
-  .tile-order { flex: 1; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+  .tile-order { flex: 1; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--accent-ink); }
   .tile-title { margin: 0; padding: 8px 20px 0; font-family: var(--font-display); font-size: 21px; line-height: 1.35; font-weight: 700; }
   .tile-title a { color: var(--ink); text-decoration: none; display: flex; align-items: center; min-height: 44px; }
   .tile-title a:hover { text-decoration: underline; text-underline-offset: 3px; }

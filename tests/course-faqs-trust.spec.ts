@@ -89,9 +89,9 @@ test('catalogue exposes FAQ pages and preserves A1 direct lesson CTAs', async ({
     });
   }
   await page.goto('/');
-  const hero = page.getByRole('link', { name: 'Start the course now — no sign-up', exact: true });
+  const hero = page.getByRole('link', { name: 'Start Intro to SQL: no sign-up', exact: true });
   const url = new URL((await hero.getAttribute('href'))!);
-  expect(url.pathname).toBe('/intro-r/why-r');
+  expect(url.pathname).toBe('/intro-sql/why-sql');
   expect(url.searchParams.get('utm_content')).toBe('hero');
 });
 
