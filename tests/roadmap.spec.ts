@@ -23,6 +23,8 @@ for (const width of [390, 820, 1280]) {
       await expect(python.locator('.tile-meta')).toContainText('11 lessons');
       await expect(page.locator('#curriculum-next .course-tile')).toHaveCount(0);
       await expect(page.locator('#curriculum-next')).toContainText('The first paid courses. Get an email when paid courses open.');
+      // Later never lists a course that is in the Data Analyst track.
+      await expect(page.locator('#curriculum-later .topic-tile')).toHaveText(['Domain tracks', /Data Science & Machine Learning/, 'BI dashboards']);
       await expect(page.getByRole('progressbar')).toHaveCount(0);
 
       const stops = await page.locator('.track-stop').evaluateAll(elements => elements.map(element => {

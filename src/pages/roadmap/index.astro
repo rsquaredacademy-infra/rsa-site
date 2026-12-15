@@ -137,9 +137,11 @@ const stages = [
   progress::-webkit-progress-bar { background: var(--line); }
   progress::-webkit-progress-value { background: var(--brand); border-radius: var(--radius-pill); }
   progress::-moz-progress-bar { background: var(--brand); }
-  .topic-groups { display: grid; gap: 24px; }
+  /* One topic per group: the groups share a row, with headings and tiles lined up */
+  .topic-groups { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+  .topic-group { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }
   .topic-group h4 { margin-bottom: 10px; font-family: var(--font-body); }
-  .topic-group ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .topic-group ul { display: grid; gap: 10px; }
   .topic-tile { display: flex; align-items: start; gap: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px; font-size: 16px; line-height: 22px; }
   .topic-tile :global(svg), .future-tile > :global(svg) { flex: none; color: var(--ink-muted); }
   .topic-tile small { display: block; color: var(--ink-muted); font-size: 13px; margin-top: 4px; }
@@ -157,7 +159,6 @@ const stages = [
   @media (max-width: 1100px) {
     .top-band { align-items: start; flex-direction: column; gap: 24px; }
     .feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .topic-group ul { grid-template-columns: minmax(0,1fr); }
     .platform-future { grid-template-columns: minmax(0,1fr); }
   }
   @media (max-width: 759px) {
@@ -170,7 +171,7 @@ const stages = [
     .track-stop:last-child .track-line::after, .track-arrow { display: none; }
     .track-stop p { max-width: 100%; }
     .stage-heading p { margin-left: 0; width: 100%; }
-    .feature-grid, .future-curriculum, .later-features { grid-template-columns: minmax(0,1fr); }
+    .feature-grid, .future-curriculum, .topic-groups, .later-features { grid-template-columns: minmax(0,1fr); }
     .feature-card { grid-template-rows: auto; grid-row: auto; }
     .feature-card :global(.feature-picture) { margin-bottom: 4px; }
     .future-curriculum { gap: 36px; }

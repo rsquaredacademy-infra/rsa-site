@@ -1,14 +1,7 @@
 // The roadmap's course cards come from appCourses in site.ts (CourseTiles).
 export const plannedTopics = [
-  { title: 'Analysis', items: [
-    { title: 'Excel', icon: 'table' },
-    { title: 'Statistics for Analysts', icon: 'chart' },
-    { title: 'Domain tracks', icon: 'layers' },
-  ] },
-  { title: 'Machine learning', items: [
-    { title: 'AI for Data Analysts', icon: 'spark' },
-    { title: 'Data Science & Machine Learning', note: 'Exploring', icon: 'nodes' },
-  ] },
+  { title: 'Analysis', items: [{ title: 'Domain tracks', icon: 'layers' }] },
+  { title: 'Machine learning', items: [{ title: 'Data Science & Machine Learning', note: 'Exploring', icon: 'nodes' }] },
   { title: 'Engineering & BI', items: [{ title: 'BI dashboards', icon: 'dashboard' }] },
 ];
 export const roadmapFeatures = [
