@@ -24,7 +24,7 @@ export const support = {
   responseTime: '2 business days',
 };
 
-// Launch prices, effective 26 January 2027: INR in India, one USD price for every
+// Launch prices, effective when paid tracks open: INR in India, one USD price for every
 // country outside India (Aravind, 2026-11-14). Pass lengths are exact.
 export const passes = {
   monthly: { name: '1-month pass', exact: '1-month pass (30 days)', months: 1, days: 30, priceINR: 299, priceUSD: 12 },

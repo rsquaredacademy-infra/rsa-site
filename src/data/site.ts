@@ -223,9 +223,36 @@ export const lessonTiles = [
   },
 ];
 
-// Paid tracks. One business dataset (ShopVibe) runs through every course.
+// Paid tracks in opening order: SQL, Python, then R. One business dataset (ShopVibe) runs through every course.
 // `curriculum` is one course per bullet on the pricing and courses cards.
+export const paidTrackOrder = 'The Data Analyst track opens first: SQL, then Python. The R track comes later.';
 export const paidTracks = [
+  {
+    id: 'sql-for-data-analysts',
+    title: 'SQL for Data Analysts',
+    summary: 'Query the ShopVibe database and build the customer analysis analysts use.',
+    curriculum: [
+      'Querying, joins and aggregation',
+      'Text, dates and CASE',
+      'Window functions and CTEs',
+      'RFM, cohorts and retention',
+      'Capstone',
+    ],
+    note: 'Builds on the free Intro to SQL course.',
+  },
+  {
+    id: 'data-analyst-with-python',
+    title: 'Data Analyst with Python',
+    summary: 'Work through analyst tasks on the same online shop data, in Python.',
+    curriculum: [
+      'RFM and customer segmentation',
+      'SQL in Python',
+      'Market basket analysis',
+      'A/B testing',
+      'Capstone',
+    ],
+    note: 'Builds on the free Introduction to Python course.',
+  },
   {
     id: 'data-analyst-with-r',
     title: 'Data Analyst with R',
@@ -238,31 +265,5 @@ export const paidTracks = [
       'Capstone',
     ],
     note: 'Builds on the free Introduction to R, dplyr and ggplot2 courses.',
-  },
-  {
-    id: 'data-analyst-with-python',
-    title: 'Data Analyst with Python',
-    summary: 'The same analyst projects as the R track, written in Python.',
-    curriculum: [
-      'RFM and customer segmentation',
-      'SQL in Python',
-      'Market basket analysis',
-      'A/B testing',
-      'Capstone',
-    ],
-    note: 'The same modules as the R track, written in Python.',
-  },
-  {
-    id: 'sql-for-data-analysts',
-    title: 'SQL for Data Analysts',
-    summary: 'Query the ShopVibe database and build the customer analysis analysts use.',
-    curriculum: [
-      'Querying, joins and aggregation',
-      'Text, dates and CASE',
-      'Window functions and CTEs',
-      'RFM, cohorts and retention',
-      'Capstone',
-    ],
-    note: 'Uses the ShopVibe dataset from the other tracks.',
   },
 ];
