@@ -1,14 +1,14 @@
 import { test, expect } from '@playwright/test';
 
-// The six course cards (CourseTiles) follow the course-card checklist on every
+// The five course cards (CourseTiles) follow the course-card checklist on every
 // page: the app's titles, SQL first, one 130 px preview per card with a question
 // headline, equal preview panels, and a row gap equal to the column gap.
 const pages = [
-  { path: '/', grid: '#courses .course-tiles', count: 6 },
-  { path: '/courses/', grid: '#free-courses .course-tiles', count: 6 },
+  { path: '/', grid: '#courses .course-tiles', count: 5 },
+  { path: '/courses/', grid: '#free-courses .course-tiles', count: 5 },
   { path: '/roadmap/', grid: '[data-sheet="3"] .course-tiles', count: 5 },
 ];
-const titles = ['Intro to SQL', 'Introduction to Python', 'Introduction to R', 'Data Wrangling with dplyr', 'Data Viz with ggplot2', 'RFM customer segmentation'];
+const titles = ['Intro to SQL', 'Introduction to Python', 'Introduction to R', 'Data Wrangling with dplyr', 'Data Viz with ggplot2'];
 
 for (const { path, grid, count } of pages) {
   for (const width of [390, 1366]) {
@@ -45,23 +45,24 @@ for (const { path, grid, count } of pages) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
         if (width === 1366 && count > 3) {
           const columnGap = Math.round(boxes[1].left - boxes[0].right);
-          expect(boxes[3].top - boxes[0].bottom).toBe(columnGap);
-          for (const row of [boxes.slice(0, 3), boxes.slice(3)])
+          expect(boxes[2].top - boxes[0].bottom).toBe(columnGap);
+          // SQL and Python, then the three R courses: both rows fill the full width.
+          for (const row of [boxes.slice(0, 2), boxes.slice(2)]) {
             for (const box of row) expect(box.bottom).toBe(row[0].bottom);
+            expect(Math.abs(row[0].left - boxes[0].left)).toBeLessThan(1);
+            expect(Math.abs(row.at(-1)!.right - boxes[1].right)).toBeLessThan(1);
+          }
         }
       });
     }
   }
 }
 
-test('the RFM card is on the course lists, coming soon', async ({ page }, testInfo) => {
+test('no course is shown as coming or opening soon', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Desktop project only');
   for (const path of ['/', '/courses/', '/roadmap/']) {
     await page.goto(path);
-    const rfm = page.locator('.course-tile[data-course="rfm"]');
-    await expect(rfm).toHaveCount(1);
-    await expect(rfm.locator('.tile-title')).toHaveText('RFM customer segmentation');
-    await expect(rfm).toContainText('Coming soon');
-    await expect(rfm.locator('.tile-meta')).toHaveText(/10 lessons.*3 chapters.*about 2\.5 hours/);
+    await expect(page.locator('.course-tile[data-course="rfm"]')).toHaveCount(0);
+    expect(await page.locator('main').innerText(), path).not.toMatch(/RFM customer segmentation|(coming|opening|opens) soon/i);
   }
 });

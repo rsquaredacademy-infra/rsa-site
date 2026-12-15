@@ -50,7 +50,8 @@ for (const course of courses) {
     expect(answers).toContain('This free course does not include a certificate.');
     expect(answers).not.toContain('Not yet');
     expect(answers).toContain('Intro to SQL (all 13 lessons) and Introduction to Python (all 11 lessons) are open now');
-    expect(answers).toContain('26 January 2027');
+    expect(answers).not.toContain('January 2027');
+    await expect(page.locator('#course-faq a', { hasText: 'Get an email when paid courses open' })).toHaveAttribute('href', '/#signup');
     expect(answers).toContain(`${course.hours}, at your own pace`);
     const faqWidth = await page.locator('.faq-content').evaluate((el) => el.getBoundingClientRect().width);
     expect(faqWidth).toBeLessThanOrEqual(760);

@@ -43,7 +43,7 @@ export const freeCoursePages = courses.map((course) => {
     },
     {
       question: 'What comes after this course?',
-      answer: `${nextCourses[course.id as keyof typeof nextCourses]} Our introductions to R, SQL and Python are free forever. Intro to SQL (all 13 lessons) and Introduction to Python (all 11 lessons) are open now. Paid courses start on 26 January 2027.`,
+      answer: `${nextCourses[course.id as keyof typeof nextCourses]} Our introductions to SQL, Python and R are free forever. Intro to SQL (all 13 lessons) and Introduction to Python (all 11 lessons) are open now. Get an email when paid courses open.`,
     },
     {
       question: 'Can I use it on my phone?',

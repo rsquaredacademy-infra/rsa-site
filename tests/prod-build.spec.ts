@@ -81,11 +81,11 @@ test.describe('production build', () => {
     }
   });
 
-  test('course cards: the six previews are drawn with their question headlines', async ({}, testInfo) => {
+  test('course cards: the five previews are drawn with their question headlines', async ({}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'Desktop project only');
     for (const page of ['index.html', join('courses', 'index.html')]) {
       const html = readFileSync(join(OUT_DIR, page), 'utf8');
-      for (const id of ['intro-r', 'dplyr', 'ggplot2', 'intro-sql', 'intro-python', 'rfm']) {
+      for (const id of ['intro-r', 'dplyr', 'ggplot2', 'intro-sql', 'intro-python']) {
         const svg = html.match(new RegExp(String.raw`<svg[^>]*data-preview="${id}"[^>]*>[\s\S]*?</svg>`));
         expect(svg, `${id} preview on ${page}`).not.toBeNull();
         expect(svg![0]).toMatch(/aria-label="[^"]+\?[^"]+"/);

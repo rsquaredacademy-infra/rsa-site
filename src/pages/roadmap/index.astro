@@ -7,9 +7,10 @@ import Crop from '../../components/roadmap/Crop.astro';
 import CourseTiles from '../../components/CourseTiles.astro';
 import { links } from '../../data/site';
 import { plannedTopics, roadmapFeatures } from '../../data/roadmap';
+import { openEmail } from '../../data/launch';
 const stages = [
   { id: 'now', title: 'Now', status: 'Live', line: 'SQL, Python, R, dplyr and ggplot2. Open a course and start learning.' },
-  { id: 'next', title: 'Next', status: 'Being built', line: 'The first paid courses, from 26 January 2027.' },
+  { id: 'next', title: 'Next', status: 'Being built', line: 'The first paid courses.' },
   { id: 'later', title: 'Later', status: 'Planned', line: 'More ways to analyze data, build models and share what you find.' },
 ];
 ---
@@ -45,8 +46,7 @@ const stages = [
       <div class="future-curriculum">
         <div id="curriculum-next" data-sheet="4">
           <div class="stage-heading"><h3 class="t-h3">Next</h3><span class="status next">Being built</span></div>
-          <p class="t-muted">The first paid courses open on 26 January 2027.</p>
-          <div class="next-course"><CourseTiles placement="roadmap" headingLevel={4} ids={['rfm']} single /></div>
+          <p class="t-muted">The first paid courses. <a href={openEmail.href}>{openEmail.label}</a>.</p>
         </div>
         <div id="curriculum-later" data-sheet="5">
           <div class="stage-heading"><h3 class="t-h3">Later</h3><span class="status later">Planned</span></div>
@@ -127,9 +127,8 @@ const stages = [
   h4 a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; color: var(--ink); text-decoration: none; }
   h4 a:hover { color: var(--link); text-decoration: underline; }
   h4 a span { color: var(--link); font-family: var(--font-body); font-size: 20px; }
-  .future-curriculum { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 32px; margin-top: 48px; }
+  .future-curriculum { display: grid; grid-template-columns: minmax(0,1fr); gap: 48px; margin-top: 48px; }
   .future-curriculum > div { scroll-margin-top: 100px; }
-  .next-course { margin-top: 20px; }
   .python-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); }
   .python-card :global(picture) { max-width: 258px; margin: 12px auto 0; }
   .python-copy { display: grid; gap: 12px; padding: 12px 20px 20px; }
@@ -138,9 +137,11 @@ const stages = [
   progress::-webkit-progress-bar { background: var(--line); }
   progress::-webkit-progress-value { background: var(--brand); border-radius: var(--radius-pill); }
   progress::-moz-progress-bar { background: var(--brand); }
-  .topic-groups { display: grid; gap: 24px; }
+  /* One topic per group: the groups share a row, with headings and tiles lined up */
+  .topic-groups { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+  .topic-group { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }
   .topic-group h4 { margin-bottom: 10px; font-family: var(--font-body); }
-  .topic-group ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .topic-group ul { display: grid; gap: 10px; }
   .topic-tile { display: flex; align-items: start; gap: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px; font-size: 16px; line-height: 22px; }
   .topic-tile :global(svg), .future-tile > :global(svg) { flex: none; color: var(--ink-muted); }
   .topic-tile small { display: block; color: var(--ink-muted); font-size: 13px; margin-top: 4px; }
@@ -158,8 +159,6 @@ const stages = [
   @media (max-width: 1100px) {
     .top-band { align-items: start; flex-direction: column; gap: 24px; }
     .feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .future-curriculum { grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); gap: 24px; }
-    .topic-group ul { grid-template-columns: minmax(0,1fr); }
     .platform-future { grid-template-columns: minmax(0,1fr); }
   }
   @media (max-width: 759px) {
@@ -172,7 +171,7 @@ const stages = [
     .track-stop:last-child .track-line::after, .track-arrow { display: none; }
     .track-stop p { max-width: 100%; }
     .stage-heading p { margin-left: 0; width: 100%; }
-    .feature-grid, .future-curriculum, .later-features { grid-template-columns: minmax(0,1fr); }
+    .feature-grid, .future-curriculum, .topic-groups, .later-features { grid-template-columns: minmax(0,1fr); }
     .feature-card { grid-template-rows: auto; grid-row: auto; }
     .feature-card :global(.feature-picture) { margin-bottom: 4px; }
     .future-curriculum { gap: 36px; }

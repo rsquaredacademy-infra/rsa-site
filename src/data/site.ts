@@ -91,7 +91,7 @@ export const courses = [
     long: 'Build clear charts layer by layer with ggplot2, from a first scatter plot to a finished figure.' },
 ];
 
-// The six course cards on Home, Courses and Roadmap, SQL first (then Python, R),
+// The five open course cards on Home, Courses and Roadmap, SQL first (then Python, R),
 // with the app's titles, counts and badges (app.rsquaredacademy.com home).
 // `promise` is the app card's outcome line, word for word (approved app copy,
 // including its spelling). Counts are the app's lessons · chapters · hours.
@@ -145,11 +145,6 @@ export const appCourses: AppCourse[] = [
     lessons: 13, chapters: 3, hours: 'about 4 hours',
     href: 'https://app.rsquaredacademy.com/ggplot2', firstLessonSlug: 'why-visualise', detailsHref: '/courses/ggplot2/',
     note: 'After dplyr, or jump in' },
-  { id: 'rfm', accent: 6, language: 'R', utmId: 'rfm', title: 'RFM customer segmentation', status: 'soon',
-    promise: "Find your most valuable customers, and the ones you're about to lose.",
-    lessons: 10, chapters: 3, hours: 'about 2.5 hours',
-    href: 'https://app.rsquaredacademy.com/rfm',
-    note: '10 lessons planned' },
 ];
 
 // "Which course next?" poll. `slug` is the value sent to GA4, never the label.
@@ -223,46 +218,26 @@ export const lessonTiles = [
   },
 ];
 
-// Paid tracks. One business dataset (ShopVibe) runs through every course.
-// `curriculum` is one course per bullet on the pricing and courses cards.
-export const paidTracks = [
-  {
-    id: 'data-analyst-with-r',
-    title: 'Data Analyst with R',
-    summary: 'Start with R, then work through analyst tasks on a realistic online shop dataset.',
-    curriculum: [
-      'RFM and customer segmentation',
-      'SQL in R',
-      'Market basket analysis',
-      'A/B testing',
-      'Capstone',
-    ],
-    note: 'Builds on the free Introduction to R, dplyr and ggplot2 courses.',
+// One Data Analyst track (Aravind, 2026-12-15): SQL for everyone, then Python, R or both.
+// Courses and their order come from the catalog approved on 2026-12-07; the two routes pair up row by row.
+// The paid courses use one business dataset (ShopVibe).
+export const dataAnalystTrack = {
+  title: 'One Data Analyst track: SQL, with Python or R',
+  text: 'Everyone learns SQL. Then choose Python, R or both. SQL with Python opens first. SQL with R follows soon.',
+  core: {
+    title: 'The SQL core',
+    text: 'Everyone starts here: SQL, then spreadsheet formulas.',
+    courses: ['Intro to SQL (free)', 'SQL joins and subqueries', 'Window functions and CTEs', 'Text, dates and CASE in SQL', 'Spreadsheet formulas for analysts'],
   },
-  {
-    id: 'data-analyst-with-python',
-    title: 'Data Analyst with Python',
-    summary: 'The same analyst projects as the R track, written in Python.',
-    curriculum: [
-      'RFM and customer segmentation',
-      'SQL in Python',
-      'Market basket analysis',
-      'A/B testing',
-      'Capstone',
-    ],
-    note: 'The same modules as the R track, written in Python.',
-  },
-  {
-    id: 'sql-for-data-analysts',
-    title: 'SQL for Data Analysts',
-    summary: 'Query the ShopVibe database and build the customer analysis analysts use.',
-    curriculum: [
-      'Querying, joins and aggregation',
-      'Text, dates and CASE',
-      'Window functions and CTEs',
-      'RFM, cohorts and retention',
-      'Capstone',
-    ],
-    note: 'Uses the ShopVibe dataset from the other tracks.',
-  },
-];
+  routes: [
+    {
+      id: 'route-python', badge: 'Opens first', title: 'Python route', text: 'The analyst skills, in Python.',
+      courses: ['Introduction to Python (free)', 'pandas', 'Data cleaning in Python', 'Charts in Python', 'SQL in Python', 'Statistics for analysts', 'A/B testing in Python', 'Customer analytics', 'Reporting and storytelling', 'AI-assisted analysis', 'Capstone'],
+    },
+    {
+      id: 'route-r', badge: 'Follows soon', title: 'R route', text: 'The same analyst skills, in R.',
+      courses: ['Introduction to R (free)', 'Data Wrangling with dplyr (free)', 'Importing and cleaning data in R', 'Data Viz with ggplot2 (free)', 'SQL in R', 'Statistics for analysts', 'A/B testing in R', 'Customer analytics', 'Reporting and storytelling', 'AI-assisted analysis', 'Capstone'],
+    },
+  ],
+  note: "Courses marked free are open now. The paid courses aren't open yet.",
+};

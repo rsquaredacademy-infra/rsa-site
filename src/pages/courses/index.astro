@@ -1,14 +1,14 @@
 ---
 // Courses page.
 import Base from '../../layouts/Base.astro';
-import Badge from '../../components/Badge.astro';
+import DataAnalystTrack from '../../components/DataAnalystTrack.astro';
 import Button from '../../components/Button.astro';
 import CourseTiles from '../../components/CourseTiles.astro';
 import CoursePoll from '../../components/CoursePoll.astro';
 import LearningLadder from '../../components/LearningLadder.astro';
 import LearningExplainer from '../../components/LearningExplainer.astro';
 import LearningExplainerTrigger from '../../components/LearningExplainerTrigger.astro';
-import { appCourses, lessonTiles, paidTracks, startLessonHref, heroLabel } from '../../data/site';
+import { appCourses, dataAnalystTrack, lessonTiles, startLessonHref, heroLabel } from '../../data/site';
 import { passes } from '../../data/payment';
 
 // Hero button. 'start-lesson' = "Start Intro to SQL: no sign-up" (Intro to
@@ -35,12 +35,12 @@ const HERO_CTA = 'see-courses' as 'start-lesson' | 'see-courses';
     </div>
   </section>
 
-  <!-- The six course cards (CourseTiles): Intro to SQL, Introduction to Python, the R courses, RFM -->
+  <!-- The five open course cards (CourseTiles): Intro to SQL, Introduction to Python, the R courses -->
   <section id="free-courses" class="sec flush" aria-labelledby="found-h">
     <div class="wrap flex flex-col gap-8">
       <div class="flex flex-col gap-2 max-w-[640px]">
         <h2 id="found-h" class="t-h2">Courses</h2>
-        <p class="t-muted">Start in SQL, Python or R. Every lesson runs in your browser, with instant feedback and nothing to install. RFM customer segmentation opens soon.</p>
+        <p class="t-muted">Start in SQL, Python or R. Every lesson runs in your browser, with instant feedback and nothing to install.</p>
       </div>
       <CourseTiles placement="courses-page" />
     </div>
@@ -91,29 +91,17 @@ const HERO_CTA = 'see-courses' as 'start-lesson' | 'see-courses';
     </div>
   </section>
 
-  <!-- Paid tracks -->
+  <!-- The Data Analyst track -->
   <section class="sec" aria-labelledby="paid-h">
     <div class="wrap flex flex-col gap-8">
       <div class="flex flex-col gap-2 max-w-[680px]">
-        <div><Badge tone="soon">Coming 2027</Badge></div>
-        <h2 id="paid-h" class="t-h2">Paid tracks</h2>
-        <p class="t-muted">Choose a {passes.monthly.exact}, a {passes.quarterly.exact} or a {passes.annual.exact}. All three cover all paid tracks, with prepaid, one-time payments and no automatic renewal. See <a href="/pricing/">launch pricing</a>. One business dataset, the ShopVibe online shop, runs through every course. You build the skills analysts use, in your browser, with instant feedback.</p>
+        <h2 id="paid-h" class="t-h2">{dataAnalystTrack.title}</h2>
+        <p class="t-lead">{dataAnalystTrack.text}</p>
+        <p class="t-muted">Choose a {passes.monthly.exact}, a {passes.quarterly.exact} or a {passes.annual.exact}. All three cover all paid courses, with prepaid, one-time payments and no automatic renewal. See <a href="/pricing/">launch pricing</a>. The paid courses use one business dataset, the ShopVibe online shop. You build the skills analysts use, in your browser, with instant feedback.</p>
       </div>
-      <div class="three rsa-card-grid rsa-card-grid--tracks">
-        {paidTracks.map((track) => (
-          <article class="rsa-card" id={track.id}>
-            <div class="rsa-card-badges"><Badge tone="soon">Coming 2027</Badge></div>
-            <h3 class="rsa-card-title">{track.title}</h3>
-            <p class="rsa-card-text">{track.summary}</p>
-            <ul class="t-small t-muted track-list">
-              {track.curriculum.map((course) => <li>{course}</li>)}
-            </ul>
-            <p class="t-small t-muted track-note">{track.note}</p>
-          </article>
-        ))}
-      </div>
+      <DataAnalystTrack />
       <div>
-        <Button variant="secondary" href="/#signup">Hear when the tracks open</Button>
+        <Button variant="secondary" href="/#signup">Get an email when paid courses open</Button>
       </div>
     </div>
   </section>
@@ -137,8 +125,6 @@ const HERO_CTA = 'see-courses' as 'start-lesson' | 'see-courses';
 
 <style>
   .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
-  .track-list { margin: 0; padding-left: 20px; list-style: disc; display: flex; flex-direction: column; gap: 4px; }
   .lesson-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
   .lesson-grid > .lesson-tile { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: var(--space-3); align-content: start; min-width: 0; }
   .lesson-tile picture { display: block; min-width: 0; }
@@ -148,8 +134,7 @@ const HERO_CTA = 'see-courses' as 'start-lesson' | 'see-courses';
     .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
-    .three { grid-template-columns: minmax(0, 1fr); }
-  }
+    }
   @media (max-width: 600px) {
     .hero-actions { flex-direction: column; align-items: stretch; }
     .lesson-grid { grid-template-columns: minmax(0, 1fr); }

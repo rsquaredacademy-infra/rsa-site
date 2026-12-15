@@ -2,16 +2,18 @@
 import Base from '../../layouts/Base.astro';
 import { helpSections } from '../../data/help-faq';
 import { contactPhone, contactWhatsAppUrl } from '../../data/site';
+import { openEmail } from '../../data/launch';
 
 const email = 'support@rsquaredacademy.com';
 
-// The copy is plain text in the data file; turn the email and the two urls it
-// names into links without changing a word.
+// The copy is plain text in the data file; turn the email, the urls and
+// the sign-up line it names into links without changing a word.
 const withLinks = (text: string) =>
   text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
+    .replaceAll(openEmail.label, `<a href="${openEmail.href}">${openEmail.label}</a>`)
     .replaceAll(email, `<a href="mailto:${email}">${email}</a>`)
     .replaceAll(
       `${contactPhone.display} (WhatsApp)`,

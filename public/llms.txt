@@ -1,6 +1,6 @@
 # Rsquared Academy
 
-> Free interactive courses in R, SQL and Python for data analysis, with instant feedback. Nothing to install, no sign-up. Courses run in the browser at https://app.rsquaredacademy.com; paid passes start on 26 January 2027.
+> Free interactive courses in SQL, Python and R for data analysis, with instant feedback. Nothing to install, no sign-up. Courses run in the browser at https://app.rsquaredacademy.com; paid courses are not open yet: get an email when they open at https://www.rsquaredacademy.com/#signup.
 
 Each lesson follows the same steps: see the code worked, fill in the blanks, fix the bug, then write it yourself, with instant feedback on every exercise. Rsquared Academy also makes free eBooks and open-source R packages on CRAN.
 
@@ -15,7 +15,7 @@ Each lesson follows the same steps: see the code worked, fill in the blanks, fix
 
 ## Pricing and help
 
-- [Pricing](https://www.rsquaredacademy.com/pricing/): launch pricing from 26 January 2027; prepaid passes with no automatic renewal
+- [Pricing](https://www.rsquaredacademy.com/pricing/): launch pricing; prepaid passes with no automatic renewal
 - [Help center](https://www.rsquaredacademy.com/help/): short answers about starting a course, passes, payments, refunds and privacy
 - [Refunds](https://www.rsquaredacademy.com/refund/): when and how paid access is refunded
 - [For educators](https://www.rsquaredacademy.com/educators/): the Foundations courses are free to use with a class

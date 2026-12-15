@@ -296,14 +296,33 @@ test.describe('Extra tests', () => {
     const pricing = await page.request.get('/pricing/');
     expect(pricing.status()).toBe(200);
     const html = await pricing.text();
-    for (const text of ['₹299', '₹629', '₹1,299', '30 days', '90 days', '365 days', 'Passes from 26 January 2027', 'Available from 26 January 2027', 'Outside India:', '$12', '$29', '$79', 'less than 20% of the paid lessons', 'Prices go up when the full paid track is live']) {
+    for (const text of ['₹299', '₹629', '₹1,299', '30 days', '90 days', '365 days', 'Get an email when paid courses open', 'One Data Analyst track: SQL, with Python or R', 'Everyone learns SQL. Then choose Python, R or both. SQL with Python opens first. SQL with R follows soon.', 'Outside India:', '$12', '$29', '$79', 'less than 20% of the paid lessons', 'Prices go up when the full paid track is live']) {
       expect(html).toContain(text);
     }
     expect(html).not.toContain('[TBD]');
     expect(html).not.toContain('noindex');
+    expect(html).toContain('One pass for every paid course');
+    expect(html, 'no launch date on the pricing page').not.toContain('January 2027');
+    const emailLinks = page.getByRole('link', { name: 'Get an email when paid courses open', exact: true });
+    await expect(emailLinks).toHaveCount(2);
+    for (const link of await emailLinks.all()) await expect(link).toHaveAttribute('href', '/#signup');
+    await expect(page.locator('#data-analyst .rsa-card-title')).toHaveText(['The SQL core', 'Python route', 'R route']);
     const sitemap = await page.request.get('/sitemap-0.xml');
     expect(sitemap.status()).toBe(200);
     expect(await sitemap.text()).toContain('/pricing/');
+  });
+
+  test('no page states a date for the paid courses, or more than one track', async ({ request }) => {
+    for (const path of ['/', '/pricing/', '/courses/', '/courses/intro-r/', '/courses/dplyr/', '/courses/ggplot2/', '/roadmap/', '/terms/', '/help/', '/delivery/', '/support/', '/how-we-teach/', '/llms.txt']) {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      const body = await response.text();
+      expect(body, path).not.toMatch(/January 2027|2027-01|Coming 2027|coming in 2027/);
+      // how-we-teach still says "The paid tracks" in one line: its new wording was not on the reviewed sheet (2026-12-15).
+      if (path !== '/how-we-teach/')
+        expect(body, path).not.toMatch(/(all|both|three|every|the) paid tracks?\b|R track|Python track/i);
+    }
+    expect(await (await request.get('/help/')).text()).toContain('<a href="/#signup">Get an email when paid courses open</a>');
   });
 
   test('help centre: 200, anchors, inbound links and sitemap', async ({ page }, testInfo) => {
@@ -437,19 +456,12 @@ test.describe('Extra tests', () => {
     { path: '/courses/', grid: 'section[aria-labelledby="found-h"] .course-tiles', parts: ['.tile-picture', '.tile-head', '.tile-title', '.tile-promise', '.tile-meta', '.tile-foot'] },
     { path: '/educators/', grid: '.rsa-card-grid', parts: ['.rsa-card-title', '.rsa-card-text'] },
     { path: '/', grid: '.home-resource-grid', parts: ['h3', '.t-muted', '.resource-action'] },
-    // Paid tracks: title, summary, curriculum list and note line up, with no empty space at the end.
-    {
-      path: '/courses/',
-      grid: 'section[aria-labelledby="paid-h"] .rsa-card-grid',
-      parts: ['.rsa-card-title', '.rsa-card-text', '.track-list', '.track-note'],
-      evenLists: true,
-    },
   ];
-  for (const { path, grid, parts, evenLists } of alignmentCases) {
+  for (const { path, grid, parts } of alignmentCases) {
     test(`card sections align across a row: ${grid} on ${path}`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name === 'phone', 'Cards stack in one column on phones');
       await page.goto(path);
-      const misaligned = await page.evaluate(({ grid, parts, evenLists }) => {
+      const misaligned = await page.evaluate(({ grid, parts }) => {
         const cards = Array.from(document.querySelector(grid)!.children) as HTMLElement[];
         // group cards by row (same top edge)
         const rows = new Map<number, HTMLElement[]>();
@@ -464,28 +476,32 @@ test.describe('Extra tests', () => {
             const tops = row.map((c) => Math.round(c.querySelector(part)!.getBoundingClientRect().top));
             if (Math.max(...tops) - Math.min(...tops) > 1) issues.push(`${part}: tops ${tops.join(', ')}`);
           }
-          if (evenLists) {
-            const counts = row.map((c) => c.querySelectorAll('.track-list li').length);
-            if (new Set(counts).size > 1) issues.push(`curriculum bullets: ${counts.join(', ')}`);
-            for (const c of row) {
-              const title = c.querySelector('.rsa-card-title')!.textContent;
-              const note = c.querySelector('.track-note')!;
-              const pad = parseFloat(getComputedStyle(c).paddingBottom);
-              const leftover = Math.round(c.getBoundingClientRect().bottom - note.getBoundingClientRect().bottom - pad);
-              if (leftover > 1) issues.push(`${title}: empty space below the note (${leftover}px)`);
-              // Every section must be followed by exactly the grid gap: no blank line inside a card.
-              const sections = Array.from(c.children) as HTMLElement[];
-              const rowGap = parseFloat(getComputedStyle(c).rowGap) || 0;
-              for (let i = 1; i < sections.length; i++) {
-                const gap = Math.round(sections[i].getBoundingClientRect().top - sections[i - 1].getBoundingClientRect().bottom);
-                if (Math.abs(gap - rowGap) > 1) issues.push(`${title}: ${gap}px gap before section ${i + 1} (expected ${rowGap}px)`);
-              }
-            }
-          }
         }
         return issues;
-      }, { grid, parts, evenLists: evenLists ?? false });
+      }, { grid, parts });
       expect(misaligned, `Misaligned card sections in ${grid} on ${path}`).toEqual([]);
+    });
+  }
+
+  // The two routes carry equal weight: same width, same number of courses, every pair on one line, phones included.
+  for (const path of ['/courses/', '/pricing/']) {
+    test(`the Python and R routes line up on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const routes = page.locator('#data-analyst .track-route');
+      await expect(routes).toHaveCount(2);
+      await expect(page.locator('#data-analyst .rsa-badge')).toHaveText(['Opens first', 'Follows soon']);
+      await expect(page.locator('#data-analyst .track-core-list li')).toHaveCount(5);
+      const [python, r] = await routes.evaluateAll((items) => items.map((item) => ({
+        tops: ['.rsa-badge', '.rsa-card-title', '.rsa-card-text'].map((part) => Math.round(item.querySelector(part)!.getBoundingClientRect().top)),
+        courses: Array.from(item.querySelectorAll('li')).map((li) => Math.round(li.getBoundingClientRect().top)),
+        width: item.getBoundingClientRect().width,
+        over: item.scrollWidth - item.clientWidth,
+      })));
+      expect(python.courses).toHaveLength(11);
+      expect(r.courses).toEqual(python.courses);
+      expect(r.tops).toEqual(python.tops);
+      expect(Math.abs(r.width - python.width)).toBeLessThanOrEqual(1);
+      expect([python.over, r.over]).toEqual([0, 0]);
     });
   }
 });

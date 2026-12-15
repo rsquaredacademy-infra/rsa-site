@@ -1,23 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
-import Badge from '../components/Badge.astro';
 import Button from '../components/Button.astro';
-import { paidTracks } from '../data/site';
+import DataAnalystTrack from '../components/DataAnalystTrack.astro';
+import { dataAnalystTrack } from '../data/site';
+import { openEmail } from '../data/launch';
 import { passes, internationalPrice, passChoiceNote, passLengthNote, stackingNote, priceRiseNote, reminderNote, morTermsNote, pricingPublished } from '../data/payment';
 import { refundQuestionId } from '../data/help-faq';
 ---
 
 <Base
   title="Pricing"
-  description={`Rsquared Academy launch pricing from 26 January 2027: ₹${passes.monthly.priceINR.toLocaleString('en-IN')} for ${passes.monthly.days} days, ₹${passes.quarterly.priceINR.toLocaleString('en-IN')} for ${passes.quarterly.days} days or ₹${passes.annual.priceINR.toLocaleString('en-IN')} for ${passes.annual.days} days. Prepaid, with no automatic renewal.`}
+  description={`Rsquared Academy launch pricing: ₹${passes.monthly.priceINR.toLocaleString('en-IN')} for ${passes.monthly.days} days, ₹${passes.quarterly.priceINR.toLocaleString('en-IN')} for ${passes.quarterly.days} days or ₹${passes.annual.priceINR.toLocaleString('en-IN')} for ${passes.annual.days} days. Prepaid, with no automatic renewal.`}
   noindex={!pricingPublished}
 >
   <section class="sec page-head" aria-labelledby="pricing-h">
     <div class="wrap flex flex-col gap-5">
       <span class="eyebrow">Pricing</span>
-      <h1 id="pricing-h" class="t-h1 max-w-[760px]">Passes from 26 January 2027</h1>
-      <p class="t-lead max-w-[680px]">{passChoiceNote} All three cover all paid tracks. Each is a prepaid, one-time payment with no automatic renewal.</p>
-      <div><Badge tone="soon">Paid tracks open from 26 January 2027</Badge></div>
+      <h1 id="pricing-h" class="t-h1 max-w-[760px]">One pass for every paid course</h1>
+      <p class="t-lead max-w-[680px]">{passChoiceNote} All three cover all paid courses. Each is a prepaid, one-time payment with no automatic renewal.</p>
+      <div><Button href={openEmail.href}>{openEmail.label}</Button></div>
     </div>
   </section>
 
@@ -35,8 +36,8 @@ import { refundQuestionId } from '../data/help-faq';
           </article>
         ))}
       </div>
-      <p class="t-small t-muted mt-6">Founding prices from 26 January 2027: in Indian rupees in India, and one US dollar price in every country outside India.</p>
-      <p class="mt-6 font-semibold">Available from 26 January 2027.</p>
+      <p class="t-small t-muted mt-6">Founding prices: in Indian rupees in India, and one US dollar price in every country outside India.</p>
+      <p class="mt-6 font-semibold"><a href={openEmail.href}>{openEmail.label}</a></p>
     </div>
   </section>
 
@@ -52,28 +53,17 @@ import { refundQuestionId } from '../data/help-faq';
   <section class="sec" aria-labelledby="tracks-h">
     <div class="wrap flex flex-col gap-8">
       <div class="flex flex-col gap-2 max-w-[680px]">
-        <h2 id="tracks-h" class="t-h2">Paid tracks</h2>
-        <p class="t-muted">One business dataset, the ShopVibe online shop, runs through every course. You build the skills analysts use, in your browser, with instant feedback. Paid tracks open from 26 January 2027, with courses released in stages.</p>
+        <h2 id="tracks-h" class="t-h2">{dataAnalystTrack.title}</h2>
+        <p class="t-lead">{dataAnalystTrack.text}</p>
+        <p class="t-muted">The paid courses use one business dataset, the ShopVibe online shop. You build the skills analysts use, in your browser, with instant feedback. Your pass includes:</p>
         <ul class="checklist">
-          <li>All three paid tracks as they are released: Data Analyst with R from 26 January 2027, then SQL for Data Analysts and Data Analyst with Python.</li>
+          <li>Every paid course, in both routes, as it is released.</li>
           <li>Every released lesson and exercise, with instant feedback in your browser.</li>
           <li>Updates and courses released while your pass is active.</li>
           <li>Email support.</li>
         </ul>
       </div>
-      <div class="three rsa-card-grid rsa-card-grid--tracks">
-        {paidTracks.map((track) => (
-          <article class="rsa-card" id={track.id}>
-            <div class="rsa-card-badges"><Badge tone="soon">{track.id === 'data-analyst-with-r' ? 'Opens 26 January 2027' : 'Follows in 2027'}</Badge></div>
-            <h3 class="rsa-card-title">{track.title}</h3>
-            <p class="rsa-card-text">{track.summary}</p>
-            <ul class="t-small t-muted track-list">
-              {track.curriculum.map((course) => <li>{course}</li>)}
-            </ul>
-            <p class="t-small t-muted track-note">{track.note}</p>
-          </article>
-        ))}
-      </div>
+      <DataAnalystTrack />
     </div>
   </section>
 
@@ -82,7 +72,7 @@ import { refundQuestionId } from '../data/help-faq';
       <div class="split bg-surface-tint rounded-lg p-10">
         <div class="flex flex-col gap-2 min-w-0">
           <h2 id="free-h" class="t-h2">Free to start</h2>
-          <p class="t-muted">Introduction to R, Data Wrangling with dplyr and Data Viz with ggplot2 are free and open now.</p>
+          <p class="t-muted">Intro to SQL, Introduction to Python, Introduction to R, Data Wrangling with dplyr and Data Viz with ggplot2 are free and open now.</p>
           <p class="t-muted">Lessons 0–2 of every course are free to try before you buy.</p>
         </div>
         <div class="flex gap-3 flex-wrap">
@@ -139,14 +129,6 @@ import { refundQuestionId } from '../data/help-faq';
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-6);
-  }
-  .track-list {
-    margin: 0;
-    padding-left: 20px;
-    list-style: disc;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
   }
   .split {
     display: grid;
