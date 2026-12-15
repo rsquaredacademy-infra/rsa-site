@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Badge from '../components/Badge.astro';
 import Button from '../components/Button.astro';
-import { paidTrackOrder, paidTracks } from '../data/site';
+import DataAnalystTrack from '../components/DataAnalystTrack.astro';
+import { dataAnalystTrack } from '../data/site';
 import { openEmail } from '../data/launch';
 import { passes, internationalPrice, passChoiceNote, passLengthNote, stackingNote, priceRiseNote, reminderNote, morTermsNote, pricingPublished } from '../data/payment';
 import { refundQuestionId } from '../data/help-faq';
@@ -16,8 +16,8 @@ import { refundQuestionId } from '../data/help-faq';
   <section class="sec page-head" aria-labelledby="pricing-h">
     <div class="wrap flex flex-col gap-5">
       <span class="eyebrow">Pricing</span>
-      <h1 id="pricing-h" class="t-h1 max-w-[760px]">One pass for every paid track</h1>
-      <p class="t-lead max-w-[680px]">{passChoiceNote} All three cover all paid tracks. Each is a prepaid, one-time payment with no automatic renewal.</p>
+      <h1 id="pricing-h" class="t-h1 max-w-[760px]">One pass for every paid course</h1>
+      <p class="t-lead max-w-[680px]">{passChoiceNote} All three cover all paid courses. Each is a prepaid, one-time payment with no automatic renewal.</p>
       <div><Button href={openEmail.href}>{openEmail.label}</Button></div>
     </div>
   </section>
@@ -53,28 +53,17 @@ import { refundQuestionId } from '../data/help-faq';
   <section class="sec" aria-labelledby="tracks-h">
     <div class="wrap flex flex-col gap-8">
       <div class="flex flex-col gap-2 max-w-[680px]">
-        <h2 id="tracks-h" class="t-h2">Paid tracks</h2>
-        <p class="t-muted">One business dataset, the ShopVibe online shop, runs through every course. You build the skills analysts use, in your browser, with instant feedback. Courses are released in stages once paid tracks open.</p>
+        <h2 id="tracks-h" class="t-h2">{dataAnalystTrack.title}</h2>
+        <p class="t-lead">{dataAnalystTrack.text}</p>
+        <p class="t-muted">The paid courses use one business dataset, the ShopVibe online shop. You build the skills analysts use, in your browser, with instant feedback. Your pass includes:</p>
         <ul class="checklist">
-          <li>All three paid tracks as they are released. {paidTrackOrder}</li>
+          <li>Every paid course, in both routes, as it is released.</li>
           <li>Every released lesson and exercise, with instant feedback in your browser.</li>
           <li>Updates and courses released while your pass is active.</li>
           <li>Email support.</li>
         </ul>
       </div>
-      <div class="three rsa-card-grid rsa-card-grid--tracks">
-        {paidTracks.map((track, index) => (
-          <article class="rsa-card" id={track.id}>
-            <div class="rsa-card-badges"><Badge tone="soon">{['Opens first', 'Follows SQL', 'Comes later'][index]}</Badge></div>
-            <h3 class="rsa-card-title">{track.title}</h3>
-            <p class="rsa-card-text">{track.summary}</p>
-            <ul class="t-small t-muted track-list">
-              {track.curriculum.map((course) => <li>{course}</li>)}
-            </ul>
-            <p class="t-small t-muted track-note">{track.note}</p>
-          </article>
-        ))}
-      </div>
+      <DataAnalystTrack />
     </div>
   </section>
 
@@ -140,14 +129,6 @@ import { refundQuestionId } from '../data/help-faq';
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-6);
-  }
-  .track-list {
-    margin: 0;
-    padding-left: 20px;
-    list-style: disc;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
   }
   .split {
     display: grid;

@@ -1,6 +1,6 @@
 # Rsquared Academy
 
-> Free interactive courses in SQL, Python and R for data analysis, with instant feedback. Nothing to install, no sign-up. Courses run in the browser at https://app.rsquaredacademy.com; paid tracks are not open yet: get an email when they open at https://www.rsquaredacademy.com/#signup.
+> Free interactive courses in SQL, Python and R for data analysis, with instant feedback. Nothing to install, no sign-up. Courses run in the browser at https://app.rsquaredacademy.com; paid courses are not open yet: get an email when they open at https://www.rsquaredacademy.com/#signup.
 
 Each lesson follows the same steps: see the code worked, fill in the blanks, fix the bug, then write it yourself, with instant feedback on every exercise. Rsquared Academy also makes free eBooks and open-source R packages on CRAN.
 

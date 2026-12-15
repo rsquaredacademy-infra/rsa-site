@@ -223,47 +223,26 @@ export const lessonTiles = [
   },
 ];
 
-// Paid tracks in opening order: SQL, Python, then R. One business dataset (ShopVibe) runs through every course.
-// `curriculum` is one course per bullet on the pricing and courses cards.
-export const paidTrackOrder = 'The Data Analyst track opens first: SQL, then Python. The R track comes later.';
-export const paidTracks = [
-  {
-    id: 'sql-for-data-analysts',
-    title: 'SQL for Data Analysts',
-    summary: 'Query the ShopVibe database and build the customer analysis analysts use.',
-    curriculum: [
-      'Querying, joins and aggregation',
-      'Text, dates and CASE',
-      'Window functions and CTEs',
-      'RFM, cohorts and retention',
-      'Capstone',
-    ],
-    note: 'Builds on the free Intro to SQL course.',
+// One Data Analyst track (Aravind, 2026-12-15): SQL for everyone, then Python, R or both.
+// Courses and their order come from the catalog approved on 2026-12-07; the two routes pair up row by row.
+// The paid courses use one business dataset (ShopVibe).
+export const dataAnalystTrack = {
+  title: 'One Data Analyst track: SQL, with Python or R',
+  text: 'Everyone learns SQL. Then choose Python, R or both. SQL with Python opens first. SQL with R follows soon.',
+  core: {
+    title: 'The SQL core',
+    text: 'Everyone starts here: SQL, then spreadsheet formulas.',
+    courses: ['Intro to SQL (free)', 'SQL joins and subqueries', 'Window functions and CTEs', 'Text, dates and CASE in SQL', 'Spreadsheet formulas for analysts'],
   },
-  {
-    id: 'data-analyst-with-python',
-    title: 'Data Analyst with Python',
-    summary: 'Work through analyst tasks on the same online shop data, in Python.',
-    curriculum: [
-      'RFM and customer segmentation',
-      'SQL in Python',
-      'Market basket analysis',
-      'A/B testing',
-      'Capstone',
-    ],
-    note: 'Builds on the free Introduction to Python course.',
-  },
-  {
-    id: 'data-analyst-with-r',
-    title: 'Data Analyst with R',
-    summary: 'Start with R, then work through analyst tasks on a realistic online shop dataset.',
-    curriculum: [
-      'RFM and customer segmentation',
-      'SQL in R',
-      'Market basket analysis',
-      'A/B testing',
-      'Capstone',
-    ],
-    note: 'Builds on the free Introduction to R, dplyr and ggplot2 courses.',
-  },
-];
+  routes: [
+    {
+      id: 'route-python', badge: 'Opens first', title: 'Python route', text: 'The analyst skills, in Python.',
+      courses: ['Introduction to Python (free)', 'pandas', 'Data cleaning in Python', 'Charts in Python', 'SQL in Python', 'Statistics for analysts', 'A/B testing in Python', 'Customer analytics', 'Reporting and storytelling', 'AI-assisted analysis', 'Capstone'],
+    },
+    {
+      id: 'route-r', badge: 'Follows soon', title: 'R route', text: 'The same analyst skills, in R.',
+      courses: ['Introduction to R (free)', 'Data Wrangling with dplyr (free)', 'Importing and cleaning data in R', 'Data Viz with ggplot2 (free)', 'SQL in R', 'Statistics for analysts', 'A/B testing in R', 'Customer analytics', 'Reporting and storytelling', 'AI-assisted analysis', 'Capstone'],
+    },
+  ],
+  note: "Courses marked free are open now. The paid courses aren't open yet.",
+};

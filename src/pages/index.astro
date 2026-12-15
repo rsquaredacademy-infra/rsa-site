@@ -1,13 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import Badge from '../components/Badge.astro';
 import Button from '../components/Button.astro';
 import LearningLadder from '../components/LearningLadder.astro';
 import LearningExplainer from '../components/LearningExplainer.astro';
 import LearningExplainerTrigger from '../components/LearningExplainerTrigger.astro';
 import TrustSignals from '../components/TrustSignals.astro';
 import SignupBand from '../components/SignupBand.astro';
-import { appCourses, links, startLessonHref, heroLabel } from '../data/site';
+import { appCourses, dataAnalystTrack, links, startLessonHref, heroLabel } from '../data/site';
 import Illustration from '../components/home/Illustration.astro';
 import Courses from '../components/home/Courses.astro';
 import Inside from '../components/home/Inside.astro';
@@ -66,7 +65,7 @@ const resources = [
     <section class="home-section next-section" aria-labelledby="next-h">
       <div class="wrap next-layout">
         <div class="next-art"><Illustration name="learning-roadmap" /></div>
-        <div class="next-copy"><Badge tone="soon">Coming 2027</Badge><h2 id="next-h" class="t-h2">Paid tracks coming in 2027</h2><p class="t-muted">Data Analyst with R, Data Analyst with Python and SQL for Data Analysts. Each track builds on one realistic business dataset. See the <a href="/courses/#paid-h">full descriptions</a>.</p><div><Button variant="secondary" href="#signup">Hear when they open</Button></div></div>
+        <div class="next-copy"><h2 id="next-h" class="t-h2">{dataAnalystTrack.title}</h2><p class="t-muted">{dataAnalystTrack.text} The paid courses use one realistic business dataset. See <a href="/courses/#paid-h">every course in the track</a>.</p><div><Button variant="secondary" href="#signup">Get an email when paid courses open</Button></div></div>
       </div>
     </section>
     <section class="home-section signup-section" aria-label="Course updates"><div class="wrap"><SignupBand id="home-email" site="www.rsquaredacademy.com" /></div></section>
