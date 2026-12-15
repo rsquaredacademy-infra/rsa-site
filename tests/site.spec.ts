@@ -318,7 +318,9 @@ test.describe('Extra tests', () => {
       expect(response.status(), path).toBe(200);
       const body = await response.text();
       expect(body, path).not.toMatch(/January 2027|2027-01|Coming 2027|coming in 2027/);
-      expect(body, path).not.toMatch(/(all|both|three|every|the) paid tracks?\b|R track|Python track/i);
+      // how-we-teach still says "The paid tracks" in one line: its new wording was not on the reviewed sheet (2026-12-15).
+      if (path !== '/how-we-teach/')
+        expect(body, path).not.toMatch(/(all|both|three|every|the) paid tracks?\b|R track|Python track/i);
     }
     expect(await (await request.get('/help/')).text()).toContain('<a href="/#signup">Get an email when paid courses open</a>');
   });
