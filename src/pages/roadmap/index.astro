@@ -8,19 +8,19 @@ import CourseTiles from '../../components/CourseTiles.astro';
 import { links } from '../../data/site';
 import { plannedTopics, roadmapFeatures } from '../../data/roadmap';
 const stages = [
-  { id: 'now', title: 'Now', status: 'Live', line: 'R, dplyr, ggplot2, SQL and Python. Open a course and start learning.' },
+  { id: 'now', title: 'Now', status: 'Live', line: 'SQL, Python, R, dplyr and ggplot2. Open a course and start learning.' },
   { id: 'next', title: 'Next', status: 'Being built', line: 'The first paid courses, from 26 January 2027.' },
   { id: 'later', title: 'Later', status: 'Planned', line: 'More ways to analyze data, build models and share what you find.' },
 ];
 ---
-<Base title="Roadmap" description="Hands-on data courses. R, Python and SQL today; more data tools on the way. See what's live, being built and planned." showCopyrightYear={false}>
+<Base title="Roadmap" description="Hands-on data courses. SQL, Python and R today; more data tools on the way. See what's live, being built and planned." showCopyrightYear={false}>
   <section class="sec page-head" aria-labelledby="roadmap-h">
     <div class="wrap">
       <div class="top-band" data-sheet="1">
         <div>
           <p class="eyebrow">Roadmap</p>
           <h1 id="roadmap-h" class="t-h1">Where we’re going</h1>
-          <p class="t-lead">Hands-on data courses. R, Python and SQL today; more data tools on the way.</p>
+          <p class="t-lead">Hands-on data courses. SQL, Python and R today; more data tools on the way.</p>
         </div>
         <Button href={links.feedback}>Suggest a topic or feature <Icon name="arrow" /></Button>
       </div>
@@ -40,7 +40,7 @@ const stages = [
       <div class="section-heading"><p class="eyebrow">The courses</p><h2 id="curriculum-h" class="t-h2">Curriculum</h2></div>
       <div data-sheet="3">
         <div class="stage-heading" id="curriculum-now"><h3 class="t-h3">Now</h3><span class="status now">Live</span><p class="t-muted">Start with a question. Finish with an answer.</p></div>
-        <CourseTiles placement="roadmap" headingLevel={4} ids={['intro-r', 'dplyr', 'ggplot2', 'intro-sql', 'intro-python']} />
+        <CourseTiles placement="roadmap" headingLevel={4} ids={['intro-sql', 'intro-python', 'intro-r', 'dplyr', 'ggplot2']} />
       </div>
       <div class="future-curriculum">
         <div id="curriculum-next" data-sheet="4">
