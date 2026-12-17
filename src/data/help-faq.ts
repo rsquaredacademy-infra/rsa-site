@@ -57,7 +57,7 @@ export const helpSections: HelpSection[] = [
       ),
       q(
         'How much does it cost?',
-        'India: ₹299 / ₹629 / ₹1,299. Outside India: US$12 / US$29 / US$79. These are launch prices, offered one time only; prices go up when the full paid track is live, with 30 days\' notice.',
+        'India: ₹299 / ₹629 / ₹1,299. Outside India: US$12 / US$29 / US$79. These are launch prices, offered one time only; prices go up once, after all 16 SQL with Python courses and their certificate are open, and no sooner than 90 days after paid courses open. We give 30 days\' notice.',
       ),
       q(
         'Does my pass renew automatically?',
