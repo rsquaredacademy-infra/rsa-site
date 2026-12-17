@@ -223,7 +223,7 @@ export const lessonTiles = [
 // The paid courses use one business dataset (ShopVibe).
 export const dataAnalystTrack = {
   title: 'One Data Analyst track: SQL, with Python or R',
-  text: 'Everyone learns SQL. Then choose Python, R or both. SQL with Python opens first. SQL with R follows soon.',
+  text: 'Everyone learns SQL. Then choose Python, R or both. Start free in SQL, Python or R today. The paid SQL with Python courses open first, and the paid R courses follow.',
   core: {
     title: 'The SQL core',
     text: 'Everyone starts here: SQL, then spreadsheet formulas.',
@@ -231,11 +231,11 @@ export const dataAnalystTrack = {
   },
   routes: [
     {
-      id: 'route-python', badge: 'Opens first', title: 'Python route', text: 'The analyst skills, in Python.',
+      id: 'route-python', badge: 'Opens first', title: 'Python route', text: 'The analyst skills, in Python. With the SQL core, 2 of 16 courses are open now.',
       courses: ['Introduction to Python (free)', 'pandas', 'Data cleaning in Python', 'Charts in Python', 'SQL in Python', 'Statistics for analysts', 'A/B testing in Python', 'Customer analytics', 'Reporting and storytelling', 'AI-assisted analysis', 'Capstone'],
     },
     {
-      id: 'route-r', badge: 'Follows soon', title: 'R route', text: 'The same analyst skills, in R.',
+      id: 'route-r', badge: 'Follows', title: 'R route', text: 'The same analyst skills, in R. With the SQL core, 4 of 16 courses are open now.',
       courses: ['Introduction to R (free)', 'Data Wrangling with dplyr (free)', 'Importing and cleaning data in R', 'Data Viz with ggplot2 (free)', 'SQL in R', 'Statistics for analysts', 'A/B testing in R', 'Customer analytics', 'Reporting and storytelling', 'AI-assisted analysis', 'Capstone'],
     },
   ],

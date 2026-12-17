@@ -10,7 +10,7 @@ import { plannedTopics, roadmapFeatures } from '../../data/roadmap';
 import { openEmail } from '../../data/launch';
 const stages = [
   { id: 'now', title: 'Now', status: 'Live', line: 'SQL, Python, R, dplyr and ggplot2. Open a course and start learning.' },
-  { id: 'next', title: 'Next', status: 'Being built', line: 'The first paid courses.' },
+  { id: 'next', title: 'Next', status: 'Being built', line: 'The paid SQL with Python courses open first, and the paid R courses follow.' },
   { id: 'later', title: 'Later', status: 'Planned', line: 'More ways to analyze data, build models and share what you find.' },
 ];
 ---
@@ -46,7 +46,7 @@ const stages = [
       <div class="future-curriculum">
         <div id="curriculum-next" data-sheet="4">
           <div class="stage-heading"><h3 class="t-h3">Next</h3><span class="status next">Being built</span></div>
-          <p class="t-muted">The first paid courses. <a href={openEmail.href}>{openEmail.label}</a>.</p>
+          <p class="t-muted">The paid SQL with Python courses open first, and the paid R courses follow. <a href={openEmail.href}>{openEmail.label}</a>.</p>
         </div>
         <div id="curriculum-later" data-sheet="5">
           <div class="stage-heading"><h3 class="t-h3">Later</h3><span class="status later">Planned</span></div>
