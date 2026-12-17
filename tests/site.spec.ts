@@ -296,7 +296,7 @@ test.describe('Extra tests', () => {
     const pricing = await page.request.get('/pricing/');
     expect(pricing.status()).toBe(200);
     const html = await pricing.text();
-    for (const text of ['₹299', '₹629', '₹1,299', '30 days', '90 days', '365 days', 'Get an email when paid courses open', 'One Data Analyst track: SQL, with Python or R', 'Everyone learns SQL. Then choose Python, R or both. SQL with Python opens first. SQL with R follows soon.', 'Outside India:', '$12', '$29', '$79', 'less than 20% of the paid lessons', 'Prices go up when the full paid track is live']) {
+    for (const text of ['₹299', '₹629', '₹1,299', '30 days', '90 days', '365 days', 'Get an email when paid courses open', 'One Data Analyst track: SQL, with Python or R', 'Everyone learns SQL. Then choose Python, R or both. Start free in SQL, Python or R today. The paid SQL with Python courses open first, and the paid R courses follow.', 'Outside India:', '$12', '$29', '$79', 'less than 20% of the paid lessons', 'Prices go up once: after all 16 SQL with Python courses and their certificate are open, and no sooner than 90 days after paid courses open.']) {
       expect(html).toContain(text);
     }
     expect(html).not.toContain('[TBD]');
@@ -487,7 +487,7 @@ test.describe('Extra tests', () => {
       await page.goto(path);
       const routes = page.locator('#data-analyst .track-route');
       await expect(routes).toHaveCount(2);
-      await expect(page.locator('#data-analyst .rsa-badge')).toHaveText(['Opens first', 'Follows soon']);
+      await expect(page.locator('#data-analyst .rsa-badge')).toHaveText(['Opens first', 'Follows']);
       await expect(page.locator('#data-analyst .track-core-list li')).toHaveCount(5);
       const [python, r] = await routes.evaluateAll((items) => items.map((item) => ({
         tops: ['.rsa-badge', '.rsa-card-title', '.rsa-card-text'].map((part) => Math.round(item.querySelector(part)!.getBoundingClientRect().top)),
