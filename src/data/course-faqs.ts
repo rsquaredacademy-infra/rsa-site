@@ -50,7 +50,7 @@ const freeIntros = {
     firstStep: 'starts with your first query',
     after: `Continue with Introduction to Python or Introduction to R. Our introductions to SQL, Python and R are free forever. ${openIntros} Get an email when paid courses open.`,
     noInstall: 'You do not need to install SQL, a database server or any software to take this course.',
-    metaTitle: 'Intro to SQL: free course, query data',
+    metaTitle: 'Intro to SQL: free course for beginners',
     metaDescription: 'Intro to SQL is a free course that teaches you to pull the numbers a business needs straight from its database with SQL, in your browser.',
     report: {
       heading: "Build the shop owner's report",
@@ -64,7 +64,7 @@ const freeIntros = {
     firstStep: 'starts with your first line of code',
     after: `If you have not taken Intro to SQL yet, take it next. Our introductions to SQL, Python and R are free forever. ${openIntros} Get an email when paid courses open.`,
     noInstall: 'You do not need to install Python, pandas or any packages to take this course.',
-    metaTitle: 'Introduction to Python: free coding class',
+    metaTitle: 'Introduction to Python: free course',
     metaDescription: 'Introduction to Python is a free course that teaches you to automate everyday business calculations with reusable Python code you can trust.',
     report: {
       heading: "Build the shop owner's report",

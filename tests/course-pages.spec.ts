@@ -11,7 +11,7 @@ const courses = [
     reportSentence: "This is one of its four sections, shown with 2025 example data. You'll write the query for your own with 2026 orders.",
     headline: 'Which city brings in the most revenue?',
     caption: 'Example output · completed orders, 2025',
-    metaTitle: 'Intro to SQL: free course, query data | Rsquared Academy',
+    metaTitle: 'Intro to SQL: free course for beginners | Rsquared Academy',
     metaDescription: 'Intro to SQL is a free course that teaches you to pull the numbers a business needs straight from its database with SQL, in your browser.',
     metaWords: ['Intro to SQL', 'free', 'SQL'],
     chapters: [
@@ -46,7 +46,7 @@ const courses = [
     reportSentence: "This comes from its last section, shown with 2025 example data. You'll draw your own chart from the October 2026 sales file.",
     headline: 'Which category earns the most?',
     caption: 'Example output · top 4 of 6 categories, 2025',
-    metaTitle: 'Introduction to Python: free coding class | Rsquared Academy',
+    metaTitle: 'Introduction to Python: free course | Rsquared Academy',
     metaDescription: 'Introduction to Python is a free course that teaches you to automate everyday business calculations with reusable Python code you can trust.',
     metaWords: ['Introduction to Python', 'free', 'Python'],
     chapters: [
