@@ -98,7 +98,7 @@ for (const course of courses) {
       expect(answers).not.toMatch(/promise of a job|job guarantee/i);
     }
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.rsquaredacademy.com${path}`);
-    const start = page.getByRole('link', { name: 'Start the course now — no sign-up', exact: true });
+    const start = page.getByRole('link', { name: 'Start the course now — no sign-up', exact: true }).first();
     const url = new URL((await start.getAttribute('href'))!);
     expect(url.origin).toBe('https://app.rsquaredacademy.com');
     expect(url.pathname).toBe(`/${course.slug}/${course.firstLesson}`);

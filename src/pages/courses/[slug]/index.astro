@@ -43,7 +43,9 @@ const courseSchema = course.report ? {
       <p class="t-muted">Run {course.language} in your browser with instant feedback. Nothing to install, no sign-up to start.</p>
       <div class="flex flex-wrap gap-3">
         <Button href={startLessonHref(course, `course-${course.id}`)}>{startLessonLabel}</Button>
-        <Button variant="secondary" href="#course-faq">Read the FAQs</Button>
+        {lessons
+          ? <Button variant="secondary" href="#lessons">See the lessons</Button>
+          : <Button variant="secondary" href="#course-faq">Read the FAQs</Button>}
       </div>
     </div>
   </section>
@@ -89,6 +91,16 @@ const courseSchema = course.report ? {
   )}
 
   <CourseFaqs faqs={course.faqs} />
+
+  {course.report && (
+    <section class="sec" id="start" aria-labelledby="start-h">
+      <div class="wrap flex flex-col gap-5">
+        <h2 id="start-h" class="t-h2">Ready to start?</h2>
+        <p class="t-lead">All {course.lessons} lessons are free, and your progress is saved in this browser.</p>
+        <div><Button href={startLessonHref(course, `course-end-${course.id}`)}>{startLessonLabel}</Button></div>
+      </div>
+    </section>
+  )}
 
   <section class="sec" aria-labelledby="next-h">
     <div class="wrap flex flex-col gap-5">

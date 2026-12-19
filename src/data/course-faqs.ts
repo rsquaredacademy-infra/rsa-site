@@ -47,7 +47,7 @@ const freeIntros = {
   'intro-sql': {
     name: 'Intro to SQL',
     install: 'SQL',
-    firstStep: 'starts with your first query',
+    firstStep: 'starts with a look at the shop\'s data, and you write your first query in lesson 1',
     after: `Continue with Introduction to Python or Introduction to R. Our introductions to SQL, Python and R are free forever. ${openIntros} Get an email when paid courses open.`,
     noInstall: 'You do not need to install SQL, a database server or any software to take this course.',
     metaTitle: 'Intro to SQL: free course for beginners',
@@ -61,7 +61,7 @@ const freeIntros = {
   'intro-python': {
     name: 'Introduction to Python',
     install: 'Python',
-    firstStep: 'starts with your first line of code',
+    firstStep: 'starts with why analysts use Python, and you write your first line of code in lesson 1',
     after: `If you have not taken Intro to SQL yet, take it next. Our introductions to SQL, Python and R are free forever. ${openIntros} Get an email when paid courses open.`,
     noInstall: 'You do not need to install Python, pandas or any packages to take this course.',
     metaTitle: 'Introduction to Python: free course',
@@ -95,7 +95,7 @@ const reportPages: FreeCoursePage[] = [sqlCourse, pythonCourse].map((course) => 
     },
     {
       question: 'Is it for complete beginners?',
-      answer: `Yes. Beginners are welcome. ${copy.name} ${copy.firstStep}, and you do not need any programming experience.`,
+      answer: `Yes. Beginners are welcome. ${copy.name} ${copy.firstStep}. You do not need any programming experience.`,
     },
     {
       question: 'What comes after this course?',

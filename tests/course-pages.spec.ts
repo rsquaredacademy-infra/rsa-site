@@ -95,7 +95,10 @@ for (const course of courses) {
     await expect(head.locator('p.t-muted')).toHaveText(course.small);
     await expect(head.getByRole('link', { name: 'All courses' })).toHaveAttribute('href', '/courses/');
     await expect(head.getByRole('link', { name: 'Start the course now — no sign-up', exact: true })).toBeVisible();
-    await expect(head.getByRole('link', { name: 'Read the FAQs', exact: true })).toBeVisible();
+    await expect(head.getByRole('link', { name: 'See the lessons', exact: true })).toHaveAttribute('href', '#lessons');
+    const end = page.locator('#start a');
+    await expect(end).toHaveText('Start the course now — no sign-up');
+    expect(new URL((await end.getAttribute('href'))!).searchParams.get('utm_content')).toBe(`course-end-${course.id}`);
     const mainText = await page.locator('main').innerText();
     expect(mainText).not.toMatch(/Run R in your browser|you do not need to install R|RStudio|basic R/i);
 
