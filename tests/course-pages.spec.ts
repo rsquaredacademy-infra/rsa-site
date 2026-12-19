@@ -202,6 +202,66 @@ test('R course pages keep their copy and Keep learning lists SQL and Python', as
   await expect(page).toHaveTitle('Introduction to R: free course and FAQs | Rsquared Academy');
 });
 
+test('Python course card shows 2025 category revenue, same picture as the page', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Explicit phone viewport');
+  await page.setViewportSize({ width: 390, height: 900 });
+  for (const path of ['/', '/courses/', '/roadmap/']) {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto(path);
+      const tile = page.locator('.course-tile[data-course="intro-python"]').first();
+      const svg = tile.locator('svg.course-preview');
+      await expect(svg.locator('[data-preview-headline]')).toHaveText('Which category earns the most?');
+      await expect(svg.locator('text').nth(1)).toHaveText('Example output · top 4 of 6 categories, 2025');
+      const info = await svg.evaluate((element) => {
+        const svg = element as SVGSVGElement;
+        const texts = Array.from(svg.querySelectorAll('text'));
+        const find = (text: string) => texts.find((node) => node.textContent === text)!;
+        const labels = ['Mobile Accessories', 'Electronics', 'Home & Kitchen', 'Fitness'];
+        const values = ['₹19.6L', '₹17.3L', '₹8.6L', '₹8.4L'];
+        const bars = Array.from(svg.querySelectorAll('rect')).slice(1);
+        const svgBox = svg.getBoundingClientRect();
+        const rows = labels.map((label, index) => {
+          const labelNode = find(label);
+          const valueNode = find(values[index]);
+          const bar = bars[index].getBoundingClientRect();
+          const labelBox = labelNode.getBoundingClientRect();
+          const valueBox = valueNode.getBoundingClientRect();
+          return {
+            labelWeight: getComputedStyle(labelNode).fontWeight,
+            valueWeight: getComputedStyle(valueNode).fontWeight,
+            labelInside: labelBox.left >= svgBox.left && labelBox.right <= svgBox.right,
+            labelFits: labelBox.right <= bar.left + 0.5,
+            valueAfterBar: valueBox.left >= bar.right - 0.5 && valueBox.right <= svgBox.right,
+          };
+        });
+        return {
+          rows,
+          chipText: texts.some((node) => node.textContent === 'sales.groupby("category")'),
+          barCount: bars.length,
+          inner: svg.innerHTML,
+        };
+      });
+      expect(info.chipText).toBe(true);
+      expect(info.barCount).toBe(4);
+      expect(info.rows[0].labelWeight).toBe('700');
+      expect(info.rows[0].valueWeight).toBe('700');
+      for (const row of info.rows.slice(1)) {
+        expect(row.labelWeight).toBe('400');
+        expect(row.valueWeight).toBe('400');
+      }
+      for (const row of info.rows) {
+        expect(row.labelInside).toBe(true);
+        expect(row.labelFits).toBe(true);
+        expect(row.valueAfterBar).toBe(true);
+      }
+      expect((info.inner.match(/fill: var\(--steel\)/g) ?? []).length).toBe(1);
+      expect((info.inner.match(/color-mix\(in srgb, var\(--steel\) 45%/g) ?? []).length).toBe(3);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    }
+  }
+});
+
 test('course cards link SQL and Python titles to their pages on Home, Courses and Roadmap', async ({ page }) => {
   for (const path of ['/', '/courses/', '/roadmap/']) {
     await page.goto(path);

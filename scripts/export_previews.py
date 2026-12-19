@@ -88,11 +88,9 @@ gg = sorted((c, sum(v) / len(v)) for c, v in by_country.items())
 # SQL: 2025 city revenue from the SQLite report snapshot.
 sql = json.loads(git_show(f'{CONTENT}/intro-sql/checks/owner-report-2025.json'))['cities']['rows']
 
-# Python: 2025 completed orders per payment method (home-report.py) and
-# 2025 revenue by category, top 4 of 6, short phone labels from python-home.ts.
+# Python: 2025 revenue by category, top 4 of 6, short phone labels from
+# python-home.ts.
 py = json.loads(git_show(f'{CONTENT}/intro-python/checks/home-report.json'))
-labels = {'UPI': 'UPI', 'Credit Card': 'Credit card', 'Debit Card': 'Debit card', 'Cash on Delivery': 'Cash on delivery'}
-ptotal = sum(p['orders'] for p in py['payments'])
 category_labels = {
     'Mobile Accessories': 'Mobile Accessories',
     'Electronics': 'Electronics',
@@ -132,18 +130,9 @@ out = {
     'ggplot2': {'bars': [{'label': c, 'value': round(v, 2), 'text': money(v, 'USD')} for c, v in gg]},
     'intro-sql': {'bars': [{'label': c, 'value': v, 'text': money(v, 'INR')} for c, v in sql]},
     'intro-python': {
-        'orders': ptotal,
         'year': py['year'],
         'totalCategories': len(categories),
-        'categoryBars': category_bars,
-        'bars': [
-            {
-                'label': labels[p['method']],
-                'value': round(p['orders'] / ptotal * 100, 2),
-                'text': f"{round(p['orders'] / ptotal * 100)}%",
-            }
-            for p in py['payments']
-        ],
+        'bars': category_bars,
     },
     'rfm': {
         'bars': [

@@ -8,16 +8,14 @@
 // colour is in a style attribute.
 import data from '../data/course-previews.json';
 import type { AppCourse } from '../data/site';
-import { previewCopy, pythonCategoryCopy } from '../data/course-previews';
+import { previewCopy } from '../data/course-previews';
 
 interface Props {
   id: AppCourse['id'];
-  /** The Python report picture (category revenue), used on the Python page. */
-  report?: boolean;
   /** Let the SVG fill its container width and keep its 300:130 shape. */
   fluid?: boolean;
 }
-const { id, report = false, fluid = false } = Astro.props;
+const { id, fluid = false } = Astro.props;
 
 interface Bar { label: string; value: number; text: string; color?: string }
 
@@ -32,7 +30,7 @@ const mono = 'font-family: var(--font-mono); fill: var(--ink)';
 const chip = 'fill: var(--bg); opacity: 0.8';
 const axis = 'stroke: var(--line-strong); stroke-width: 1';
 
-const copy = id === 'intro-python' && report ? pythonCategoryCopy : previewCopy[id];
+const copy = previewCopy[id];
 const describe = (bars: Bar[]) => bars.map((b) => `${b.label} ${b.text}`).join(', ');
 const maxOf = (bars: Bar[]) => Math.max(...bars.map((b) => b.value));
 
@@ -82,21 +80,17 @@ const d = data.dplyr;
 const rawW = 104;
 const dChartX = rawW + 18;
 const dRows = rowsOf(d.bars, dChartX, 52, TOP + 2, W - dChartX - 2, 34);
-// ggplot2, Python
+// ggplot2, SQL, RFM, Python
 const gCols = columns(data.ggplot2.bars, TOP + 12, 0.38);
-const pCols = columns(data['intro-python'].bars, TOP + 32, 0.42);
-// SQL, RFM
 const sRows = rowsOf(data['intro-sql'].bars, 4, 62, TOP + 20);
 const fRows = rowsOf(data.rfm.bars, 4, 82);
-const categoryRows = rowsOf(data['intro-python'].categoryBars, 2, 94, TOP + 22, W - 4, 36);
+const categoryRows = rowsOf(data['intro-python'].bars, 2, 94, TOP + 22, W - 4, 36);
 
 if (id === 'intro-r') description = `${r.bins.map((b) => `${b.days} days with ${b.from}–${b.to} customers`).join(', ')}. ${r.note}.`;
 if (id === 'dplyr') description = `Raw sale rows become revenue by country, biggest first: ${describe(d.bars)}.`;
 if (id === 'ggplot2') description = `${describe(data.ggplot2.bars)}.`;
 if (id === 'intro-sql') description = `SELECT city, SUM(total_amount) GROUP BY city: ${describe(data['intro-sql'].bars)}.`;
-if (id === 'intro-python') description = report
-  ? `sales.groupby("category"): ${describe(data['intro-python'].categoryBars)}.`
-  : `share = count / total * 100: ${describe(data['intro-python'].bars)}.`;
+if (id === 'intro-python') description = `sales.groupby("category"): ${describe(data['intro-python'].bars)}.`;
 if (id === 'rfm') description = `${describe(data.rfm.bars)}.`;
 ---
 <svg class:list={['course-preview', fluid && 'course-preview-fluid']} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${copy.headline} ${description}`} data-preview={id}>
@@ -140,33 +134,20 @@ if (id === 'rfm') description = `${describe(data.rfm.bars)}.`;
     </g>
   )}
 
-  {(id === 'ggplot2' || (id === 'intro-python' && !report)) && (
+  {id === 'ggplot2' && (
     <g>
-      {id === 'intro-python' && (
+      <line x1={gCols.baseline.x1} x2={gCols.baseline.x2} y1={gCols.baseline.y} y2={gCols.baseline.y} style={axis} />
+      {gCols.bars.map((bar) => (
         <g>
-          <rect x="2" y={TOP} width="150" height="16" rx="3" style={chip} />
-          <text x="7" y={TOP + 11.5} font-size="8.5" style={mono}>share = count / total <tspan style={`fill: ${STEEL}; font-weight: 700`}>*</tspan> 100</text>
+          <rect x={bar.x} y={bar.y} width={bar.w} height={bar.h} rx="2" style={`fill: ${bar.answer ? STEEL : SOFT}`} />
+          <text x={bar.mid} y={bar.y - 3} font-size="9" font-weight={bar.answer ? 700 : 400} text-anchor="middle" style={sans}>{bar.text}</text>
+          <text x={bar.mid} y={H - 3} font-size="9" text-anchor="middle" style={bar.answer ? sans : muted}>{bar.label}</text>
         </g>
-      )}
-      {(() => {
-        const cols = id === 'ggplot2' ? gCols : pCols;
-        return (
-          <g>
-            <line x1={cols.baseline.x1} x2={cols.baseline.x2} y1={cols.baseline.y} y2={cols.baseline.y} style={axis} />
-            {cols.bars.map((bar) => (
-              <g>
-                <rect x={bar.x} y={bar.y} width={bar.w} height={bar.h} rx="2" style={`fill: ${bar.answer ? STEEL : SOFT}`} />
-                <text x={bar.mid} y={bar.y - 3} font-size="9" font-weight={bar.answer ? 700 : 400} text-anchor="middle" style={sans}>{bar.text}</text>
-                <text x={bar.mid} y={H - 3} font-size="9" text-anchor="middle" style={bar.answer ? sans : muted}>{bar.label}</text>
-              </g>
-            ))}
-          </g>
-        );
-      })()}
+      ))}
     </g>
   )}
 
-  {id === 'intro-python' && report && (
+  {id === 'intro-python' && (
     <g>
       <rect x="2" y={TOP} width="140" height="16" rx="3" style={chip} />
       <text x="7" y={TOP + 11.5} font-size="8.5" style={mono}>sales.groupby("category")</text>

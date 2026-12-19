@@ -56,7 +56,7 @@ const courseSchema = course.report ? {
         </div>
         <figure class="report-result">
           <div class="report-picture" style={`--accent-bg: var(--course-${accent}-bg)`}>
-            <CoursePreview id={course.id as AppCourse['id']} report fluid />
+            <CoursePreview id={course.id as AppCourse['id']} fluid />
           </div>
           <figcaption class="t-small t-muted">{course.report.label}</figcaption>
         </figure>
