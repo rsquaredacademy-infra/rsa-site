@@ -30,3 +30,10 @@ export const previewCopy: Record<AppCourse['id'], { headline: string; caption: s
     caption: 'Example output · customers scored on 2025-11-01',
   },
 };
+
+// The Python page's report result: the same picture the Python course card
+// moves to (2025 category revenue, top 4 of 6), drawn from categories.
+export const pythonCategoryCopy = {
+  headline: 'Which category earns the most?',
+  caption: `Example output · top 4 of ${data['intro-python'].totalCategories} categories, ${data['intro-python'].year}`,
+};

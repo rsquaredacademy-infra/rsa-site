@@ -57,9 +57,6 @@ https://status.rsquaredacademy.com/*      https://stats.uptimerobot.com/gPYRybpi
 /data-science-with-r.html                /courses/     301
 /data-science-with-R.html                /courses/     301
 /data-science-with-r                     /courses/     301
-# SQL and Python have no page here yet, so the address opens the course home in the app. No tags in the target: Netlify then keeps the visitor's own.
-/courses/intro-sql/     https://app.rsquaredacademy.com/intro-sql      302
-/courses/intro-python/  https://app.rsquaredacademy.com/intro-python   302
 /data-science-university-training.html   /educators/   301
 /data-science-university-training        /educators/   301
 /university-training.html                /educators/   301

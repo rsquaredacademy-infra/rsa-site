@@ -3,29 +3,88 @@ import Base from '../../../layouts/Base.astro';
 import Badge from '../../../components/Badge.astro';
 import Button from '../../../components/Button.astro';
 import CourseFaqs from '../../../components/CourseFaqs.astro';
+import CoursePreview from '../../../components/CoursePreview.astro';
 import { freeCoursePages } from '../../../data/course-faqs';
-import { startLessonHref, startLessonLabel } from '../../../data/site';
+import { courseLessons } from '../../../data/course-lessons';
+import { appCourses, startLessonHref, startLessonLabel } from '../../../data/site';
+import type { AppCourse } from '../../../data/site';
 
 export function getStaticPaths() {
   return freeCoursePages.map((course) => ({ params: { slug: course.slug }, props: { course } }));
 }
 const { course } = Astro.props;
+const pageTitle = course.metaTitle ?? `${course.title}: free course and FAQs`;
+const pageDescription = course.metaDescription ?? `${course.lead} Free forever, in your browser. Find answers about setup, pace, prerequisites and certificates.`;
+const accent = appCourses.find((item) => item.id === course.id)?.accent ?? 1;
+const lessons = course.report ? courseLessons[course.id] : undefined;
+const courseSchema = course.report ? {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: course.title,
+  description: course.lead,
+  url: `https://www.rsquaredacademy.com/courses/${course.slug}/`,
+  provider: {
+    '@type': 'Organization',
+    name: 'Rsquared Academy',
+    url: 'https://www.rsquaredacademy.com/',
+  },
+  isAccessibleForFree: true,
+} : null;
 ---
 
-<Base title={`${course.title}: free course and FAQs`} description={`${course.long} Free forever, in your browser. Find answers about setup, pace, prerequisites and certificates.`}>
+<Base title={pageTitle} description={pageDescription}>
   <section class="sec" aria-labelledby="course-h">
     <div class="wrap flex flex-col gap-6">
       <a class="back-link" href="/courses/">All courses</a>
       <div><Badge tone="free">Free forever</Badge></div>
       <h1 id="course-h" class="t-h1 max-w-[760px]">{course.title}</h1>
-      <p class="t-lead max-w-[680px]">{course.long}</p>
-      <p class="t-muted">Run R in your browser with instant feedback. Nothing to install, no sign-up to start.</p>
+      <p class="t-lead max-w-[680px]">{course.lead}</p>
+      <p class="t-muted">Run {course.language} in your browser with instant feedback. Nothing to install, no sign-up to start.</p>
       <div class="flex flex-wrap gap-3">
         <Button href={startLessonHref(course, `course-${course.id}`)}>{startLessonLabel}</Button>
         <Button variant="secondary" href="#course-faq">Read the FAQs</Button>
       </div>
     </div>
   </section>
+
+  {course.report && (
+    <section class="sec" id="result" aria-labelledby="result-h">
+      <div class="wrap flex flex-col gap-6">
+        <div class="flex flex-col gap-3 max-w-[680px]">
+          <h2 id="result-h" class="t-h2">{course.report.heading}</h2>
+          <p class="t-lead">{course.report.sentence}</p>
+        </div>
+        <figure class="report-result">
+          <div class="report-picture" style={`--accent-bg: var(--course-${accent}-bg)`}>
+            <CoursePreview id={course.id as AppCourse['id']} report fluid />
+          </div>
+          <figcaption class="t-small t-muted">{course.report.label}</figcaption>
+        </figure>
+      </div>
+    </section>
+  )}
+
+  {lessons && (
+    <section class="sec bg-surface" id="lessons" aria-labelledby="lessons-h">
+      <div class="wrap flex flex-col gap-8">
+        <h2 id="lessons-h" class="t-h2">Lessons</h2>
+        <div class="lesson-chapters">
+          {lessons.chapters.map((chapter) => (
+            <div class="lesson-chapter">
+              <h3 class="t-h3">{chapter.title}</h3>
+              <ul class="lesson-list">
+                {chapter.lessons.map((lesson) => (
+                  <li>
+                    <a href={startLessonHref({ href: course.href, firstLessonSlug: lesson.slug }, `lessons-${course.id}`)}>{lesson.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <CourseFaqs faqs={course.faqs} />
 
@@ -41,9 +100,24 @@ const { course } = Astro.props;
     </div>
   </section>
 </Base>
+{courseSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(courseSchema).replace(/</g, '\\u003c')} />}
 
 <style>
   .back-link { display: flex; align-items: center; min-height: 44px; width: fit-content; text-decoration: underline; text-underline-offset: 3px; }
+  .report-result { margin: 0; display: flex; flex-direction: column; gap: var(--space-3); width: 100%; max-width: 720px; }
+  .report-picture { background: var(--accent-bg); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 16px 12px; }
+  .report-picture :global(svg.course-preview) { width: 100%; }
+  .lesson-chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+  .lesson-chapter { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .lesson-list { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
+  .lesson-list a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 4px; max-width: 100%; }
   .course-links { display: flex; flex-direction: column; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
   .course-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 860px) {
+    .lesson-chapters { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  }
+  @media (max-width: 600px) {
+    .report-result { margin-inline: -8px; width: calc(100% + 16px); }
+    .report-picture { padding: 12px 8px; }
+  }
 </style>

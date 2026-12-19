@@ -124,11 +124,13 @@ export const appCourses: AppCourse[] = [
     promise: 'Pull the numbers a business needs straight from its database with SQL.',
     lessons: 13, chapters: 3, hours: 'about 2.5 hours',
     href: 'https://app.rsquaredacademy.com/intro-sql', firstLessonSlug: 'why-sql',
+    detailsHref: '/courses/intro-sql/',
     note: 'No experience needed' },
   { id: 'intro-python', accent: 5, language: 'Python', utmId: 'python', title: 'Introduction to Python', status: 'free',
     promise: 'Automate everyday business calculations with reusable Python code you can trust.',
     lessons: 11, chapters: 3, hours: 'about 3.5 hours',
     href: 'https://app.rsquaredacademy.com/intro-python', firstLessonSlug: 'why-python',
+    detailsHref: '/courses/intro-python/',
     note: 'After Intro to SQL, or jump in' },
   { id: 'intro-r', accent: 1, language: 'R', utmId: 'intro', title: 'Introduction to R', status: 'free',
     promise: 'Use R to answer simple business questions and show the result in a clear chart.',
@@ -165,7 +167,7 @@ export const heroLabel = 'Start Intro to SQL: no sign-up';
 
 export function startLessonHref(
   course: { href: string; firstLessonSlug: string },
-  placement: 'hero' | `course-${string}`,
+  placement: 'hero' | `course-${string}` | `lessons-${string}`,
 ): string {
   const url = new URL(`${course.href}/${course.firstLessonSlug}`);
   url.search = new URLSearchParams({

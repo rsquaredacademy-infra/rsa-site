@@ -8,10 +8,16 @@
 // colour is in a style attribute.
 import data from '../data/course-previews.json';
 import type { AppCourse } from '../data/site';
-import { previewCopy } from '../data/course-previews';
+import { previewCopy, pythonCategoryCopy } from '../data/course-previews';
 
-interface Props { id: AppCourse['id'] }
-const { id } = Astro.props;
+interface Props {
+  id: AppCourse['id'];
+  /** The Python report picture (category revenue), used on the Python page. */
+  report?: boolean;
+  /** Let the SVG fill its container width and keep its 300:130 shape. */
+  fluid?: boolean;
+}
+const { id, report = false, fluid = false } = Astro.props;
 
 interface Bar { label: string; value: number; text: string; color?: string }
 
@@ -26,7 +32,7 @@ const mono = 'font-family: var(--font-mono); fill: var(--ink)';
 const chip = 'fill: var(--bg); opacity: 0.8';
 const axis = 'stroke: var(--line-strong); stroke-width: 1';
 
-const copy = previewCopy[id];
+const copy = id === 'intro-python' && report ? pythonCategoryCopy : previewCopy[id];
 const describe = (bars: Bar[]) => bars.map((b) => `${b.label} ${b.text}`).join(', ');
 const maxOf = (bars: Bar[]) => Math.max(...bars.map((b) => b.value));
 
@@ -82,15 +88,18 @@ const pCols = columns(data['intro-python'].bars, TOP + 32, 0.42);
 // SQL, RFM
 const sRows = rowsOf(data['intro-sql'].bars, 4, 62, TOP + 20);
 const fRows = rowsOf(data.rfm.bars, 4, 82);
+const categoryRows = rowsOf(data['intro-python'].categoryBars, 2, 94, TOP + 22, W - 4, 36);
 
 if (id === 'intro-r') description = `${r.bins.map((b) => `${b.days} days with ${b.from}–${b.to} customers`).join(', ')}. ${r.note}.`;
 if (id === 'dplyr') description = `Raw sale rows become revenue by country, biggest first: ${describe(d.bars)}.`;
 if (id === 'ggplot2') description = `${describe(data.ggplot2.bars)}.`;
 if (id === 'intro-sql') description = `SELECT city, SUM(total_amount) GROUP BY city: ${describe(data['intro-sql'].bars)}.`;
-if (id === 'intro-python') description = `share = count / total * 100: ${describe(data['intro-python'].bars)}.`;
+if (id === 'intro-python') description = report
+  ? `sales.groupby("category"): ${describe(data['intro-python'].categoryBars)}.`
+  : `share = count / total * 100: ${describe(data['intro-python'].bars)}.`;
 if (id === 'rfm') description = `${describe(data.rfm.bars)}.`;
 ---
-<svg class="course-preview" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${copy.headline} ${description}`} data-preview={id}>
+<svg class:list={['course-preview', fluid && 'course-preview-fluid']} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${copy.headline} ${description}`} data-preview={id}>
   <text x="2" y="11" font-size="11.5" font-weight="700" style={sans} data-preview-headline>{copy.headline}</text>
   <text x="2" y="23" font-size="8.5" style={muted}>{copy.caption}</text>
 
@@ -131,7 +140,7 @@ if (id === 'rfm') description = `${describe(data.rfm.bars)}.`;
     </g>
   )}
 
-  {(id === 'ggplot2' || id === 'intro-python') && (
+  {(id === 'ggplot2' || (id === 'intro-python' && !report)) && (
     <g>
       {id === 'intro-python' && (
         <g>
@@ -157,6 +166,20 @@ if (id === 'rfm') description = `${describe(data.rfm.bars)}.`;
     </g>
   )}
 
+  {id === 'intro-python' && report && (
+    <g>
+      <rect x="2" y={TOP} width="140" height="16" rx="3" style={chip} />
+      <text x="7" y={TOP + 11.5} font-size="8.5" style={mono}>sales.groupby("category")</text>
+      {categoryRows.map((bar) => (
+        <g>
+          <text x={bar.labelX} y={bar.textY} font-size="9.5" font-weight={bar.answer ? 700 : 400} text-anchor="end" style={sans}>{bar.label}</text>
+          <rect x={bar.barX} y={bar.y} width={bar.w} height={bar.h} rx="3" style={`fill: ${bar.fill}`} />
+          <text x={bar.valueX} y={bar.textY} font-size="9.5" font-weight={bar.answer ? 700 : 400} style={sans}>{bar.text}</text>
+        </g>
+      ))}
+    </g>
+  )}
+
   {(id === 'intro-sql' || id === 'rfm') && (
     <g>
       {id === 'intro-sql' && (
@@ -178,4 +201,5 @@ if (id === 'rfm') description = `${describe(data.rfm.bars)}.`;
 
 <style>
   .course-preview { display: block; width: 100%; height: 130px; }
+  .course-preview-fluid { height: auto; aspect-ratio: 300 / 130; }
 </style>
