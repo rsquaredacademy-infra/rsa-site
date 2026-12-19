@@ -69,7 +69,7 @@ export const helpSections: HelpSection[] = [
       ),
       q(
         'Who can buy a pass?',
-        'Accounts and purchases are for people aged 18 or older. Learners under 18 can use the free courses, or a parent can buy a pass in their own name.',
+        'Accounts and purchases are for people aged 18 or older. Learners under 18 can use the free courses without an account.',
       ),
     ],
   },
