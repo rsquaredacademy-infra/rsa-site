@@ -11,7 +11,7 @@ test('hero shows the SQL sample from lesson 2 and loads no hero video', async ({
   await expect(sample.locator('code')).toContainText('ORDER BY unit_price DESC');
   await expect(sample.locator('tbody tr')).toHaveCount(3);
   await expect(sample.locator('tbody tr').first()).toContainText('3999');
-  await expect(sample.getByRole('link', { name: 'See the whole course' })).toHaveAttribute('href', '/courses/intro-sql/');
+  await expect(sample.getByRole('link', { name: 'See the whole course' })).toHaveAttribute('href', /^https:\/\/app\.rsquaredacademy\.com\/intro-sql\?utm_source=www&utm_medium=courses&utm_campaign=sql-open&utm_content=home-sample$/);
   await page.waitForLoadState('networkidle');
   expect(requests).toEqual([]);
 });
