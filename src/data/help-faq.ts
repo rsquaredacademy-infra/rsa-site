@@ -35,7 +35,7 @@ export const helpSections: HelpSection[] = [
     questions: [
       q(
         'Do I need an account to learn?',
-        'No. The free courses (Introduction to R, Data Wrangling with dplyr, Data Visualization with ggplot2) and the first three lessons (0–2) of every paid course work without an account. You need an account only to buy a pass.',
+        'No. The free courses (Intro to SQL, Introduction to Python, Introduction to R, Data Wrangling with dplyr, Data Viz with ggplot2) and the first three lessons (0–2) of every paid course work without an account. You need an account only to buy a pass.',
       ),
       q(
         'Do I need to install anything?',
