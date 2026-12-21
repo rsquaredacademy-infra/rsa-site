@@ -1,58 +1,31 @@
 import { test, expect } from '@playwright/test';
 
-test('hero plays a muted loop in the matching layout; phone waits for scrolling', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference', colorScheme: 'light' });
+test('hero shows the SQL sample from lesson 2 and loads no hero video', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', (request) => { if (/\/media\/hero\/.*\.(mp4|webm)$/.test(request.url())) requests.push(request.url()); });
   await page.goto('/');
-  const video = page.locator('[data-hero-loop] video');
-  await expect(video).toHaveAttribute('muted', '');
-  await expect(video).toHaveAttribute('loop', '');
-  await expect(video).toHaveAttribute('playsinline', '');
-  await expect(video).toHaveAttribute('autoplay', '');
-  const phone = page.viewportSize()!.width <= 760;
-  if (phone) {
-    await page.waitForTimeout(500);
-    expect(requests).toEqual([]);
-    await expect(video.locator('source')).toHaveCount(0);
-  }
-  const before = await page.locator('.hero-media').boundingBox();
-  await page.locator('.hero-media').scrollIntoViewIfNeeded();
-  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.readyState)).toBeGreaterThanOrEqual(2);
-  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => !element.paused && element.muted && element.loop)).toBe(true);
-  await expect(video.locator('source')).toHaveCount(2);
-  await expect(video).toHaveAttribute('poster', new RegExp(`${phone ? 'phone' : 'desktop'}-light.webp$`));
-  await expect(video.locator('source[type="video/mp4"]')).toHaveAttribute('src', /\.mp4$/);
-  await expect(video.locator('source[type="video/webm"]')).toHaveAttribute('src', /\.webm$/);
-  const after = await page.locator('.hero-media').boundingBox();
-  expect(after!.width).toBe(before!.width);
-  expect(after!.height).toBe(before!.height);
-  await page.getByRole('button', { name: 'Pause lesson preview', exact: true }).click();
-  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(true);
-  await expect(page.locator('[data-hero-loop]')).toHaveAttribute('data-playing', 'false');
+  await expect(page.locator('[data-hero-loop]')).toHaveCount(0);
+  const sample = page.locator('figure.sql-sample');
+  await expect(sample).toBeVisible();
+  await expect(sample.locator('.question')).toHaveText('Which three products cost the most?');
+  await expect(sample.locator('code')).toContainText('ORDER BY unit_price DESC');
+  await expect(sample.locator('tbody tr')).toHaveCount(3);
+  await expect(sample.locator('tbody tr').first()).toContainText('3999');
+  await expect(sample.getByRole('link', { name: 'See the whole course' })).toHaveAttribute('href', '/courses/intro-sql/');
+  await page.waitForLoadState('networkidle');
+  expect(requests).toEqual([]);
 });
 
-test('reduced motion keeps the poster and fetches video only after Play', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
-  const requests: string[] = [];
-  page.on('request', (request) => { if (/\/media\/hero\/.*\.(mp4|webm)$/.test(request.url())) requests.push(request.url()); });
+test('course cards come right after the hero, before What\'s inside', async ({ page }) => {
   await page.goto('/');
-  const video = page.locator('[data-hero-loop] video');
-  await page.locator('.hero-media').scrollIntoViewIfNeeded();
-  await expect(page.getByRole('button', { name: 'Play lesson preview', exact: true })).toBeVisible();
-  await expect(video.locator('source')).toHaveCount(0);
-  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(true);
-  await expect(video).toHaveAttribute('poster', /-dark.webp$/);
-  await expect.poll(() => page.locator('.hero-poster img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
-  expect(requests).toEqual([]);
-  await page.getByRole('button', { name: 'Play lesson preview', exact: true }).click();
-  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => !element.paused)).toBe(true);
-  await expect(page.getByRole('button', { name: 'Pause lesson preview', exact: true })).toBeVisible();
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(video).toHaveAttribute('autoplay', '');
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(video.locator('source')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Play lesson preview', exact: true })).toBeVisible();
+  const order = await page.evaluate(() => {
+    const hero = document.querySelector('figure.sql-sample')!;
+    const cards = document.querySelector('#courses, .courses-section, [aria-labelledby="courses-h"]');
+    const inside = document.querySelector('#inside, .inside-section, [aria-labelledby="inside-h"]');
+    const pos = (a: Element | null, b: Element | null) => !!a && !!b && !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    return { heroBeforeCards: pos(hero, cards), cardsBeforeInside: pos(cards, inside), found: !!cards && !!inside };
+  });
+  expect(order).toEqual({ heroBeforeCards: true, cardsBeforeInside: true, found: true });
 });
 
 test('home keeps the calm section rhythm and illustrations fill their cards', async ({ page }) => {
