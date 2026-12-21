@@ -10,7 +10,7 @@ import { appCourses, dataAnalystTrack, links, startLessonHref, heroLabel } from 
 import Illustration from '../components/home/Illustration.astro';
 import Courses from '../components/home/Courses.astro';
 import Inside from '../components/home/Inside.astro';
-import HeroLoop from '../components/home/HeroLoop.astro';
+import SqlSample from '../components/home/SqlSample.astro';
 import '../styles/home.css';
 // The hero button opens Intro to SQL, the first course in the list.
 const sqlCourse = { href: appCourses[0].href, firstLessonSlug: appCourses[0].firstLessonSlug! };
@@ -32,12 +32,12 @@ const resources = [
           <div class="hero-actions"><Button href={startLessonHref(sqlCourse, 'hero')}>{heroLabel}</Button><LearningExplainerTrigger /></div>
           <p class="hero-note t-small t-muted">Free to start <span aria-hidden="true">·</span> no account needed <span aria-hidden="true">·</span> progress saved in this browser</p>
         </div>
-        <HeroLoop />
+        <SqlSample />
       </div>
     </section>
 
-    <Inside />
     <Courses />
+    <Inside />
 
     <section class="home-section teaching-section" aria-labelledby="how-h">
       <div class="wrap">

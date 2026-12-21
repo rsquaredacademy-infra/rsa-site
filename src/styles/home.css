@@ -10,8 +10,9 @@
 .home .home-hero { padding-top: 56px; background: var(--surface-tint); }
 /* Illustrated bands alternate the existing theme surfaces; text-only bands
    return to the page background. These rules are scoped to the home. */
-.home .inside-section, .home .teaching-section, .home .next-section { background: var(--surface); }
-.home .courses-section, .home .resources-section { background: var(--surface-tint); }
+.home .teaching-section, .home .next-section { background: var(--surface); }
+.home .courses-section { background: var(--surface); }
+.home .inside-section, .home .resources-section { background: var(--surface-tint); }
 .home #trust-signals, .home .signup-section { background: var(--bg); }
 .home .illustration-frame { display: block; overflow: hidden; padding: clamp(20px, 3vw, 36px); background: var(--surface-tint); border: 1px solid var(--line-strong); border-color: color-mix(in srgb, var(--line-strong) 30%, var(--surface-tint)); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
 .home .inside-card .illustration-frame { padding: 0; }

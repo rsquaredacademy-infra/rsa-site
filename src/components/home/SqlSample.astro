@@ -1,0 +1,40 @@
+---
+// The sample under the hero button shows the same course as the button: Intro to SQL.
+// Query and result come from lesson 2 (sort-the-rows), run on the course data: products.unit_price.
+// Don't repeat the report picture here; it is on the course card right below.
+const rows = [
+  ['Active Noise Cancelling Headphones', '3999'],
+  ['Compact Mechanical Keyboard', '2999'],
+  ['Smart Fitness Tracker Band', '2799'],
+];
+---
+<figure class="sql-sample" aria-labelledby="sql-sample-caption">
+  <div class="demo-heading"><span class="demo-dot" aria-hidden="true"></span><span>Inside a lesson · SQL</span><span class="demo-domain">app.rsquaredacademy.com</span></div>
+  <div class="sample-body">
+    <p class="question">Which three products cost the most?</p>
+    <pre class="code"><code><b>SELECT</b> product_name, unit_price{'\n'}<b>FROM</b> products{'\n'}<b>ORDER BY</b> unit_price <b>DESC</b>{'\n'}<b>LIMIT</b> 3;</code></pre>
+    <table>
+      <thead><tr><th scope="col">product_name</th><th scope="col" class="num">unit_price</th></tr></thead>
+      <tbody>{rows.map(([name, price]) => <tr><td>{name}</td><td class="num">{price}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <figcaption id="sql-sample-caption" class="t-small t-muted">One question, four lines of SQL, one answer. <a href="https://app.rsquaredacademy.com/intro-sql?utm_source=www&amp;utm_medium=courses&amp;utm_campaign=sql-open&amp;utm_content=home-sample">See the whole course</a></figcaption>
+</figure>
+
+<style>
+  .sql-sample { max-width: 640px; margin: var(--home-content-gap) auto 0; }
+  .demo-heading { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--surface); font-size: 13px; color: var(--ink-muted); }
+  .demo-domain { margin-left: auto; }
+  .demo-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--course-2); }
+  .sample-body { padding: 20px 24px; text-align: left; background: var(--bg); border: 1px solid var(--line-strong); border-top: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); box-shadow: var(--shadow-card); }
+  .question { margin: 0 0 12px; font-weight: 700; color: var(--ink); }
+  .code { margin: 0 0 14px; padding: 12px 14px; overflow-x: auto; background: var(--surface); border-radius: var(--radius-md); font-family: var(--font-mono); font-size: 15px; line-height: 1.6; color: var(--ink); }
+  .code b { font-weight: 600; color: var(--link); }
+  table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 14px; color: var(--ink); }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--line-strong); text-align: left; }
+  th { font-weight: 600; color: var(--ink-muted); }
+  .num { text-align: right; }
+  figcaption { margin-top: 14px; text-align: center; }
+  figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) { .demo-domain { display: none; } .sample-body { padding: 16px 14px; } .code { font-size: 14px; padding: 10px 12px; } table { font-size: 13px; } th, td { padding-inline: 4px; } }
+</style>
