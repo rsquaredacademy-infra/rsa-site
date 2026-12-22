@@ -2,18 +2,20 @@
 import Wordmark from './Wordmark.astro';
 import Button from './Button.astro';
 import { nav, cta } from '../data/site';
+import { learnCampaign, learnHref } from '../lib/learn-links.mjs';
 const current = Astro.url.pathname;
+const campaign = learnCampaign(current);
 ---
-<header class="rsa-nav" data-open="false">
+<header class="rsa-nav" data-open="false" data-learn={campaign ? '' : undefined}>
   <nav class="rsa-nav-inner" aria-label="Main">
     <Wordmark />
     <button class="rsa-nav-toggle" type="button" aria-expanded="false" aria-controls="rsa-nav-links">Menu</button>
     <ul class="rsa-nav-links" id="rsa-nav-links">
       {nav.map((it) => (
-        <li><a href={it.href} aria-current={current.startsWith(it.href) ? 'page' : undefined}>{it.label}</a></li>
+        <li><a href={learnHref(it.href, campaign)} aria-current={current.startsWith(it.href) ? 'page' : undefined}>{it.label}</a></li>
       ))}
     </ul>
-    <Button href={cta.href} size="sm" class="rsa-nav-cta">{cta.label}</Button>
+    <Button href={learnHref(campaign ? '/courses/' : cta.href, campaign)} size="sm" class="rsa-nav-cta">{campaign ? 'Courses' : cta.label}</Button>
   </nav>
 </header>
 

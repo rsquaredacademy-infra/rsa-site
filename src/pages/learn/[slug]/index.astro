@@ -1,0 +1,78 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { learnArticles, languageName } from '../../../lib/learn';
+import '../../../styles/learn.css';
+
+export async function getStaticPaths() {
+  return (await learnArticles()).map((article) => ({
+    params: { slug: article.data.slug }, props: { article },
+  }));
+}
+interface Props { article: CollectionEntry<'learn'> }
+const { article } = Astro.props;
+const { data } = article;
+const { Content } = await render(article);
+const language = languageName[data.language];
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const organization = { '@type': 'Organization', name: 'Rsquared Academy' };
+const articleSchema = {
+  '@context': 'https://schema.org', '@type': 'Article',
+  headline: data.title, description: data.description,
+  datePublished: data.datePublished.toISOString(), dateModified: data.dateModified.toISOString(),
+  author: organization, publisher: organization, image: absolute(data.cover),
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: absolute('/') },
+    { '@type': 'ListItem', position: 2, name: 'Learn', item: absolute('/learn/') },
+    { '@type': 'ListItem', position: 3, name: language, item: absolute(`/learn/#${data.language}`) },
+  ],
+};
+const faqSchema = data.faq && {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: [{ '@type': 'Question', name: data.faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: data.faq.answer } }],
+};
+const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+const updated = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+}).format(data.dateModified);
+---
+<Base title={data.title} description={data.description} image={data.cover} imageAlt={data.title} ogType="article">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={json(articleSchema)} />
+    <script type="application/ld+json" set:html={json(breadcrumbSchema)} />
+    {faqSchema && <script type="application/ld+json" set:html={json(faqSchema)} />}
+  </Fragment>
+  <article class="learn-article">
+    <nav class="learn-crumb learn-inset" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/learn/">Learn</a></li>
+        <li><a href={`/learn/#${data.language}`}>{language}</a></li></ol>
+    </nav>
+    <img class="learn-cover" src={data.cover} width="1200" height="630" alt={data.title} fetchpriority="high" />
+    <div class="learn-inset">
+      <h1 class="t-h1">{data.title}</h1>
+      <p class="learn-updated">Updated <time datetime={data.dateModified.toISOString()}>{updated}</time> · Rsquared Academy</p>
+      <div class="learn-body"><Content /></div>
+    </div>
+  </article>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.learn-copy').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const code = button.parentElement?.querySelector('code');
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Select code to copy';
+      }
+      window.setTimeout(() => { button.textContent = 'Copy'; }, 2500);
+    });
+  });
+</script>
