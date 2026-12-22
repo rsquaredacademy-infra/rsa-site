@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { learnArticles, languageName, firstSentence } from '../../lib/learn';
+import '../../styles/learn.css';
+
+const articles = await learnArticles();
+const title = 'Answers to common SQL and Python questions';
+const description = 'Each one: the answer, a small example you can run, and the free lesson that teaches it.';
+---
+<Base title={title} description={description}>
+  <div class="learn-index">
+    <nav class="learn-crumb" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li aria-current="page">Learn</li></ol>
+    </nav>
+    <h1 class="t-h1">{title}</h1>
+    <p class="t-lead">{description}</p>
+    {(['sql', 'python'] as const).map((language) => (
+      <section class="learn-group" id={language} aria-labelledby={`${language}-heading`}>
+        <h2 class="t-h3" id={`${language}-heading`}>{languageName[language]}</h2>
+        <ul>
+          {articles.filter(({ data }) => data.language === language).map(({ data }) => (
+            <li><a class="learn-row" href={`/learn/${data.slug}/`}>
+              <h3 class="t-h3">{data.title}</h3>
+              <p class="t-muted">{firstSentence(data.description)}</p>
+            </a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

@@ -37,6 +37,7 @@ export const footerColumns = [
     { label: 'Courses', href: '/courses/' },
     { label: 'How we teach', href: '/how-we-teach/' },
     { label: 'Free resources', href: '/resources/' },
+    { label: 'Learn', href: '/learn/' },
     { label: 'For educators', href: '/educators/' },
   ] },
   { title: 'Academy', links: [

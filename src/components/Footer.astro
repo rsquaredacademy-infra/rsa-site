@@ -2,6 +2,8 @@
 import Wordmark from './Wordmark.astro';
 import { footerColumns, footerLegalLinks, contactEmail, contactWhatsAppUrl } from '../data/site';
 import { pricingPublished } from '../data/payment';
+import { learnCampaign, learnHref } from '../lib/learn-links.mjs';
+const campaign = learnCampaign(Astro.url.pathname);
 interface Props { showYear?: boolean }
 const { showYear = true } = Astro.props;
 const year = new Date().getFullYear();
@@ -19,7 +21,7 @@ const legalLinks = pricingPublished
     {footerColumns.map((c) => (
       <div>
         <h3>{c.title}</h3>
-        <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        <ul>{c.links.map((l) => <li><a href={learnHref(l.href, campaign)}>{l.label}</a></li>)}</ul>
       </div>
     ))}
     <div class="rsa-footer-base">
