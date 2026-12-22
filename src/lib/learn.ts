@@ -7,6 +7,11 @@ export async function learnArticles() {
       || a.data.slug.localeCompare(b.data.slug));
 }
 
+// Production needs a published article; dev and LEARN_DRAFTS include drafts.
+export async function learnEnabled() {
+  return (await learnArticles()).length > 0;
+}
+
 export const languageName = { sql: 'SQL', python: 'Python' } as const;
 
 export function firstSentence(description: string) {

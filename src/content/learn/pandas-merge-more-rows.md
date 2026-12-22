@@ -1,6 +1,6 @@
 ---
 title: "Why does pandas merge give me more rows than I started with?"
-description: "A key that appears twice in the other table makes merge repeat your row, and missing keys match each other. Catch repeated keys with validate=\"many_to_one\" and drop missing keys first."
+description: "A repeated key in the other table makes merge repeat your row, and missing keys match each other. Use validate=\"many_to_one\" and drop missing keys first."
 slug: pandas-merge-more-rows
 language: python
 kicker: PANDAS

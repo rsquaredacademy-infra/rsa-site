@@ -1,7 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { learnArticles, languageName, firstSentence } from '../../lib/learn';
+import { learnArticles, learnEnabled, languageName, firstSentence } from '../../lib/learn';
 import '../../styles/learn.css';
+
+// The sitemap uses generated pages, so this also gates its /learn/ entry.
+export async function getStaticPaths() {
+  return (await learnEnabled()) ? [{ params: { index: undefined } }] : [];
+}
 
 const articles = await learnArticles();
 const title = 'Answers to common SQL and Python questions';
