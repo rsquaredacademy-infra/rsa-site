@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { operator, support, passes, passChoiceNote, passLengthNote, stackingNote, launchPricingNote, morTermsNote, unusedPartNote } from '../../data/payment';
+import { operator, support, passes, passChoiceNote, passLengthNote, stackingNote, launchPricingNote, morTermsNote } from '../../data/payment';
 ---
 
 <Base
@@ -31,7 +31,7 @@ import { operator, support, passes, passChoiceNote, passLengthNote, stackingNote
 
       <h2 class="t-h3">How we refund</h2>
       <p>Approved refunds go back to the original payment method through our payment provider. They normally reach you within 5 to 7 business days of approval, depending on your bank.</p>
-      <p>A refunded pass is removed from your access schedule. Any later stacked passes move earlier; paid access ends if no valid pass remains. {unusedPartNote}</p>
+      <p>A refunded pass is removed from your access schedule. Any later stacked passes move earlier; paid access ends if no valid pass remains.</p>
       <p>{morTermsNote}</p>
 
       <h2 class="t-h3">Duplicate charges and technical problems</h2>
