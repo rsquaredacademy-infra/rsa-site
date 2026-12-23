@@ -348,10 +348,10 @@ test.describe('Extra tests', () => {
       .evaluateAll((headings) => headings.map((heading) => heading.id));
     expect(questionIds.length).toBeGreaterThan(0);
     expect(new Set(questionIds).size, 'Question anchors must be unique').toBe(questionIds.length);
-    expect(questionIds).toContain('can-i-get-a-refund');
+    expect(questionIds).toContain('can-i-get-a-refund-on-a-3-month-pass');
 
     // Deep links resolve.
-    for (const id of ['getting-started', 'can-i-get-a-refund']) {
+    for (const id of ['getting-started', 'refunds']) {
       await page.goto('/');
       const deep = await page.goto(`/help/#${id}`);
       expect(deep?.status(), `Expected status 200 for /help/#${id}`).toBe(200);
@@ -363,7 +363,7 @@ test.describe('Extra tests', () => {
       ['/support/', '.page-head a[href="/help/"]', 'Help center'],
       ['/contact/', '.page-head a[href="/help/"]', 'Help center'],
       ['/', 'footer a[href="/help/"]', 'Help center'],
-      ['/pricing/', 'a[href="/help/#can-i-get-a-refund"]', 'See the refund questions'],
+      ['/pricing/', 'a[href="/help/#refunds"]', 'See the refund questions'],
     ];
     for (const [path, selector, label] of linkChecks) {
       await page.goto(path);
