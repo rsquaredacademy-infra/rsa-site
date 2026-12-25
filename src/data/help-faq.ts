@@ -117,11 +117,11 @@ export const helpSections: HelpSection[] = [
       ),
       q(
         'Can I get a refund on a 3-month pass?',
-        'You can get a full refund on a 3-month pass (90 days) within 14 days of payment if you have completed less than 20% of the released paid lessons, excluding free-preview lessons. After 14 days or 20% completion, we only refund for duplicate charges, failed access we cannot fix within 7 days, or where the law in your country gives you a right to a refund. Email support@rsquaredacademy.com from your account email with your account email and payment ID, and we reply within 2 business days.',
+        'You can get a full refund on a 3-month pass (90 days) within 14 days of payment if you have completed less than 20% of the released paid lessons, excluding free-preview lessons. If you had a pass before, only lessons you finish after the new payment count. After 14 days or 20% completion, we only refund for duplicate charges, failed access we cannot fix within 7 days, or where the law in your country gives you a right to a refund. Email support@rsquaredacademy.com from your account email with your account email and payment ID, and we reply within 2 business days.',
       ),
       q(
         'Can I get a refund on a 12-month pass?',
-        'You can get a full refund on a 12-month pass (365 days) within 14 days of payment if you have completed less than 20% of the released paid lessons, excluding free-preview lessons. After 14 days or 20% completion, we only refund for duplicate charges, failed access we cannot fix within 7 days, or where the law in your country gives you a right to a refund. Email support@rsquaredacademy.com from your account email with your account email and payment ID, and we reply within 2 business days.',
+        'You can get a full refund on a 12-month pass (365 days) within 14 days of payment if you have completed less than 20% of the released paid lessons, excluding free-preview lessons. If you had a pass before, only lessons you finish after the new payment count. After 14 days or 20% completion, we only refund for duplicate charges, failed access we cannot fix within 7 days, or where the law in your country gives you a right to a refund. Email support@rsquaredacademy.com from your account email with your account email and payment ID, and we reply within 2 business days.',
       ),
       q(
         'How long does a refund take, and where does the money go?',
