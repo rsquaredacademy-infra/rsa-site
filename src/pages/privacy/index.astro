@@ -12,7 +12,7 @@ import { operator, support } from '../../data/payment';
       <article class="legal">
         <span class="eyebrow">Legal</span>
         <h1 id="legal-h" class="t-h1">Privacy</h1>
-        <p class="t-small t-muted">Last updated: 19 December 2026</p>
+        <p class="t-small t-muted">Last updated: 25 December 2026</p>
 
         <section class="flex flex-col gap-4" aria-labelledby="app-privacy-h">
           <h2 id="app-privacy-h" class="t-h3">The learning app (app.rsquaredacademy.com)</h2>
@@ -41,7 +41,7 @@ import { operator, support } from '../../data/payment';
           <p>Other error text is replaced with [redacted]. Reports exclude personal data, learner code and answers, email, request details, cookies, headers, query strings, function names, frame variables and browsing breadcrumbs. Errors from your R code are not reported. There is no session replay or performance tracing.</p>
 
           <h3 class="font-semibold">Feedback and Report a problem</h3>
-          <p>We store only the allowed form fields: the form type, your message or problem details, rating or problem category, course and lesson IDs, exercise step for a problem report, page path without its query or fragment, app version and submission time. Your email is optional. A problem report includes editor code only if you tick "Include my code".</p>
+          <p>We store only the allowed form fields: the form type, your message or problem details, rating or problem category, course and lesson IDs, exercise step for a problem report, page path without its query or fragment, app version, submission time, whether you used "I don't understand the question", and a short code that tells us which version of the page you saw. Your email is optional. A problem report includes editor code only if you tick "Include my code".</p>
           <p>Submissions are kept in our forms inbox (currently Netlify Blobs; planned move to Cloudflare) and deleted after 90 days by a daily job that removes entries older than that. We do not store your IP address, user agent or spam-check token with the submission.</p>
 
           <h3 class="font-semibold">Spam protection (Cloudflare Turnstile)</h3>
@@ -77,7 +77,7 @@ import { operator, support } from '../../data/payment';
           <li>App feedback and problem reports: 90 days.</li>
           <li>AI helper logs, if the planned helper launches: 30 days.</li>
           <li>Sign-up emails: until you unsubscribe or ask us to delete them.</li>
-          <li>Course waitlist emails: kept until the course opens, then deleted 30 days after we send the one opening email.</li>
+          <li>Course waitlist emails: kept until the course or the lessons you asked about open, then deleted 30 days after we send that one email.</li>
           <li>Educator form messages: as long as we need them to reply and follow up.</li>
           <li>Support emails: as long as we need them to resolve the request and keep a record.</li>
           <li>Analytics data: Google Analytics' retention settings, at most 14 months.</li>
