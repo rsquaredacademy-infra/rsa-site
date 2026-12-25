@@ -123,7 +123,7 @@ export interface AppCourse {
 export const appCourses: AppCourse[] = [
   { id: 'intro-sql', accent: 4, language: 'SQL', utmId: 'sql', title: 'Intro to SQL', status: 'free',
     promise: 'Pull the numbers a business needs straight from its database with SQL.',
-    lessons: 13, chapters: 3, hours: 'about 2.5 hours',
+    lessons: 13, chapters: 3, hours: 'about 3.5 hours',
     href: 'https://app.rsquaredacademy.com/intro-sql', firstLessonSlug: 'why-sql',
     note: 'No experience needed' },
   { id: 'intro-python', accent: 5, language: 'Python', utmId: 'python', title: 'Introduction to Python', status: 'free',
