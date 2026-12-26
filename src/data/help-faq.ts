@@ -139,7 +139,7 @@ export const helpSections: HelpSection[] = [
     questions: [
       q(
         'Something in a lesson looks wrong or confusing.',
-        'Use "Report a problem" at the bottom of the lesson page. It takes a minute and tells us exactly which page you were on.',
+        'Open the Feedback menu at the top of the lesson page and choose "Report a problem". It takes a minute and tells us exactly which page you were on.',
       ),
       q(
         "The app won't load or R won't start.",
