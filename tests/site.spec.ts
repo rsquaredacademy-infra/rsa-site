@@ -320,8 +320,7 @@ test.describe('Extra tests', () => {
       expect(body, path).not.toMatch(/January 2027|2027-01|Coming 2027|coming in 2027/);
       expect(body, path).not.toMatch(/(all|both|three|every|the) paid tracks?\b|R track|Python track/i);
       // The box these links lead to is monthly course news, not one launch email (26 December 2026).
-      // The button on the home page waits for its own yes.
-      if (path !== '/') expect(body, path).not.toMatch(/email when paid courses open|launch email|We'll email you when new courses open/i);
+      expect(body, path).not.toMatch(/email when paid courses open|launch email|We'll email you when new courses open/i);
     }
     expect(await (await request.get('/help/')).text()).toContain('<a href="/#signup">Get course news by email</a>');
   });
