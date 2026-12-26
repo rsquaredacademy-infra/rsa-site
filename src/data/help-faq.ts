@@ -105,6 +105,16 @@ export const helpSections: HelpSection[] = [
         'My payment failed or I was charged twice.',
         'Write to support@rsquaredacademy.com with the date, amount and the email you used. A duplicate charge is always refunded.',
       ),
+      q(
+        "I paid, but I can't see my pass.",
+        [
+          'Wait a few minutes, then reload the page. A pass normally opens within a few minutes of the payment.',
+          "Check that you're signed in with the email address you used when you bought the pass. It belongs to that account, on every device.",
+          "Please don't pay a second time.",
+          "Write to us if it's still locked after 30 minutes: support@rsquaredacademy.com or WhatsApp +91 63617 50386, with your account's email address, the date and the payment number from your receipt. We normally fix it within one business day, and we reply within 2 business days at the latest.",
+          "If we can't open a pass with your payment, we refund it in full, within 7 days of the payment. You don't need to ask.",
+        ].join('\n\n'),
+      ),
     ],
   },
   {
@@ -139,7 +149,7 @@ export const helpSections: HelpSection[] = [
     questions: [
       q(
         'Something in a lesson looks wrong or confusing.',
-        'Use "Report a problem" at the bottom of the lesson page. It takes a minute and tells us exactly which page you were on.',
+        'Open the Feedback menu at the top of the lesson page and choose "Report a problem". It takes a minute and tells us exactly which page you were on.',
       ),
       q(
         "The app won't load or R won't start.",
@@ -147,7 +157,7 @@ export const helpSections: HelpSection[] = [
       ),
       q(
         'How do I contact you?',
-        'support@rsquaredacademy.com, or +91 63617 50386 (WhatsApp). We usually reply within 2 working days.',
+        'support@rsquaredacademy.com, or +91 63617 50386 (WhatsApp). We reply within 2 business days.',
       ),
     ],
   },
