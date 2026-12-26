@@ -43,7 +43,7 @@ app to 332 CSS px and using its Lesson / Code tabs. These 664 × 812 images are
 selected below 600px, keeping the text readable on phones. The wide filenames
 retain the sqlline1 naming; the phone variants add `-phone` before `-dark`.
 
-`sql-plan.json` records the source, capture date, dimensions, native card widths
+`src/data/pictures/sql-plan.json` records the source, capture date, dimensions, native card widths
 and smallest visible text sizes. Effective text size is the production CSS font
 size × native capture pixels / native CSS width × rendered image width / exported
 image width. At a 1280px home viewport the wide image renders at 608px, so its
@@ -66,7 +66,7 @@ for reference but no longer used on the home page.
 The home uses `lesson-diagram-card{,-dark}.webp` and
 `lesson-datasets-card{,-dark}.webp`, captured from the actual app in both
 themes. Run `node scripts/capture-inside-cards.mjs` to reproduce them;
-`cards.json` records the source, date and 1000 × 1000 dimensions.
+`home-cards.json` records the source, date and 1000 × 1000 dimensions.
 
 - Diagram: resize the lesson pane using its native divider, then capture both
   filter steps with their code, explanations and full tables. Only playback
@@ -89,7 +89,7 @@ The retained `lesson-diagram-portrait{,-dark}.webp` and
 **700 × 1900** captures of the live app in each actual theme, rather than
 colour-mapped illustrations. Run `node scripts/capture-inside-portraits.mjs`
 after the illustration export to reproduce them. Dimensions and capture date
-are recorded in `portraits.json`.
+are recorded in `home-portraits.json`.
 
 Source: https://app.rsquaredacademy.com/dplyr/filter-predict
 

@@ -1,5 +1,5 @@
 ---
-import manifest from '../../../public/images/roadmap/captures.json';
+import manifest from '../../data/pictures/roadmap-captures.json';
 interface Props { name: string; alt: string; class?: string }
 const { name, alt, class: extra } = Astro.props;
 const asset = manifest.captures.find(c => c.file === `${name}.webp`)!;

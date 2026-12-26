@@ -158,4 +158,4 @@ try {
     await page.close();
   }
 } finally { await browser.close(); }
-await writeFile(`${output}${sqlPlan ? 'sql-plan' : 'cards'}.json`, JSON.stringify({ lesson, capturedAt: new Date().toISOString(), captures }, null, 2) + '\n');
+await writeFile(new URL(sqlPlan ? '../src/data/pictures/sql-plan.json' : '../docs/pictures/home-cards.json', import.meta.url), JSON.stringify({ lesson, capturedAt: new Date().toISOString(), captures }, null, 2) + '\n');
