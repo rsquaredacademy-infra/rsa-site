@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import sqlPlan from '../public/images/home/sql-plan.json' with { type: 'json' };
+import sqlPlan from '../src/data/pictures/sql-plan.json' with { type: 'json' };
 
 for (const width of [1280, 820, 390]) for (const theme of ['light', 'dark'] as const) {
   test(`inside cards share row heights and preserve image aspect at ${width}, ${theme}`, async ({ page }, testInfo) => {

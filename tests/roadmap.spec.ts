@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 const captures: { captures: { file: string; smallestTextCssPx: number; deviceScaleFactor: number; width: number }[] } =
-  JSON.parse(readFileSync(new URL('../public/images/roadmap/captures.json', import.meta.url), 'utf8'));
+  JSON.parse(readFileSync(new URL('../src/data/pictures/roadmap-captures.json', import.meta.url), 'utf8'));
 
 for (const width of [390, 820, 1280]) {
   for (const colorScheme of ['light', 'dark'] as const) {

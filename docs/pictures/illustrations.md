@@ -50,28 +50,28 @@ Each name below has a **1536 × 1024 PNG master** (`name.png`) and a **1200 × 8
 
 | Section(s) | PNG master | Suggested alt text | Estimated generation cost (USD) |
 | --- | --- | --- | --- |
-| Home / How it works | [how-it-works.png](how-it-works.png) | Illustration of a book, a practice window and a check mark connected in a loop. | ~$0.042 |
-| Home and Courses / How you'll learn; How we teach / Four steps in every idea | [learning-steps.png](learning-steps.png) | Illustration of a blue ball progressing up four rounded steps. | ~$0.042 |
-| Home / Three free courses to start with | [foundations.png](foundations.png) | Illustration of three books supported by a broad foundation block. | ~$0.042 |
-| Home / Package trust; About / The R packages olsrr, descriptr and rfm | [open-source.png](open-source.png) | Illustration of open boxes linked by blue branches. | ~$0.042 |
-| Home / Free resources | [free-resources.png](free-resources.png) | Illustration of an open book, blank notebook and play tile. | ~$0.042 |
-| Home / Paid tracks coming in 2027; Courses / Paid tracks | [learning-roadmap.png](learning-roadmap.png) | Illustration of three branching paths toward distant learning milestones. | ~$0.042 |
-| Home and About / Sign-up; Courses / Hear when the free courses open | [updates.png](updates.png) | Illustration of an open envelope carrying a blank blue card. | ~$0.042 |
-| Courses / Introduction | [courses-overview.png](courses-overview.png) | Illustration of three learning paths opening from a book. | ~$0.042 |
-| How we teach / Introduction; How we teach / Start with the free courses | [teaching-overview.png](teaching-overview.png) | Illustration of a blue seedling growing beside an open book. | ~$0.042 |
-| How we teach / R in your browser | [browser-learning.png](browser-learning.png) | Illustration of a blank browser frame with a blue play symbol. | ~$0.042 |
-| How we teach / Feedback that teaches | [teaching-feedback.png](teaching-feedback.png) | Illustration of blank speech bubbles beside a guiding blue light. | ~$0.042 |
-| How we teach / One realistic dataset | [realistic-dataset.png](realistic-dataset.png) | Illustration of a plain coffee cup and parcel resting on a shared tray. | ~$0.042 |
-| How we teach / Pictures where they help | [visual-learning.png](visual-learning.png) | Illustration of a magnifying glass revealing a blue geometric shape. | ~$0.042 |
-| How we teach / Short lessons | [short-lessons.png](short-lessons.png) | Illustration of a compact book beside a simple hourglass. | ~$0.042 |
-| About / Introduction | [about-overview.png](about-overview.png) | Illustration of a book, shared building blocks and a growing plant. | ~$0.042 |
-| About / Our story | [academy-story.png](academy-story.png) | Illustration of blank books unfolding into a welcoming learning space. | ~$0.042 |
-| About / Who runs Rsquared Academy | [academy-maintainer.png](academy-maintainer.png) | Illustration of a carefully maintained book and a blue tool. | ~$0.042 |
-| About / How we work | [academy-principles.png](academy-principles.png) | Illustration of an open book supported by interlocking blue and white forms. | ~$0.042 |
-| About / Get in touch; Support / More help | [contact.png](contact.png) | Illustration of a paper plane beside an open envelope. | ~$0.042 |
-| Support / Introduction | [support.png](support.png) | Illustration of a welcoming life ring beside a blank speech bubble. | ~$0.042 |
-| Support / Please include | [support-details.png](support-details.png) | Illustration of a blank note, attachment clip and magnifying glass. | ~$0.042 |
-| Support / Common problems | [support-faq.png](support-faq.png) | Illustration of interlocking puzzle pieces with a blue piece fitting into place. | ~$0.042 |
+| Home / How it works | [how-it-works.png](../../public/images/illustrations/how-it-works.png) | Illustration of a book, a practice window and a check mark connected in a loop. | ~$0.042 |
+| Home and Courses / How you'll learn; How we teach / Four steps in every idea | [learning-steps.png](../../public/images/illustrations/learning-steps.png) | Illustration of a blue ball progressing up four rounded steps. | ~$0.042 |
+| Home / Three free courses to start with | [foundations.png](../../public/images/illustrations/foundations.png) | Illustration of three books supported by a broad foundation block. | ~$0.042 |
+| Home / Package trust; About / The R packages olsrr, descriptr and rfm | [open-source.png](../../public/images/illustrations/open-source.png) | Illustration of open boxes linked by blue branches. | ~$0.042 |
+| Home / Free resources | [free-resources.png](../../public/images/illustrations/free-resources.png) | Illustration of an open book, blank notebook and play tile. | ~$0.042 |
+| Home / Paid tracks coming in 2027; Courses / Paid tracks | [learning-roadmap.png](../../public/images/illustrations/learning-roadmap.png) | Illustration of three branching paths toward distant learning milestones. | ~$0.042 |
+| Home and About / Sign-up; Courses / Hear when the free courses open | [updates.png](../../public/images/illustrations/updates.png) | Illustration of an open envelope carrying a blank blue card. | ~$0.042 |
+| Courses / Introduction | [courses-overview.png](../../public/images/illustrations/courses-overview.png) | Illustration of three learning paths opening from a book. | ~$0.042 |
+| How we teach / Introduction; How we teach / Start with the free courses | [teaching-overview.png](../../public/images/illustrations/teaching-overview.png) | Illustration of a blue seedling growing beside an open book. | ~$0.042 |
+| How we teach / R in your browser | [browser-learning.png](../../public/images/illustrations/browser-learning.png) | Illustration of a blank browser frame with a blue play symbol. | ~$0.042 |
+| How we teach / Feedback that teaches | [teaching-feedback.png](../../public/images/illustrations/teaching-feedback.png) | Illustration of blank speech bubbles beside a guiding blue light. | ~$0.042 |
+| How we teach / One realistic dataset | [realistic-dataset.png](../../public/images/illustrations/realistic-dataset.png) | Illustration of a plain coffee cup and parcel resting on a shared tray. | ~$0.042 |
+| How we teach / Pictures where they help | [visual-learning.png](../../public/images/illustrations/visual-learning.png) | Illustration of a magnifying glass revealing a blue geometric shape. | ~$0.042 |
+| How we teach / Short lessons | [short-lessons.png](../../public/images/illustrations/short-lessons.png) | Illustration of a compact book beside a simple hourglass. | ~$0.042 |
+| About / Introduction | [about-overview.png](../../public/images/illustrations/about-overview.png) | Illustration of a book, shared building blocks and a growing plant. | ~$0.042 |
+| About / Our story | [academy-story.png](../../public/images/illustrations/academy-story.png) | Illustration of blank books unfolding into a welcoming learning space. | ~$0.042 |
+| About / Who runs Rsquared Academy | [academy-maintainer.png](../../public/images/illustrations/academy-maintainer.png) | Illustration of a carefully maintained book and a blue tool. | ~$0.042 |
+| About / How we work | [academy-principles.png](../../public/images/illustrations/academy-principles.png) | Illustration of an open book supported by interlocking blue and white forms. | ~$0.042 |
+| About / Get in touch; Support / More help | [contact.png](../../public/images/illustrations/contact.png) | Illustration of a paper plane beside an open envelope. | ~$0.042 |
+| Support / Introduction | [support.png](../../public/images/illustrations/support.png) | Illustration of a welcoming life ring beside a blank speech bubble. | ~$0.042 |
+| Support / Please include | [support-details.png](../../public/images/illustrations/support-details.png) | Illustration of a blank note, attachment clip and magnifying glass. | ~$0.042 |
+| Support / Common problems | [support-faq.png](../../public/images/illustrations/support-faq.png) | Illustration of interlocking puzzle pieces with a blue piece fitting into place. | ~$0.042 |
 
 ## Generation and cost
 

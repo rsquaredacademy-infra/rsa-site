@@ -5,7 +5,7 @@ The script uses Playwright and Astro's existing Sharp dependency. No generated
 artwork is used. Every crop comes from `https://app.rsquaredacademy.com` in its
 native light or dark theme, captured at device scale 2 without resampling.
 
-`captures.json` records each URL, dimensions, theme and minimum text size.
+`src/data/pictures/roadmap-captures.json` records each URL, dimensions, theme and minimum text size.
 To refresh only the Python light/dark images while retaining all other captures
 and their original provenance: `node scripts/capture-roadmap.mjs --python-only`.
 
