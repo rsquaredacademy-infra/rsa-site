@@ -14,7 +14,7 @@ and subsequent lesson/example code are outside the crop. Streak and XP
 controls were present in the live top bar, but are not included in any asset.
 
 Each variant has a silent H.264/yuv420p MP4 with fast-start metadata, a VP9
-WebM, and a WebP poster of its first frame. `capture.json` records dimensions,
+WebM, and a WebP poster of its first frame. `hero-capture.json` records dimensions,
 capture settings, text sizes and byte counts. The complete four-variant set,
 including posters, is below 1.5 MB; a browser downloads one theme/layout and
 one supported video format.
