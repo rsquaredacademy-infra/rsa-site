@@ -43,7 +43,7 @@ export const freeCoursePages = courses.map((course) => {
     },
     {
       question: 'What comes after this course?',
-      answer: `${nextCourses[course.id as keyof typeof nextCourses]} Our introductions to SQL, Python and R are free forever. Intro to SQL (all 13 lessons) and Introduction to Python (all 11 lessons) are open now. Get an email when paid courses open.`,
+      answer: `${nextCourses[course.id as keyof typeof nextCourses]} Our introductions to SQL, Python and R are free forever. Intro to SQL (all 13 lessons) and Introduction to Python (all 11 lessons) are open now. Get course news by email. We'll also tell you when paid courses open.`,
     },
     {
       question: 'Can I use it on my phone?',
