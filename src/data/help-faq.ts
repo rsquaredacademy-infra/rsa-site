@@ -43,7 +43,7 @@ export const helpSections: HelpSection[] = [
       ),
       q(
         'Is my progress saved?',
-        'Yes, in your browser on that device. If you clear your browser data or switch devices, it starts fresh. Pass holders get their progress synced to their account across devices.',
+        'Yes, in your browser on that device. If you clear your browser data or switch devices, it starts fresh. Pass holders get their progress synced to their account across devices. The code you type is saved only in the browser where you type it.',
       ),
       q(
         'How do I sign in to my account?',
