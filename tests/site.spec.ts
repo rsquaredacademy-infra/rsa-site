@@ -298,14 +298,14 @@ test.describe('Extra tests', () => {
     const pricing = await page.request.get('/pricing/');
     expect(pricing.status()).toBe(200);
     const html = await pricing.text();
-    for (const text of ['₹299', '₹629', '₹1,299', '30 days', '90 days', '365 days', 'Get an email when paid courses open', 'One Data Analyst track: SQL, with Python or R', 'Everyone learns SQL. Then choose Python, R or both. Start free in SQL, Python or R today. The paid SQL with Python courses open first, and the paid R courses follow.', 'Outside India:', '$12', '$29', '$79', 'less than 20% of the paid lessons', 'Prices go up once: after all 16 SQL with Python courses and their certificate are open, and no sooner than 90 days after paid courses open.']) {
+    for (const text of ['₹299', '₹629', '₹1,299', '30 days', '90 days', '365 days', 'Get course news by email', 'One Data Analyst track: SQL, with Python or R', 'Everyone learns SQL. Then choose Python, R or both. Start free in SQL, Python or R today. The paid SQL with Python courses open first, and the paid R courses follow.', 'Outside India:', '$12', '$29', '$79', 'less than 20% of the paid lessons', 'Prices go up once: after all 16 SQL with Python courses and their certificate are open, and no sooner than 90 days after paid courses open.']) {
       expect(html).toContain(text);
     }
     expect(html).not.toContain('[TBD]');
     expect(html).not.toContain('noindex');
     expect(html).toContain('One pass for every paid course');
     expect(html, 'no launch date on the pricing page').not.toContain('January 2027');
-    const emailLinks = page.getByRole('link', { name: 'Get an email when paid courses open', exact: true });
+    const emailLinks = page.getByRole('link', { name: 'Get course news by email', exact: true });
     await expect(emailLinks).toHaveCount(2);
     for (const link of await emailLinks.all()) await expect(link).toHaveAttribute('href', '/#signup');
     await expect(page.locator('#data-analyst .rsa-card-title')).toHaveText(['The SQL core', 'Python route', 'R route']);
@@ -321,8 +321,10 @@ test.describe('Extra tests', () => {
       const body = await response.text();
       expect(body, path).not.toMatch(/January 2027|2027-01|Coming 2027|coming in 2027/);
       expect(body, path).not.toMatch(/(all|both|three|every|the) paid tracks?\b|R track|Python track/i);
+      // The box these links lead to is monthly course news, not one launch email (26 December 2026).
+      expect(body, path).not.toMatch(/email when paid courses open|launch email|We'll email you when new courses open/i);
     }
-    expect(await (await request.get('/help/')).text()).toContain('<a href="/#signup">Get an email when paid courses open</a>');
+    expect(await (await request.get('/help/')).text()).toContain('<a href="/#signup">Get course news by email</a>');
   });
 
   test('help centre: 200, anchors, inbound links and sitemap', async ({ page }, testInfo) => {
@@ -350,10 +352,10 @@ test.describe('Extra tests', () => {
       .evaluateAll((headings) => headings.map((heading) => heading.id));
     expect(questionIds.length).toBeGreaterThan(0);
     expect(new Set(questionIds).size, 'Question anchors must be unique').toBe(questionIds.length);
-    expect(questionIds).toContain('can-i-get-a-refund');
+    expect(questionIds).toContain('can-i-get-a-refund-on-a-3-month-pass');
 
     // Deep links resolve.
-    for (const id of ['getting-started', 'can-i-get-a-refund']) {
+    for (const id of ['getting-started', 'refunds']) {
       await page.goto('/');
       const deep = await page.goto(`/help/#${id}`);
       expect(deep?.status(), `Expected status 200 for /help/#${id}`).toBe(200);
@@ -365,7 +367,7 @@ test.describe('Extra tests', () => {
       ['/support/', '.page-head a[href="/help/"]', 'Help center'],
       ['/contact/', '.page-head a[href="/help/"]', 'Help center'],
       ['/', 'footer a[href="/help/"]', 'Help center'],
-      ['/pricing/', 'a[href="/help/#can-i-get-a-refund"]', 'See the refund questions'],
+      ['/pricing/', 'a[href="/help/#refunds"]', 'See the refund questions'],
     ];
     for (const [path, selector, label] of linkChecks) {
       await page.goto(path);

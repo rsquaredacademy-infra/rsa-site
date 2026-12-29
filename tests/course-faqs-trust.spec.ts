@@ -80,7 +80,7 @@ for (const course of courses) {
     expect(answers).not.toContain('Not yet');
     expect(answers).toContain('Intro to SQL (all 13 lessons) and Introduction to Python (all 11 lessons) are open now');
     expect(answers).not.toContain('January 2027');
-    await expect(page.locator('#course-faq a', { hasText: 'Get an email when paid courses open' })).toHaveAttribute('href', '/#signup');
+    await expect(page.locator('#course-faq a', { hasText: 'Get course news by email' })).toHaveAttribute('href', '/#signup');
     expect(answers).toContain(`${course.hours}, at your own pace`);
     if (course.report) expect(answers).toContain(`across ${course.lessons} lessons`);
     const faqWidth = await page.locator('.faq-content').evaluate((el) => el.getBoundingClientRect().width);

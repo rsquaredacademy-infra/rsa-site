@@ -48,7 +48,7 @@ const freeIntros = {
     name: 'Intro to SQL',
     install: 'SQL',
     firstStep: 'starts with a look at the shop\'s data, and you write your first query in lesson 1',
-    after: `Continue with Introduction to Python or Introduction to R. Our introductions to SQL, Python and R are free forever. ${openIntros} Get an email when paid courses open.`,
+    after: `Continue with Introduction to Python or Introduction to R. Our introductions to SQL, Python and R are free forever. ${openIntros} Get course news by email. We'll also tell you when paid courses open.`,
     noInstall: 'You do not need to install SQL, a database server or any software to take this course.',
     metaTitle: 'Intro to SQL: free course for beginners',
     metaDescription: 'Intro to SQL is a free course that teaches you to pull the numbers a business needs straight from its database with SQL, in your browser.',
@@ -62,7 +62,7 @@ const freeIntros = {
     name: 'Introduction to Python',
     install: 'Python',
     firstStep: 'starts with why analysts use Python, and you write your first line of code in lesson 1',
-    after: `If you have not taken Intro to SQL yet, take it next. Our introductions to SQL, Python and R are free forever. ${openIntros} Get an email when paid courses open.`,
+    after: `If you have not taken Intro to SQL yet, take it next. Our introductions to SQL, Python and R are free forever. ${openIntros} Get course news by email. We'll also tell you when paid courses open.`,
     noInstall: 'You do not need to install Python, pandas or any packages to take this course.',
     metaTitle: 'Introduction to Python: free course',
     metaDescription: 'Introduction to Python is a free course that teaches you to automate everyday business calculations with reusable Python code you can trust.',
@@ -157,7 +157,7 @@ const rCoursePages: FreeCoursePage[] = courses.map((course) => {
     },
     {
       question: 'What comes after this course?',
-      answer: `${nextCourses[course.id as keyof typeof nextCourses]} Our introductions to SQL, Python and R are free forever. ${openIntros} Get an email when paid courses open.`,
+      answer: `${nextCourses[course.id as keyof typeof nextCourses]} Our introductions to SQL, Python and R are free forever. Intro to SQL (all 13 lessons) and Introduction to Python (all 11 lessons) are open now. Get course news by email. We'll also tell you when paid courses open.`,
     },
     {
       question: 'Can I use it on my phone?',

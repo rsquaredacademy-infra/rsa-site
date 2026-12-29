@@ -135,9 +135,9 @@ try {
     await page.close();
   }
 } finally { await browser.close(); }
-const manifest = pythonOnly ? JSON.parse(await readFile(new URL('captures.json', output), 'utf8')) : { capturedAt, command };
+const manifest = pythonOnly ? JSON.parse(await readFile(new URL('../src/data/pictures/roadmap-captures.json', import.meta.url), 'utf8')) : { capturedAt, command };
 if (pythonOnly) {
   manifest.updatedAt = new Date().toISOString();
   manifest.captures = manifest.captures.map(capture => captures.find(updated => updated.file === capture.file) ?? capture);
 } else manifest.captures = captures;
-await writeFile(new URL('captures.json', output), JSON.stringify(manifest, null, 2) + '\n');
+await writeFile(new URL('../src/data/pictures/roadmap-captures.json', import.meta.url), JSON.stringify(manifest, null, 2) + '\n');

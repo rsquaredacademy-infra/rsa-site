@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { pricingPublished } from './src/data/payment.ts';
+import learnMarkdown from './src/lib/learn-markdown.mjs';
+import { satteri } from '@astrojs/markdown-satteri';
 
 // The public pricing page source lives in src/routes/pricing.astro.
 /** @type {import('astro').AstroIntegration} */
@@ -20,6 +22,12 @@ const pricingRoute = {
 export default defineConfig({
   site: 'https://www.rsquaredacademy.com',
   trailingSlash: 'always',
+  markdown: {
+    processor: satteri({
+      features: { smartPunctuation: false },
+      hastPlugins: [learnMarkdown],
+    }),
+  },
   vite: {
     plugins: [tailwindcss()],
   },

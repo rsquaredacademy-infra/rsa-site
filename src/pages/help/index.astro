@@ -20,6 +20,10 @@ const withLinks = (text: string) =>
       `<a href="${contactWhatsAppUrl}">${contactPhone.display} (WhatsApp)</a>`,
     )
     .replaceAll(
+      `WhatsApp ${contactPhone.display}`,
+      `<a href="${contactWhatsAppUrl}">WhatsApp ${contactPhone.display}</a>`,
+    )
+    .replaceAll(
       'status.rsquaredacademy.com',
       '<a href="https://status.rsquaredacademy.com">status.rsquaredacademy.com</a>',
     )
@@ -34,7 +38,7 @@ const schema = {
   mainEntity: helpSections.flatMap((section) => section.questions).map(({ question, answer }) => ({
     '@type': 'Question',
     name: question,
-    acceptedAnswer: { '@type': 'Answer', text: answer },
+    acceptedAnswer: { '@type': 'Answer', text: answer.replaceAll('\n\n', ' ') },
   })),
 };
 ---
@@ -72,7 +76,7 @@ const schema = {
           {section.questions.map(({ id, question, answer }) => (
             <div class="qa-item">
               <h3 id={id} class="t-h3">{question}</h3>
-              <p set:html={withLinks(answer)} />
+              {answer.split('\n\n').map((paragraph) => <p set:html={withLinks(paragraph)} />)}
             </div>
           ))}
         </div>
@@ -147,6 +151,9 @@ const schema = {
   .qa-item p {
     margin: 0;
     color: var(--ink-muted);
+  }
+  .qa-item p + p {
+    margin-top: var(--space-2);
   }
   @media (max-width: 860px) {
   }

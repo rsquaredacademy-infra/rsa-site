@@ -70,4 +70,4 @@ try {
     await context.close();
   }
 } finally { await browser.close(); }
-await writeFile(`${output}portraits.json`, JSON.stringify({ lesson, capturedAt: new Date().toISOString(), captures }, null, 2) + '\n');
+await writeFile(new URL('../docs/pictures/home-portraits.json', import.meta.url), JSON.stringify({ lesson, capturedAt: new Date().toISOString(), captures }, null, 2) + '\n');

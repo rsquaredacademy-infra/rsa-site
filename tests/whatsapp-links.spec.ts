@@ -23,6 +23,12 @@ for (const path of pages) {
 test('Contact page and Help FAQ use the same URL', async ({ page }) => {
   await page.goto('/contact/');
   await expect(page.locator('main a[href*="wa.me"]')).toHaveAttribute('href', URL_EXPECTED);
+  // Two answers name the number: a paid pass that stays locked, and how to contact us.
   await page.goto('/help/');
-  await expect(page.locator('main a[href*="wa.me"]')).toHaveAttribute('href', URL_EXPECTED);
+  const inAnswer = (question: string) =>
+    page.locator('.qa-item', { has: page.getByRole('heading', { name: question }) }).locator('a[href*="wa.me"]');
+  for (const question of ["I paid, but I can't see my pass.", 'How do I contact you?']) {
+    await expect(inAnswer(question)).toHaveAttribute('href', URL_EXPECTED);
+  }
+  await expect(page.locator('main a[href*="wa.me"]')).toHaveCount(2);
 });

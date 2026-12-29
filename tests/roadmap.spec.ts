@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 const captures: { captures: { file: string; smallestTextCssPx: number; deviceScaleFactor: number; width: number }[] } =
-  JSON.parse(readFileSync(new URL('../public/images/roadmap/captures.json', import.meta.url), 'utf8'));
+  JSON.parse(readFileSync(new URL('../src/data/pictures/roadmap-captures.json', import.meta.url), 'utf8'));
 
 for (const width of [390, 820, 1280]) {
   for (const colorScheme of ['light', 'dark'] as const) {
@@ -22,7 +22,7 @@ for (const width of [390, 820, 1280]) {
       await expect(python.getByRole('link', { name: 'Introduction to Python', exact: true })).toHaveAttribute('href', '/courses/intro-python/');
       await expect(python.locator('.tile-meta')).toContainText('11 lessons');
       await expect(page.locator('#curriculum-next .course-tile')).toHaveCount(0);
-      await expect(page.locator('#curriculum-next')).toContainText('The paid SQL with Python courses open first, and the paid R courses follow. Get an email when paid courses open.');
+      await expect(page.locator('#curriculum-next')).toContainText('The paid SQL with Python courses open first, and the paid R courses follow. Get course news by email.');
       // Later never lists a course that is in the Data Analyst track.
       await expect(page.locator('#curriculum-later .topic-tile')).toHaveText(['Domain tracks', /Data Science & Machine Learning/, 'BI dashboards']);
       await expect(page.getByRole('progressbar')).toHaveCount(0);

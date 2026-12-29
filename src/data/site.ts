@@ -37,6 +37,7 @@ export const footerColumns = [
     { label: 'Courses', href: '/courses/' },
     { label: 'How we teach', href: '/how-we-teach/' },
     { label: 'Free resources', href: '/resources/' },
+    { label: 'Learn', href: '/learn/' },
     { label: 'For educators', href: '/educators/' },
   ] },
   { title: 'Academy', links: [
@@ -122,7 +123,7 @@ export interface AppCourse {
 export const appCourses: AppCourse[] = [
   { id: 'intro-sql', accent: 4, language: 'SQL', utmId: 'sql', title: 'Intro to SQL', status: 'free',
     promise: 'Pull the numbers a business needs straight from its database with SQL.',
-    lessons: 13, chapters: 3, hours: 'about 2.5 hours',
+    lessons: 13, chapters: 3, hours: 'about 3.5 hours',
     href: 'https://app.rsquaredacademy.com/intro-sql', firstLessonSlug: 'why-sql',
     detailsHref: '/courses/intro-sql/',
     note: 'No experience needed' },

@@ -37,6 +37,7 @@ export const passLengthNote = 'Your first pass starts when payment is confirmed,
 export const stackingNote = 'Buying again before your pass ends adds the new period after the current end date, up to a maximum of 24 months (730 days) of future access. No days are lost. There is no upgrade credit.';
 export const priceRiseNote = "Launch pricing, one time only: you get the courses as they are released, at a lower price. Prices go up once: after all 16 SQL with Python courses and their certificate are open, and no sooner than 90 days after paid courses open. We give 30 days' notice.";
 export const launchPricingNote = `${priceRiseNote} Passes already bought run to their end date; your next purchase is at the then-current price. We announce any price rise by email and on this website.`;
+export const unusedPartNote = 'The unused part is worked out by days: price × days left ÷ days in the pass, rounded down to the rupee or cent.';
 export const reminderNote = 'We email before your pass ends: 5 and 1 days before for a 1-month pass (30 days); 14 and 3 days before for a 3-month pass (90 days); 30 and 7 days before for a 12-month pass (365 days). We also email when your pass expires.';
 export const morTermsNote = 'Outside India, payments are processed by our merchant of record, whose terms also apply.';
 

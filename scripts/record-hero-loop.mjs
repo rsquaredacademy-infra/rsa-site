@@ -109,5 +109,5 @@ try {
 } finally { await browser.close(); }
 const total = evidence.captures.reduce((sum, capture) => sum + Object.values(capture.bytes).reduce((a, b) => a + b, 0), 0);
 if (total > 1_500_000) throw new Error(`Hero assets exceed budget: ${total} bytes`);
-await writeFile(path.join(output, 'capture.json'), JSON.stringify(evidence, null, 2) + '\n');
+await writeFile(new URL('../docs/pictures/hero-capture.json', import.meta.url), JSON.stringify(evidence, null, 2) + '\n');
 console.log(`All variants together: ${total} bytes`);

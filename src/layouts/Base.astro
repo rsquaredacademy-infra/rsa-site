@@ -13,6 +13,7 @@ interface Props {
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
+  ogType?: 'website' | 'article';
 }
 const {
   title,
@@ -23,6 +24,7 @@ const {
   imageAlt = 'Rsquared Academy — free courses in R, SQL and Python, with sample data tables from each course.',
   imageWidth = 1200,
   imageHeight = 630,
+  ogType = 'website',
 } = Astro.props;
 const fullTitle = title === 'Rsquared Academy' ? title : `${title} | Rsquared Academy`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -44,7 +46,7 @@ const ogImage = new URL(image, Astro.site);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#2563eb" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Rsquared Academy" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -63,6 +65,7 @@ const ogImage = new URL(image, Astro.site);
     <!-- site-kit v1.2.0: GA4 + region-based consent -->
     <link rel="stylesheet" href="/site-kit/rsa-consent.css" />
     <script is:inline src="/site-kit/rsa-analytics.js" data-ga-id="G-2QSPEL5WM6" async></script>
+    <slot name="head" />
   </head>
   <body>
     <Navbar />
