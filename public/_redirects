@@ -296,3 +296,21 @@ https://status.rsquaredacademy.com/*      https://stats.uptimerobot.com/gPYRybpi
 /go/new-year-bs   https://app.rsquaredacademy.com/intro-sql/your-first-query?utm_source=bluesky&utm_medium=social&utm_campaign=jan-new-year   302
 /go/new-year-yt   https://app.rsquaredacademy.com/intro-sql/your-first-query?utm_source=youtube&utm_medium=social&utm_campaign=jan-new-year   302
 /go/new-year-ig   https://app.rsquaredacademy.com/intro-sql/your-first-query?utm_source=instagram&utm_medium=social&utm_campaign=jan-new-year   302
+# January films and texts (desk-mkt 2026-12-29); /go/sql-window-yt moves to the course on its opening day
+/go/sql-columns-bs   https://app.rsquaredacademy.com/intro-sql/calculate-new-columns?utm_source=bluesky&utm_medium=social&utm_campaign=lesson-sql-columns   302
+/go/sql-first-bs   https://app.rsquaredacademy.com/intro-sql/your-first-query?utm_source=bluesky&utm_medium=social&utm_campaign=lesson-sql-first   302
+/go/sql-keep-bs   https://app.rsquaredacademy.com/intro-sql/keep-the-rows-you-need?utm_source=bluesky&utm_medium=social&utm_campaign=lesson-sql-keep   302
+/go/sql-sort-bs   https://app.rsquaredacademy.com/intro-sql/sort-the-rows?utm_source=bluesky&utm_medium=social&utm_campaign=lesson-sql-sort   302
+/go/step-distinct-ig   https://app.rsquaredacademy.com/intro-sql/summarize-a-table?utm_source=instagram&utm_medium=social&utm_campaign=step-distinct   302
+/go/step-distinct-yt   https://app.rsquaredacademy.com/intro-sql/summarize-a-table?utm_source=youtube&utm_medium=social&utm_campaign=step-distinct   302
+/go/step-having-ig   https://app.rsquaredacademy.com/intro-sql/summarise-by-group?utm_source=instagram&utm_medium=social&utm_campaign=step-having   302
+/go/step-having-yt   https://app.rsquaredacademy.com/intro-sql/summarise-by-group?utm_source=youtube&utm_medium=social&utm_campaign=step-having   302
+/go/step-limit-ig   https://app.rsquaredacademy.com/intro-sql/sort-the-rows?utm_source=instagram&utm_medium=social&utm_campaign=step-limit   302
+/go/step-limit-yt   https://app.rsquaredacademy.com/intro-sql/sort-the-rows?utm_source=youtube&utm_medium=social&utm_campaign=step-limit   302
+/go/step-margin-ig   https://app.rsquaredacademy.com/intro-sql/calculate-new-columns?utm_source=instagram&utm_medium=social&utm_campaign=step-margin   302
+/go/step-margin-yt   https://app.rsquaredacademy.com/intro-sql/calculate-new-columns?utm_source=youtube&utm_medium=social&utm_campaign=step-margin   302
+/go/step-ormore-ig   https://app.rsquaredacademy.com/intro-sql/keep-the-rows-you-need?utm_source=instagram&utm_medium=social&utm_campaign=step-ormore   302
+/go/step-ormore-yt   https://app.rsquaredacademy.com/intro-sql/keep-the-rows-you-need?utm_source=youtube&utm_medium=social&utm_campaign=step-ormore   302
+/go/step-units-ig   https://app.rsquaredacademy.com/intro-python/a-taste-of-pandas?utm_source=instagram&utm_medium=social&utm_campaign=step-units   302
+/go/step-units-yt   https://app.rsquaredacademy.com/intro-python/a-taste-of-pandas?utm_source=youtube&utm_medium=social&utm_campaign=step-units   302
+/go/sql-window-yt   https://www.rsquaredacademy.com/courses/?utm_source=youtube&utm_medium=social&utm_campaign=sql-window#paid-h   302
