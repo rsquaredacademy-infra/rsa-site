@@ -21,7 +21,7 @@ const courses: CourseCase[] = [
   { slug: 'intro-r', id: 'intro', utmId: 'intro', firstLesson: 'why-r', name: 'Intro to R', hours: 'about 2 hours', lessons: 12, installQuestion: 'Do I need to install R?' },
   { slug: 'dplyr', id: 'dplyr', utmId: 'dplyr', firstLesson: 'why-wrangle', name: 'dplyr', hours: 'about 3 hours', lessons: 15, installQuestion: 'Do I need to install R?' },
   { slug: 'ggplot2', id: 'ggplot2', utmId: 'ggplot2', firstLesson: 'why-visualise', name: 'ggplot2', hours: 'about 4 hours', lessons: 13, installQuestion: 'Do I need to install R?' },
-  { slug: 'intro-sql', id: 'intro-sql', utmId: 'sql', firstLesson: 'why-sql', name: 'Intro to SQL', hours: 'about 2.5 hours', lessons: 13, installQuestion: 'Do I need to install SQL?', report: true },
+  { slug: 'intro-sql', id: 'intro-sql', utmId: 'sql', firstLesson: 'why-sql', name: 'Intro to SQL', hours: 'about 3.5 hours', lessons: 13, installQuestion: 'Do I need to install SQL?', report: true },
   { slug: 'intro-python', id: 'intro-python', utmId: 'python', firstLesson: 'why-python', name: 'Introduction to Python', hours: 'about 3.5 hours', lessons: 11, installQuestion: 'Do I need to install Python?', report: true },
 ];
 
@@ -92,9 +92,10 @@ for (const course of courses) {
     if (course.id === 'dplyr' || course.id === 'ggplot2') expect(answers).toContain('take our free Introduction to R course first');
     if (course.report) {
       expect(answers).not.toMatch(/you should know basic R|install R\b|RStudio/i);
-      expect(answers).toContain(course.id === 'intro-sql'
-        ? 'Continue with Introduction to Python or Introduction to R.'
-        : 'If you have not taken Intro to SQL yet, take it next.');
+      // The course finale now names the paid next course; no sibling recommendation was proved (2026-12-29).
+      expect(answers).not.toContain('Continue with Introduction to Python or Introduction to R.');
+      expect(answers).not.toContain('If you have not taken Intro to SQL yet, take it next.');
+      expect(answers).toContain('Our introductions to SQL, Python and R are free forever.');
       expect(answers).not.toMatch(/promise of a job|job guarantee/i);
     }
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.rsquaredacademy.com${path}`);
