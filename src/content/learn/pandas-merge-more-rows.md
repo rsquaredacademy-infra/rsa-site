@@ -4,13 +4,13 @@ description: "A repeated key in the other table makes merge repeat your row, and
 slug: pandas-merge-more-rows
 language: python
 kicker: PANDAS
-datePublished: 2026-12-22
-dateModified: 2026-12-22
+datePublished: 2027-01-01
+dateModified: 2027-01-01
 cover: /learn/pandas-merge-more-rows/cover.png
 course:
   name: Introduction to Python
   url: https://app.rsquaredacademy.com/intro-python
-draft: true
+draft: false
 ---
 
 # Why does pandas merge give me more rows than I started with?
