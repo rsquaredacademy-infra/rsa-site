@@ -3,7 +3,8 @@
 .learn-crumb { margin-bottom: var(--space-4); font-size: 15px; color: var(--ink-muted); }
 .learn-crumb ol { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
 .learn-crumb li + li::before { content: '›'; margin-right: var(--space-2); }
-.learn-crumb a { color: inherit; }
+/* A full-size touch area; the margins take the padding back, so nothing moves. */
+.learn-crumb a { display: inline-block; padding: 12px 10px; margin: -12px -10px; color: inherit; }
 .learn-index > .t-lead { margin-top: var(--space-4); }
 .learn-group { margin-top: var(--space-8); scroll-margin-top: var(--space-4); }
 .learn-group > h2 { text-transform: uppercase; }

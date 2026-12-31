@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
 const PAGES = [
   '/',
@@ -24,6 +26,10 @@ const PAGES = [
   '/privacy/',
   '/terms/',
   '/thanks/',
+  '/learn/',
+  ...readdirSync(join('src', 'content', 'learn'))
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => `/learn/${name.slice(0, -3)}/`),
 ];
 
 for (const path of PAGES) {
