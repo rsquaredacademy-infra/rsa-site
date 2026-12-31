@@ -1,36 +1,138 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import { learnArticles, learnEnabled, languageName, firstSentence } from '../../lib/learn';
-import '../../styles/learn.css';
+import Button from '../../components/Button.astro';
+import CoursePreview from '../../components/CoursePreview.astro';
+import { appCourses } from '../../data/site';
+import { learnArticles, learnEnabled, firstSentence } from '../../lib/learn';
+import { checkLearnGroups, featuredSlug, learnGroups, type LearnItem } from '../../lib/learn-groups';
+import { learnCampaign, learnHref } from '../../lib/learn-links.mjs';
+import '../../styles/courses.css';
+import '../../styles/learn-list.css';
 
 // The sitemap uses generated pages, so this also gates its /learn/ entry.
 export async function getStaticPaths() {
   return (await learnEnabled()) ? [{ params: { index: undefined } }] : [];
 }
 
-const articles = await learnArticles();
+const articles = new Map((await learnArticles()).map(({ data }) => [data.slug, data]));
+checkLearnGroups([...articles.keys()]);
+const featured = articles.get(featuredSlug)!;
+
+// The picture on the right side of each cover, without its title.
+const covers = import.meta.glob<{ default: ImageMetadata }>('../../assets/learn/*/cover.png', { eager: true });
+const art = new Map(await Promise.all([...articles.keys()].map(async (slug) => [slug, (await getImage({
+  src: covers[`../../assets/learn/${slug}/cover.png`].default,
+  width: 312, height: 347, fit: 'cover', position: 'right', format: 'webp',
+})).src] as const)));
+
+function lead(description: string, sentences = 1) {
+  let shown = '';
+  for (let i = 0; i < sentences; i++) shown = `${shown} ${firstSentence(description.slice(shown.length).trim())}`.trim();
+  return shown;
+}
+const row = ({ slug, sentences }: LearnItem) => {
+  const { title, description, kicker } = articles.get(slug)!;
+  return { slug, title, kicker: { PANDAS: 'pandas', PYTHON: 'Python' }[kicker] ?? kicker, line: lead(description, sentences) };
+};
+const groups = learnGroups.map((group) => ({ ...group, rows: group.items.map(row) }));
+
+const campaign = learnCampaign('/learn/');
+const course = (id: 'intro-sql' | 'intro-python') => {
+  const found = appCourses.find((item) => item.id === id)!;
+  return { ...found, start: learnHref(`${found.href}/${found.firstLessonSlug}`, campaign) };
+};
+// After each pair of groups comes one course. The article breadcrumbs link to #sql and #python.
+const bands = [
+  { groups: groups.slice(0, 2), course: course('intro-sql'), anchor: 'sql' },
+  { groups: groups.slice(2, 4), course: course('intro-python'), anchor: 'python' },
+];
+const last = groups[4];
+const noDate = ['P-102', 'P-103', 'P-106'];
+
 const title = 'Answers to common SQL and Python questions';
 const description = 'Each one: the answer, a small example you can run, and the free lesson that teaches it.';
 ---
 <Base title={title} description={description}>
-  <div class="learn-index">
-    <nav class="learn-crumb" aria-label="Breadcrumb">
-      <ol><li><a href="/">Home</a></li><li aria-current="page">Learn</li></ol>
-    </nav>
-    <h1 class="t-h1">{title}</h1>
-    <p class="t-lead">{description}</p>
-    {(['sql', 'python'] as const).map((language) => (
-      <section class="learn-group" id={language} aria-labelledby={`${language}-heading`}>
-        <h2 class="t-h3" id={`${language}-heading`}>{languageName[language]}</h2>
-        <ul>
-          {articles.filter(({ data }) => data.language === language).map(({ data }) => (
-            <li><a class="learn-row" href={`/learn/${data.slug}/`}>
-              <h3 class="t-h3">{data.title}</h3>
-              <p class="t-muted">{firstSentence(data.description)}</p>
+  <div class="learn-list">
+    <div class="ll-hero">
+      <div class="wrap">
+        <div class="ll-top">
+          <div>
+            <h1>Got a result you didn’t expect?</h1>
+            <p class="ll-lead">Pick your problem. You get the answer, a small example and the free lesson that teaches it.</p>
+            <h2 class="ll-question">{featured.title}</h2>
+            <p class="ll-muted">{firstSentence(featured.description)}</p>
+            <Button href={`/learn/${featuredSlug}/`} class="ll-read">Read the answer<span class="sr-only">: {featured.title}</span></Button>
+          </div>
+          <div class="ll-demo">
+            <div class="ll-try">
+              <pre><b>SELECT</b> parcel_id, delivered_on{'\n'}<b>FROM</b> parcels{'\n'}<b>WHERE</b> delivered_on <mark class="no">= NULL</mark>;</pre>
+              <div class="ll-result"><strong class="no">0 rows</strong><p>NULL means unknown, so = NULL is never true.</p></div>
+            </div>
+            <div class="ll-try">
+              <pre><b>SELECT</b> parcel_id, delivered_on{'\n'}<b>FROM</b> parcels{'\n'}<b>WHERE</b> delivered_on <mark class="yes">IS NULL</mark>;</pre>
+              <div class="ll-result"><strong class="yes">3 rows</strong>
+                <table>
+                  <thead><tr><th scope="col">parcel_id</th><th scope="col">delivered_on</th></tr></thead>
+                  <tbody>{noDate.map((id) => <tr><td>{id}</td><td class="null">NULL</td></tr>)}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <nav aria-label="Problems">
+          <ul class="ll-jump">
+            {groups.map((group) => (
+              <li><a href={`#${group.id}`}><img src={art.get(group.rows[0].slug)} alt="" width="64" height="70" /><span>{group.title}</span></a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="wrap">
+      {bands.map((band) => (
+        <Fragment>
+          <div class="ll-pair">
+            {band.groups.map((group) => (
+              <section class="ll-group" id={group.id} aria-labelledby={`${group.id}-heading`}>
+                <h2 id={`${group.id}-heading`}>{group.title}</h2>
+                <ul class="ll-rows">
+                  {group.rows.map((item) => (
+                    <li><a class="learn-row" href={`/learn/${item.slug}/`}>
+                      <img src={art.get(item.slug)} alt="" width="104" height="116" loading="lazy" />
+                      <div><span class="ll-kicker">{item.kicker}</span><h3>{item.title}</h3><p>{item.line}</p></div>
+                    </a></li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+          <section class="ll-course" id={band.anchor} aria-labelledby={`${band.anchor}-heading`}>
+            <div class="ll-preview"><CoursePreview id={band.course.id} fluid /></div>
+            <div class="ll-about">
+              <span class="ll-free">Free forever</span>
+              <h2 id={`${band.anchor}-heading`}>{band.course.title}</h2>
+              <p>{band.course.promise}</p>
+              <p class="ll-facts">{band.course.lessons} lessons · {band.course.chapters} chapters · {band.course.hours}</p>
+              <Button href={band.course.start}>Start lesson 1<span class="sr-only"> of {band.course.title}</span></Button>
+            </div>
+          </section>
+        </Fragment>
+      ))}
+      <section class="ll-group ll-last" id={last.id} aria-labelledby={`${last.id}-heading`}>
+        <h2 id={`${last.id}-heading`}>{last.title}</h2>
+        <ul class="ll-rows">
+          {last.rows.map((item) => (
+            <li><a class="learn-row" href={`/learn/${item.slug}/`}>
+              <img src={art.get(item.slug)} alt="" width="104" height="116" loading="lazy" />
+              <div><span class="ll-kicker">{item.kicker}</span><h3>{item.title}</h3><p>{item.line}</p></div>
             </a></li>
           ))}
         </ul>
       </section>
-    ))}
+    </div>
   </div>
 </Base>
