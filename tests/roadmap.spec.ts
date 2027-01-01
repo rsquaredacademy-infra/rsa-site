@@ -19,7 +19,7 @@ for (const width of [390, 820, 1280]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       await expect(page.getByRole('link', { name: 'Suggest a topic or feature' })).toHaveAttribute('href', 'https://app.rsquaredacademy.com/intro-r#feedback-title');
       const python = page.locator('.course-tile[data-course="intro-python"]');
-      await expect(python.getByRole('link', { name: 'Introduction to Python', exact: true })).toHaveAttribute('href', /^https:\/\/app\.rsquaredacademy\.com\/intro-python\?/);
+      await expect(python.getByRole('link', { name: 'Introduction to Python', exact: true })).toHaveAttribute('href', '/courses/intro-python/');
       await expect(python.locator('.tile-meta')).toContainText('11 lessons');
       await expect(page.locator('#curriculum-next .course-tile')).toHaveCount(0);
       await expect(page.locator('#curriculum-next')).toContainText('The paid SQL with Python courses open first, and the paid R courses follow. Get course news by email.');

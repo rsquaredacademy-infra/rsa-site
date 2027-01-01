@@ -22,8 +22,8 @@ export const previewCopy: Record<AppCourse['id'], { headline: string; caption: s
     caption: 'Example output · completed orders, 2025',
   },
   'intro-python': {
-    headline: 'How do ShopVibe customers pay?',
-    caption: `Example output · ${data['intro-python'].orders.toLocaleString('en-US')} completed orders, ${data['intro-python'].year}`,
+    headline: 'Which category earns the most?',
+    caption: `Example output · top ${data['intro-python'].bars.length} of ${data['intro-python'].totalCategories} categories, ${data['intro-python'].year}`,
   },
   rfm: {
     headline: 'How many customers in each segment?',

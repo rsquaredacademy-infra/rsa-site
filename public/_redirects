@@ -57,9 +57,6 @@ https://status.rsquaredacademy.com/*      https://stats.uptimerobot.com/gPYRybpi
 /data-science-with-r.html                /courses/     301
 /data-science-with-R.html                /courses/     301
 /data-science-with-r                     /courses/     301
-# SQL and Python have no page here yet, so the address opens the course home in the app. No tags in the target: Netlify then keeps the visitor's own.
-/courses/intro-sql/     https://app.rsquaredacademy.com/intro-sql      302
-/courses/intro-python/  https://app.rsquaredacademy.com/intro-python   302
 /data-science-university-training.html   /educators/   301
 /data-science-university-training        /educators/   301
 /university-training.html                /educators/   301
@@ -299,3 +296,36 @@ https://status.rsquaredacademy.com/*      https://stats.uptimerobot.com/gPYRybpi
 /go/new-year-bs   https://app.rsquaredacademy.com/intro-sql/your-first-query?utm_source=bluesky&utm_medium=social&utm_campaign=jan-new-year   302
 /go/new-year-yt   https://app.rsquaredacademy.com/intro-sql/your-first-query?utm_source=youtube&utm_medium=social&utm_campaign=jan-new-year   302
 /go/new-year-ig   https://app.rsquaredacademy.com/intro-sql/your-first-query?utm_source=instagram&utm_medium=social&utm_campaign=jan-new-year   302
+# January films and texts (desk-mkt 2026-12-29); /go/sql-window-yt moves to the course on its opening day
+/go/sql-columns-bs   https://app.rsquaredacademy.com/intro-sql/calculate-new-columns?utm_source=bluesky&utm_medium=social&utm_campaign=lesson-sql-columns   302
+/go/sql-columns-ig   https://app.rsquaredacademy.com/intro-sql/calculate-new-columns?utm_source=instagram&utm_medium=social&utm_campaign=lesson-sql-columns   302
+/go/sql-first-bs   https://app.rsquaredacademy.com/intro-sql/your-first-query?utm_source=bluesky&utm_medium=social&utm_campaign=lesson-sql-first   302
+/go/sql-first-ig   https://app.rsquaredacademy.com/intro-sql/your-first-query?utm_source=instagram&utm_medium=social&utm_campaign=lesson-sql-first   302
+/go/sql-keep-bs   https://app.rsquaredacademy.com/intro-sql/keep-the-rows-you-need?utm_source=bluesky&utm_medium=social&utm_campaign=lesson-sql-keep   302
+/go/sql-keep-ig   https://app.rsquaredacademy.com/intro-sql/keep-the-rows-you-need?utm_source=instagram&utm_medium=social&utm_campaign=lesson-sql-keep   302
+/go/sql-sort-bs   https://app.rsquaredacademy.com/intro-sql/sort-the-rows?utm_source=bluesky&utm_medium=social&utm_campaign=lesson-sql-sort   302
+/go/sql-sort-ig   https://app.rsquaredacademy.com/intro-sql/sort-the-rows?utm_source=instagram&utm_medium=social&utm_campaign=lesson-sql-sort   302
+/go/step-distinct-ig   https://app.rsquaredacademy.com/intro-sql/summarize-a-table?utm_source=instagram&utm_medium=social&utm_campaign=step-distinct   302
+/go/step-distinct-yt   https://app.rsquaredacademy.com/intro-sql/summarize-a-table?utm_source=youtube&utm_medium=social&utm_campaign=step-distinct   302
+/go/step-having-ig   https://app.rsquaredacademy.com/intro-sql/summarise-by-group?utm_source=instagram&utm_medium=social&utm_campaign=step-having   302
+/go/step-having-yt   https://app.rsquaredacademy.com/intro-sql/summarise-by-group?utm_source=youtube&utm_medium=social&utm_campaign=step-having   302
+/go/step-limit-ig   https://app.rsquaredacademy.com/intro-sql/sort-the-rows?utm_source=instagram&utm_medium=social&utm_campaign=step-limit   302
+/go/step-limit-yt   https://app.rsquaredacademy.com/intro-sql/sort-the-rows?utm_source=youtube&utm_medium=social&utm_campaign=step-limit   302
+/go/step-margin-ig   https://app.rsquaredacademy.com/intro-sql/calculate-new-columns?utm_source=instagram&utm_medium=social&utm_campaign=step-margin   302
+/go/step-margin-yt   https://app.rsquaredacademy.com/intro-sql/calculate-new-columns?utm_source=youtube&utm_medium=social&utm_campaign=step-margin   302
+/go/step-ormore-ig   https://app.rsquaredacademy.com/intro-sql/keep-the-rows-you-need?utm_source=instagram&utm_medium=social&utm_campaign=step-ormore   302
+/go/step-ormore-yt   https://app.rsquaredacademy.com/intro-sql/keep-the-rows-you-need?utm_source=youtube&utm_medium=social&utm_campaign=step-ormore   302
+/go/step-units-ig   https://app.rsquaredacademy.com/intro-python/a-taste-of-pandas?utm_source=instagram&utm_medium=social&utm_campaign=step-units   302
+/go/step-units-yt   https://app.rsquaredacademy.com/intro-python/a-taste-of-pandas?utm_source=youtube&utm_medium=social&utm_campaign=step-units   302
+/go/sql-window-yt   https://www.rsquaredacademy.com/courses/?utm_source=youtube&utm_medium=social&utm_campaign=sql-window#paid-h   302
+# Lesson films still to come, all in open courses (desk-mkt 2026-12-29)
+/go/sql-missing-yt   https://app.rsquaredacademy.com/intro-sql/where-values-are-missing?utm_source=youtube&utm_medium=social&utm_campaign=lesson-sql-missing   302
+/go/sql-lookup-yt   https://app.rsquaredacademy.com/intro-sql/look-up-a-value-in-another-table?utm_source=youtube&utm_medium=social&utm_campaign=lesson-sql-lookup   302
+/go/sql-no-match-yt   https://app.rsquaredacademy.com/intro-sql/keep-rows-with-no-match?utm_source=youtube&utm_medium=social&utm_campaign=lesson-sql-no-match   302
+/go/py-strings-yt   https://app.rsquaredacademy.com/intro-python/strings-fstrings?utm_source=youtube&utm_medium=social&utm_campaign=lesson-py-strings   302
+/go/py-lists-yt   https://app.rsquaredacademy.com/intro-python/lists-indexing?utm_source=youtube&utm_medium=social&utm_campaign=lesson-py-lists   302
+/go/py-dictionaries-yt   https://app.rsquaredacademy.com/intro-python/dictionaries?utm_source=youtube&utm_medium=social&utm_campaign=lesson-py-dictionaries   302
+/go/py-conditions-yt   https://app.rsquaredacademy.com/intro-python/conditions?utm_source=youtube&utm_medium=social&utm_campaign=lesson-py-conditions   302
+/go/py-loops-yt   https://app.rsquaredacademy.com/intro-python/loops?utm_source=youtube&utm_medium=social&utm_campaign=lesson-py-loops   302
+/go/py-functions-yt   https://app.rsquaredacademy.com/intro-python/functions?utm_source=youtube&utm_medium=social&utm_campaign=lesson-py-functions   302
+/go/py-pandas-yt   https://app.rsquaredacademy.com/intro-python/a-taste-of-pandas?utm_source=youtube&utm_medium=social&utm_campaign=lesson-py-pandas   302

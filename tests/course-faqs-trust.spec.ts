@@ -5,25 +5,41 @@ import snapshot from '../src/data/trust-signals.json' with { type: 'json' };
 import { ebooks } from '../src/data/ebooks';
 import { packageGroups } from '../src/data/packages';
 
-const courses = [
-  { slug: 'intro-r', id: 'intro', firstLesson: 'why-r', name: 'Intro to R', hours: 'about 2 hours' },
-  { slug: 'dplyr', id: 'dplyr', firstLesson: 'why-wrangle', name: 'dplyr', hours: 'about 3 hours' },
-  { slug: 'ggplot2', id: 'ggplot2', firstLesson: 'why-visualise', name: 'ggplot2', hours: 'about 4 hours' },
+interface CourseCase {
+  slug: string;
+  id: string;
+  utmId: string;
+  firstLesson: string;
+  name: string;
+  hours: string;
+  lessons: number;
+  installQuestion: string;
+  report?: boolean;
+}
+
+const courses: CourseCase[] = [
+  { slug: 'intro-r', id: 'intro', utmId: 'intro', firstLesson: 'why-r', name: 'Intro to R', hours: 'about 2 hours', lessons: 12, installQuestion: 'Do I need to install R?' },
+  { slug: 'dplyr', id: 'dplyr', utmId: 'dplyr', firstLesson: 'why-wrangle', name: 'dplyr', hours: 'about 3 hours', lessons: 15, installQuestion: 'Do I need to install R?' },
+  { slug: 'ggplot2', id: 'ggplot2', utmId: 'ggplot2', firstLesson: 'why-visualise', name: 'ggplot2', hours: 'about 4 hours', lessons: 13, installQuestion: 'Do I need to install R?' },
+  { slug: 'intro-sql', id: 'intro-sql', utmId: 'sql', firstLesson: 'why-sql', name: 'Intro to SQL', hours: 'about 3.5 hours', lessons: 13, installQuestion: 'Do I need to install SQL?', report: true },
+  { slug: 'intro-python', id: 'intro-python', utmId: 'python', firstLesson: 'why-python', name: 'Introduction to Python', hours: 'about 3.5 hours', lessons: 11, installQuestion: 'Do I need to install Python?', report: true },
 ];
 
 for (const course of courses) {
   test(`${course.slug}: FAQ schema matches the accessible answers and launch decisions`, async ({ page }) => {
     const path = `/courses/${course.slug}/`;
     expect((await page.goto(path))?.status()).toBe(200);
-    const script = page.locator('script[type="application/ld+json"]');
-    await expect(script).toHaveCount(1);
-    const schema = JSON.parse((await script.textContent())!);
+    const scripts = page.locator('script[type="application/ld+json"]');
+    await expect(scripts).toHaveCount(course.report ? 2 : 1);
+    const schemas = await scripts.evaluateAll((elements) => elements.map((element) => JSON.parse(element.textContent ?? '{}')));
+    const schema = schemas.find((item) => item['@type'] === 'FAQPage');
+    expect(schema).toBeDefined();
     expect(schema['@context']).toBe('https://schema.org');
     expect(schema['@type']).toBe('FAQPage');
     expect(schema.mainEntity).toHaveLength(8);
     expect(schema.mainEntity.map((entity: { name: string }) => entity.name)).toEqual([
       `Is the ${course.name} course free?`,
-      'Do I need to install R?',
+      course.installQuestion,
       'How long does it take?',
       'Do I get a certificate?',
       'Is it for complete beginners?',
@@ -31,6 +47,19 @@ for (const course of courses) {
       'Can I use it on my phone?',
       'Do I need to sign up to start?',
     ]);
+    if (course.report) {
+      const courseSchema = schemas.find((item) => item['@type'] === 'Course');
+      expect(courseSchema).toBeDefined();
+      expect(courseSchema['@context']).toBe('https://schema.org');
+      expect(courseSchema.name).toBe(course.name);
+      expect(courseSchema.isAccessibleForFree).toBe(true);
+      expect(courseSchema.url).toBe(`https://www.rsquaredacademy.com${path}`);
+      expect(courseSchema.provider.name).toBe('Rsquared Academy');
+      expect(courseSchema.description.length).toBeGreaterThan(0);
+      expect(courseSchema).not.toHaveProperty('offers');
+      expect(courseSchema).not.toHaveProperty('aggregateRating');
+      expect(courseSchema).not.toHaveProperty('review');
+    }
     const details = page.locator('#course-faq details');
     for (const [index, entity] of schema.mainEntity.entries()) {
       expect(entity['@type']).toBe('Question');
@@ -53,19 +82,31 @@ for (const course of courses) {
     expect(answers).not.toContain('January 2027');
     await expect(page.locator('#course-faq a', { hasText: 'Get course news by email' })).toHaveAttribute('href', '/#signup');
     expect(answers).toContain(`${course.hours}, at your own pace`);
+    if (course.report) expect(answers).toContain(`across ${course.lessons} lessons`);
     const faqWidth = await page.locator('.faq-content').evaluate((el) => el.getBoundingClientRect().width);
     expect(faqWidth).toBeLessThanOrEqual(760);
     for (const answer of await details.locator('p').all()) {
       expect(await answer.evaluate((el) => el.getBoundingClientRect().width)).toBe(faqWidth);
     }
     expect(answers).not.toMatch(/₹|\$|\b(?:INR|USD)\b/);
-    if (course.id !== 'intro') expect(answers).toContain('take our free Introduction to R course first');
+    if (course.id === 'dplyr' || course.id === 'ggplot2') expect(answers).toContain('take our free Introduction to R course first');
+    if (course.report) {
+      expect(answers).not.toMatch(/you should know basic R|install R\b|RStudio/i);
+      // The course finale now names the paid next course; no sibling recommendation was proved (2026-12-29).
+      expect(answers).not.toContain('Continue with Introduction to Python or Introduction to R.');
+      expect(answers).not.toContain('If you have not taken Intro to SQL yet, take it next.');
+      expect(answers).toContain('Our introductions to SQL, Python and R are free forever.');
+      expect(answers).not.toMatch(/promise of a job|job guarantee/i);
+    }
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.rsquaredacademy.com${path}`);
-    const start = page.getByRole('link', { name: 'Start the course now — no sign-up', exact: true });
+    const start = page.getByRole('link', { name: 'Start the course now — no sign-up', exact: true }).first();
     const url = new URL((await start.getAttribute('href'))!);
     expect(url.origin).toBe('https://app.rsquaredacademy.com');
     expect(url.pathname).toBe(`/${course.slug}/${course.firstLesson}`);
     expect(url.searchParams.get('utm_content')).toBe(`course-${course.id}`);
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      utm_source: 'www', utm_medium: 'cta', utm_campaign: 'start-lesson-1', utm_content: `course-${course.id}`,
+    });
 
     // Native disclosure remains usable from a keyboard, with no custom script.
     const summary = details.first().locator('summary');
@@ -86,7 +127,7 @@ test('catalogue exposes FAQ pages and preserves A1 direct lesson CTAs', async ({
     const url = new URL(href!);
     expect(url.pathname).toBe(`/${course.slug}/${course.firstLesson}`);
     expect(Object.fromEntries(url.searchParams)).toEqual({
-      utm_source: 'www', utm_medium: 'cta', utm_campaign: 'start-lesson-1', utm_content: `course-${course.id}`,
+      utm_source: 'www', utm_medium: 'cta', utm_campaign: 'start-lesson-1', utm_content: `course-${course.utmId}`,
     });
   }
   await page.goto('/');

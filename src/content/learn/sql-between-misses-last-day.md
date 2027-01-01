@@ -4,13 +4,13 @@ description: "BETWEEN '2026-03-01' AND '2026-03-31' leaves out visits later on M
 slug: sql-between-misses-last-day
 language: sql
 kicker: SQL
-datePublished: 2026-12-22
-dateModified: 2026-12-22
+datePublished: 2027-01-01
+dateModified: 2027-01-01
 cover: /learn/sql-between-misses-last-day/cover.png
 course:
   name: Combine conditions
   url: https://app.rsquaredacademy.com/intro-sql/combine-conditions
-draft: true
+draft: false
 ---
 
 # Why does BETWEEN miss the last day in SQL?

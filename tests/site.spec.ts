@@ -1,9 +1,13 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
 const PAGES = [
   '/',
   '/courses/',
+  '/courses/intro-sql/',
+  '/courses/intro-python/',
   '/courses/intro-r/',
   '/courses/dplyr/',
   '/courses/ggplot2/',
@@ -22,6 +26,10 @@ const PAGES = [
   '/privacy/',
   '/terms/',
   '/thanks/',
+  '/learn/',
+  ...readdirSync(join('src', 'content', 'learn'))
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => `/learn/${name.slice(0, -3)}/`),
 ];
 
 for (const path of PAGES) {
@@ -313,7 +321,7 @@ test.describe('Extra tests', () => {
   });
 
   test('no page states a date for the paid courses, or more than one track', async ({ request }) => {
-    for (const path of ['/', '/pricing/', '/courses/', '/courses/intro-r/', '/courses/dplyr/', '/courses/ggplot2/', '/roadmap/', '/terms/', '/help/', '/delivery/', '/support/', '/how-we-teach/', '/llms.txt']) {
+    for (const path of ['/', '/pricing/', '/courses/', '/courses/intro-sql/', '/courses/intro-python/', '/courses/intro-r/', '/courses/dplyr/', '/courses/ggplot2/', '/roadmap/', '/terms/', '/help/', '/delivery/', '/support/', '/how-we-teach/', '/llms.txt']) {
       const response = await request.get(path);
       expect(response.status(), path).toBe(200);
       const body = await response.text();

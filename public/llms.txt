@@ -7,6 +7,8 @@ Each lesson follows the same steps: see the code worked, fill in the blanks, fix
 ## Courses
 
 - [Courses](https://www.rsquaredacademy.com/courses/): the course catalog and what is live now
+- [Intro to SQL](https://www.rsquaredacademy.com/courses/intro-sql/): pull the numbers a business needs straight from its database with SQL, free in your browser
+- [Introduction to Python](https://www.rsquaredacademy.com/courses/intro-python/): automate everyday business calculations with reusable Python code you can trust, free in your browser
 - [Introduction to R](https://www.rsquaredacademy.com/courses/intro-r/): values, vectors, data frames and functions; no experience needed
 - [Data Wrangling with dplyr](https://www.rsquaredacademy.com/courses/dplyr/): filter, sort, summarize and join data with the dplyr verbs and the pipe
 - [Data Viz with ggplot2](https://www.rsquaredacademy.com/courses/ggplot2/): build charts layer by layer, from a first scatter plot to a finished figure

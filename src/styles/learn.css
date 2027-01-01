@@ -1,16 +1,10 @@
-.learn-index, .learn-article { max-width: 760px; margin: 0 auto; padding-block: var(--space-8) var(--space-12); }
-.learn-index, .learn-inset { padding-inline: var(--space-4); }
+.learn-article { max-width: 760px; margin: 0 auto; padding-block: var(--space-8) var(--space-12); }
+.learn-inset { padding-inline: var(--space-4); }
 .learn-crumb { margin-bottom: var(--space-4); font-size: 15px; color: var(--ink-muted); }
 .learn-crumb ol { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
 .learn-crumb li + li::before { content: '›'; margin-right: var(--space-2); }
-.learn-crumb a { color: inherit; }
-.learn-index > .t-lead { margin-top: var(--space-4); }
-.learn-group { margin-top: var(--space-8); scroll-margin-top: var(--space-4); }
-.learn-group > h2 { text-transform: uppercase; }
-.learn-group ul { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
-.learn-row { display: block; border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-3); color: var(--ink); text-decoration: none; }
-.learn-row:hover { border-color: var(--line-strong); color: var(--ink); box-shadow: var(--shadow-card); }
-.learn-row p { margin-top: var(--space-2); }
+/* A full-size touch area; the margins take the padding back, so nothing moves. */
+.learn-crumb a { display: inline-block; padding: 12px 10px; margin: -12px -10px; color: inherit; }
 .learn-cover { display: block; width: 100%; height: auto; margin-bottom: var(--space-6); }
 .learn-article h1 { font-size: 40px; line-height: 1.15; }
 .learn-updated { margin: var(--space-3) 0 var(--space-6); color: var(--ink-muted); font-size: 15px; }
@@ -34,9 +28,9 @@
 .learn-try h2 { margin-top: 0; }
 .learn-practice { background: var(--free-ink); color: var(--free-bg); }
 .learn-practice:hover { background: var(--free-bg); color: var(--free-ink); border-color: var(--free-ink); }
-.learn-index a:focus-visible, .learn-article :is(a, button, [tabindex]):focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.learn-article :is(a, button, [tabindex]):focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 @media (max-width: 600px) {
-  .learn-index h1, .learn-article h1 { font-size: 32px; line-height: 1.15; }
+  .learn-article h1 { font-size: 32px; line-height: 1.15; }
   .rsa-nav[data-learn] .rsa-nav-inner { gap: var(--space-2); flex-wrap: wrap; }
   .rsa-nav[data-learn] .rsa-wordmark { font-size: 16px; gap: 6px; }
   .rsa-nav[data-learn] .rsa-nav-cta { display: inline-flex; }
